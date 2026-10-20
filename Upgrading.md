@@ -11,7 +11,7 @@
 ## Single container
 
 ```bash
-docker pull <your-image>:<new-tag>
+docker pull qertum/qertum:<new-tag>
 docker stop qertum && docker rm qertum
 # run again with the same -e, -p and -v options and the new tag
 ```

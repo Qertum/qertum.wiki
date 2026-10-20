@@ -40,11 +40,20 @@ The build needs network access to pull the .NET base images and compiles everyth
 
 ### Pull it from a registry
 
-If your organisation or vendor publishes Qertum images to a registry, use that reference wherever this wiki says `<your-image>`:
+Qertum publishes the same two multi-architecture images (linux/amd64 and linux/arm64) to three public registries:
+
+| Deployment | Docker Hub | Quay.io | GitHub Container Registry |
+|---|---|---|---|
+| Single container | `qertum/qertum` | `quay.io/qertum/qertum` | `ghcr.io/qertum/qertum` |
+| Multi container | `qertum/qertum-services` | `quay.io/qertum/qertum-services` | `ghcr.io/qertum/qertum-services` |
 
 ```bash
-docker pull registry.example.com/qertum:<tag>
+docker pull qertum/qertum:alpha-02
+# or: docker pull quay.io/qertum/qertum:alpha-02
+# or: docker pull ghcr.io/qertum/qertum:alpha-02
 ```
+
+All three registries carry identical images; use whichever suits you. For the multi-container deployment, set `QERTUM_IMAGE` to the `qertum-services` reference, for example `qertum/qertum-services:alpha-02`. If your organisation mirrors the images into a private registry, use that reference instead.
 
 Pin a specific tag instead of `latest` so that you control when you upgrade, and so you can roll back. See [Upgrading](Upgrading).
 

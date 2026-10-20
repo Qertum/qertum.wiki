@@ -15,7 +15,7 @@ docker run -d --name qertum \
   -p 8080:8080 -p 8081:8081 -p 8082:8082 -p 8083:8083 \
   -v qertum-data:/data \
   --restart unless-stopped \
-  <your-image>
+  qertum/qertum:alpha-02
 ```
 
 - `QERTUM_HOST` is the name or IP address that browsers and ACME clients use to reach this host. **Set it.** The default, `localhost`, only works from the machine itself.
@@ -54,7 +54,7 @@ The same run as a Compose file:
 ```yaml
 services:
   qertum:
-    image: <your-image>
+    image: qertum/qertum:alpha-02
     container_name: qertum
     restart: unless-stopped
     environment:
