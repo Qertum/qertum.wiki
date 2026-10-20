@@ -14,6 +14,17 @@
 **Use**
 
 - [Using the Web UI](Using-the-Web-UI)
+  - [Dashboard and Notices](Web-UI-Dashboard-and-Notices)
+  - [Requesting Certificates](Web-UI-Requesting-Certificates)
+  - [Approving Requests](Web-UI-Approving-Requests)
+  - [Managing Certificates](Web-UI-Managing-Certificates)
+  - [Templates and Policies](Web-UI-Templates-and-Policies)
+  - [Issuers and Trust](Web-UI-Issuers-and-Trust)
+  - [Settings](Web-UI-Settings)
+  - [Access and Approvals](Web-UI-Access-and-Approvals)
+  - [Post-Quantum](Web-UI-Post-Quantum)
+  - [Webhooks and ACME Orders](Web-UI-Webhooks-and-ACME-Orders)
+  - [Audit Log](Web-UI-Audit-Log)
 - [Using the CLI](Using-the-CLI)
 - [Using the REST API](Using-the-REST-API)
 

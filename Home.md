@@ -15,7 +15,7 @@ This wiki covers running Qertum on your own server or development machine.
 | Run it on one server with the least effort | [Single Container](Single-Container) |
 | Run it with EST, or expose only ACME and EST | [Multi Container](Multi-Container) |
 | Run it from source to try it or develop on it | [Local Development](Local-Development) |
-| Request and manage certificates in the browser | [Using the Web UI](Using-the-Web-UI) |
+| Request and manage certificates in the browser, page by page | [Using the Web UI](Using-the-Web-UI) |
 | Script it from a terminal | [Using the CLI](Using-the-CLI) |
 | Integrate with the REST API | [Using the REST API](Using-the-REST-API) |
 | Look up an environment variable or port | [Configuration Reference](Configuration-Reference) |
