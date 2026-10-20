@@ -1,0 +1,53 @@
+> Development documentation, ahead of the releases. See [Versions](Versions) for the documentation of a release.
+
+# Requirements and Getting the Image
+
+## What you need
+
+| Item | Notes |
+|---|---|
+| A Linux, macOS or Windows host with **Docker** (Engine or Desktop) and Docker Compose v2 | Container deployments |
+| About 1 GB free RAM and a few GB of disk | The database is SQLite; growth is slow |
+| A stable **host name or IP address** | Qertum bakes it into every URL it advertises. Changing it later changes the OIDC issuer and ACME directory URL |
+| Free TCP ports | Single container: 8080–8083. Multi container: 8080–8084 |
+| A way to keep `/data` safe and backed up | See [Backup and Restore](Backup-and-Restore) |
+
+For a source build or local development you also need the **.NET 10 SDK** and, for the full stack, the **Aspire CLI 13.6 or newer**. See [Local Development](Local-Development).
+
+Optional:
+
+- A TLS-terminating reverse proxy (Caddy, Traefik, nginx) for the web UI, identity and API: [TLS and Reverse Proxy](TLS-and-Reverse-Proxy).
+- A TPM 2.0 chip if you want the key ring sealed to hardware.
+- An external OpenID Connect provider if you do not want to use the built-in one.
+
+## Getting the image
+
+Qertum runs from a container image. There are two ways to get one.
+
+### Build it from the source tree
+
+From the root of the Qertum source checkout:
+
+```bash
+# single container
+docker build -f deploy/single-container/Dockerfile -t qertum:local .
+
+# multi container (one image serves all services)
+docker build -f deploy/multi-container/Dockerfile -t qertum-services:local .
+```
+
+The build needs network access to pull the .NET base images and compiles everything inside Docker; no local .NET SDK is required for this.
+
+### Pull it from a registry
+
+If your organisation or vendor publishes Qertum images to a registry, use that reference wherever this wiki says `<your-image>`:
+
+```bash
+docker pull registry.example.com/qertum:<tag>
+```
+
+Pin a specific tag instead of `latest` so that you control when you upgrade, and so you can roll back. See [Upgrading](Upgrading).
+
+## Which version am I running?
+
+Use the same release of the image and of this documentation. The wiki keeps a copy of the documentation for each release; see [Versions](Versions).
