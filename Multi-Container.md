@@ -73,7 +73,7 @@ TPM_DEVICE=/dev/tpmrm0 TPM_GROUP=105 docker compose \
   --env-file deploy/multi-container/.env up -d
 ```
 
-A TPM-sealed key never leaves that TPM, so a backup restored onto other hardware cannot decrypt the CA key. Read [Backup and Restore](Backup-and-Restore#tpm-sealed-keys-and-moving-hardware) before enabling it. This path has not been tested on real hardware.
+A TPM-sealed key never leaves that TPM, so a backup restored onto other hardware cannot decrypt the CA key. Read [Backup and Restore](Backup-and-Restore#tpm-sealed-keys-and-moving-hardware) before enabling it. It has been run once, on one x86_64 TPM 2.0 (migration to the TPM, restart, issuing before and after, a sealed backup that cannot be read without the TPM). Other TPMs, firmware TPMs, arm64, and leaving TPM storage again are not tested. Try it on a spare machine first.
 
 ## Moving from the single container
 

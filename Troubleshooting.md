@@ -38,6 +38,9 @@ The key must be readable by UID 1654: `chown 1654 tls.key && chmod 400 tls.key`.
 ### I remapped a port and sign-in or ACME broke
 Qertum advertises its port numbers in the OIDC authority, redirect URIs and ACME directory. A published host port must equal the container port. If you must change one, set the matching `WEB_PORT`, `IDENTITY_PORT`, `API_PORT`, `ACME_PORT` or `EST_PORT` to the published value.
 
+### TPM: Settings does not offer "Local TPM", or the API reports the TPM unavailable
+The service processes need the TPM device **and** its group. Pass both (`devices:` and `group_add:` with the numeric group of `/dev/tpmrm0`, which `stat -c %g /dev/tpmrm0` prints), for every container that builds the key ring. Images built before 2026-10-20 dropped the group when the container dropped from root, so the TPM was never usable; pull the image again if yours is older. Check with `curl <api>/v1/secret-storage/status` (needs a token): `tpmAvailable` must be `true`.
+
 ### TPM: services stop with a `tpm2_*` error
 `'tpm2_load ...' exited with code ...` means the TPM that sealed the key is cleared, replaced, or not passed through. Check the device and group are passed to the container. If the TPM is gone, see [Backup and Restore](Backup-and-Restore#tpm-sealed-keys-and-moving-hardware): the sealed data is not recoverable, and an older backup from before TPM storage is the way back.
 
