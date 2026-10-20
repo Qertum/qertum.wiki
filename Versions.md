@@ -4,6 +4,6 @@ The pages in this wiki describe the newest documentation. Each release has its o
 
 | Release | Documentation |
 |---|---|
-| development (unreleased) | [Home](Home) |
+| alpha-02 | [Home](Home) |
 
-To see which release you run: `docker image inspect <your-image>` and look at the image tag you pulled.
+To see which release you run: `docker image inspect qertum/qertum` and look at the image tag you pulled.

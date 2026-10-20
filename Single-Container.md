@@ -1,4 +1,4 @@
-> Development documentation, ahead of the releases. See [Versions](Versions) for the documentation of a release.
+> Documentation for the image tag **alpha-02**. See [Versions](Versions) for the documentation of a release.
 
 # Single Container
 
