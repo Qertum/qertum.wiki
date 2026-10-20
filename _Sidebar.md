@@ -11,6 +11,12 @@
 - [Local Development](Local-Development)
 - [TLS and Reverse Proxy](TLS-and-Reverse-Proxy)
 
+**Use**
+
+- [Using the Web UI](Using-the-Web-UI)
+- [Using the CLI](Using-the-CLI)
+- [Using the REST API](Using-the-REST-API)
+
 **Operate**
 
 - [Configuration Reference](Configuration-Reference)
