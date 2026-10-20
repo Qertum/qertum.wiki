@@ -32,6 +32,8 @@
 
 - [Configuration Reference](Configuration-Reference)
 - [Backup and Restore](Backup-and-Restore)
+- [Identity Providers](Identity-Providers)
+- [Issuer Compromise Recovery](Issuer-Compromise-Recovery)
 - [Upgrading](Upgrading)
 - [Troubleshooting](Troubleshooting)
 

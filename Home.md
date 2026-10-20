@@ -21,6 +21,8 @@ This wiki covers running Qertum on your own server or development machine.
 | Look up an environment variable or port | [Configuration Reference](Configuration-Reference) |
 | Put TLS in front of it | [TLS and Reverse Proxy](TLS-and-Reverse-Proxy) |
 | Back up, restore, or move to new hardware | [Backup and Restore](Backup-and-Restore) |
+| Use an external identity provider, or require step-up authentication | [Identity Providers](Identity-Providers) |
+| Recover from a compromised CA key | [Issuer Compromise Recovery](Issuer-Compromise-Recovery) |
 | Install a new release | [Upgrading](Upgrading) |
 | Fix something that does not work | [Troubleshooting](Troubleshooting) |
 
