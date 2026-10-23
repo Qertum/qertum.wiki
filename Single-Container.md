@@ -1,4 +1,4 @@
-> Documentation for the image tag **alpha-02**. See [Versions](Versions) for the documentation of a release.
+> Documentation for the image tag **1.0.0-rc1**. See [Versions](Versions) for the documentation of a release.
 
 # Single Container
 
@@ -15,7 +15,7 @@ docker run -d --name qertum \
   -p 8080:8080 -p 8081:8081 -p 8082:8082 -p 8083:8083 \
   -v qertum-data:/data \
   --restart unless-stopped \
-  qertum/qertum:alpha-02
+  qertum/qertum:1.0.0-rc1
 ```
 
 - `QERTUM_HOST` is the name or IP address that browsers and ACME clients use to reach this host. **Set it.** The default, `localhost`, only works from the machine itself.
@@ -54,7 +54,7 @@ The same run as a Compose file:
 ```yaml
 services:
   qertum:
-    image: qertum/qertum:alpha-02
+    image: qertum/qertum:1.0.0-rc1
     container_name: qertum
     restart: unless-stopped
     environment:

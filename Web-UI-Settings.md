@@ -1,4 +1,4 @@
-> Documentation for the image tag **alpha-02**. See [Versions](Versions) for the documentation of a release.
+> Documentation for the image tag **1.0.0-rc1**. See [Versions](Versions) for the documentation of a release.
 
 # Settings
 
@@ -20,6 +20,7 @@ The CA's own identity.
 - **Validity period (days)**: the default lifetime for new leaf certificates, 365 unless you change it. A [template](Web-UI-Templates-and-Policies#templates) can override it.
 - **Expiring soon threshold (days)**: how close to expiry a certificate must be to be flagged on the [Dashboard](Web-UI-Dashboard-and-Notices) and to be picked up for automatic renewal. Default 30.
 - **PQC enforcement stage (CA default)**: *Off*, *Observe*, *Warn*, *Pilot* or *Enforce*. Qertum is post-quantum-first, so the default is **Enforce**, which refuses classical RSA and ECDSA keys. The page links to a preview of what each stage would do to your live certificates. See [Post-Quantum](Web-UI-Post-Quantum). Changing the stage needs the `admin` role.
+- **Issuer strength (post-quantum security level)**: *Off*, *Warn* (the default) or *Enforce*. A certificate or an intermediate CA whose post-quantum key claims a higher NIST security level than the CA key that signs it is allowed with a warning (*Warn*) or refused (*Enforce*). See [Post-Quantum](Web-UI-Post-Quantum#issuer-strength). Loosening it asks for confirmation, and changing it needs the `admin` role.
 - Further switches on this tab govern the CA approval requirement for certificates that can sign other certificates, and two-person approval, see [Access and Approvals](Web-UI-Access-and-Approvals#two-person-approval).
 
 ## Renewal

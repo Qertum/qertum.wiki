@@ -1,4 +1,4 @@
-> Documentation for the image tag **alpha-02**. See [Versions](Versions) for the documentation of a release.
+> Documentation for the image tag **1.0.0-rc1**. See [Versions](Versions) for the documentation of a release.
 
 # Post-Quantum
 
@@ -16,7 +16,7 @@ The **PQC enforcement stage** decides what happens to a request, renewal or appr
 | **Pilot** | New requests are refused; renewals of existing classical certificates are still allowed, with a warning |
 | **Enforce** | Every request, renewal, approval and CA import with a classical key is refused. No grace period and no per-request override; only an administrator-granted, time-limited exception admits one |
 
-The default is **Enforce**. Always allowed at every stage: a post-quantum algorithm (ML-DSA-44, -65, -87, SLH-DSA-SHA2-128S, -128F), a paired classical plus ML-DSA certificate, or a composite ML-DSA one (valid only if its ML-DSA half verifies, so it cannot be downgraded to its classical half).
+The default is **Enforce**. Always allowed at every stage: a post-quantum algorithm (ML-DSA-44, -65, -87, SLH-DSA-SHA2 at 128, 192 and 256 bits, S and F), a paired classical plus ML-DSA certificate, or a composite ML-DSA one (valid only if its ML-DSA half verifies, so it cannot be downgraded to its classical half).
 
 The stage governs the keys in certificates this CA issues and nothing else. It does not change how ACME clients sign requests, how the identity service signs tokens, or the TLS key exchange any of these run over. It is the key exchange, not the certificate, that protects traffic from harvest-now-decrypt-later attacks.
 
@@ -42,6 +42,21 @@ When classical certificates or requests exist, a list under the table names each
 Below it, **Observed traffic** counts classical requests seen over the diagnostic retention window (30 days), per template and source, with the number of distinct identities. That is the list of teams you would surprise by tightening the stage.
 
 Every figure describes what would happen if the certificate were renewed, or the request approved, today. It says nothing about whether the software that uses a certificate can handle its key.
+
+## Issuer strength
+
+A CA that signs a certificate vouches for its key. The **issuer-strength** setting (Settings, Issuance; `qca ca strength`) compares the NIST security level of the post-quantum key in a certificate with the level of the CA key that signs it:
+
+| Key | Level |
+|---|---|
+| SLH-DSA-SHA2-128, ML-KEM-512 | 1 |
+| ML-DSA-44 | 2 |
+| ML-DSA-65, SLH-DSA-SHA2-192, ML-KEM-768 | 3 |
+| ML-DSA-87, SLH-DSA-SHA2-256, ML-KEM-1024 | 5 |
+
+A composite or hybrid certificate counts by its ML-DSA part, and a signing plus encryption pair by its ML-DSA part. In **Warn** (the default) a certificate whose key claims more than its issuer's key is issued with a warning naming both levels; in **Enforce** it is refused as a policy violation; **Off** skips the comparison. The same mode governs creating an intermediate CA: its key may not claim a higher level than its parent's.
+
+Only the CA that signs the certificate is compared, and **a classical (RSA or ECDSA) issuer is exempt**, so a P-384 root can still sign an ML-DSA-87 intermediate during a migration. A classical subject key has no post-quantum level and is not judged here. The check runs on create, renew, update, approval and again just before signing, and the preview shows the same verdict. It compares the level a key claims; it does not say the CA's own certificate chain is sound.
 
 ## PQC exceptions
 

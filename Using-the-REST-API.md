@@ -1,4 +1,4 @@
-> Documentation for the image tag **alpha-02**. See [Versions](Versions) for the documentation of a release.
+> Documentation for the image tag **1.0.0-rc1**. See [Versions](Versions) for the documentation of a release.
 
 # Using the REST API
 
@@ -175,6 +175,7 @@ To ask whether policy would accept a request without creating it, `POST /v1/cert
 | `PUT /v1/settings` | settings | Change settings |
 | `PUT /v1/settings/pqc-stage` | admin | Post-quantum enforcement stage |
 | `PUT /v1/settings/ca-approval` | admin | Who approves CA-capable requests |
+| `PUT /v1/settings/issuer-strength` | admin | Off, Warn or Enforce: a key may not claim a higher post-quantum level than its issuer |
 | `PUT /v1/settings/two-person-approval` | admin | Switch two-person approval |
 | `POST /v1/approvals` | signed in | Ask a second administrator to approve |
 | `POST /v1/approvals/{id}/approve` | signed in | Approve (a different administrator than the requester) |
