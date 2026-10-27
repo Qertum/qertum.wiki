@@ -1,4 +1,4 @@
-> Documentation for the image tag **1.0.0-rc1**. See [Versions](Versions) for the documentation of a release.
+> Documentation for the image tag **1.0.0-rc1.1**. See [Versions](Versions) for the documentation of a release.
 
 # Issuer compromise recovery
 
@@ -108,6 +108,19 @@ The CA key lived on the server, so the whole CA is replaced.
 2. Replace every certificate (renew in bulk, or re-issue from the templates) and re-trust the new root everywhere,
    as in case B step 5.
 3. Check `GET /v1/issuers/trust-bundle` holds only the new root.
+
+### If the root's certificate was revoked instead
+
+Revoking the certificate of a root (or of an installed intermediate) takes that issuer out of service at once: it stops
+issuing, stops being the default, and keeps answering CRL and OCSP for what it signed. Settings, Issuance, **When a CA
+certificate is revoked** (`qca ca revoked-issuer`) chooses how far this goes:
+
+- **HardStop** (the default): the issuer and every issuer below it are retired. With no issuer left that can sign, the CA
+  reports itself not initialized, every request is refused with 409, and the web UI sends administrators to onboarding.
+  Generate or import a new root there **without** `force` and without the replace confirmation; the old issuer is not
+  destroyed, so its CRL and OCSP keep working until you archive it. Then replace and re-trust as in case B step 5.
+- **Retire**: only the revoked issuer is retired. Issuers below it keep issuing until you retire them, and another active
+  issuer can be made the default.
 
 ## Expected recovery time
 

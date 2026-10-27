@@ -1,4 +1,4 @@
-> Documentation for the image tag **1.0.0-rc1**. See [Versions](Versions) for the documentation of a release.
+> Documentation for the image tag **1.0.0-rc1.1**. See [Versions](Versions) for the documentation of a release.
 
 # Single Container
 
@@ -15,10 +15,10 @@ docker run -d --name qertum \
   -p 8080:8080 -p 8081:8081 -p 8082:8082 -p 8083:8083 \
   -v qertum-data:/data \
   --restart unless-stopped \
-  qertum/qertum:1.0.0-rc1
+  qertum/qertum:1.0.0-rc1.1
 ```
 
-- `QERTUM_HOST` is the name or IP address that browsers and ACME clients use to reach this host. **Set it.** The default, `localhost`, only works from the machine itself.
+- `QERTUM_HOST` is the name or IP address that browsers and ACME clients use to reach this host. **Set it.** The default, `localhost`, only works from the machine itself. Browse to Qertum with exactly the text you gave as `QERTUM_HOST`: `localhost`, `127.0.0.1` and the machine's LAN IP are different values, and a browser address that differs from it fails sign-in with `The specified 'redirect_uri' is not valid for this client application` (ID2043).
 - Published host ports must **equal** the container ports. Qertum advertises these port numbers in the OIDC authority and the ACME directory URL. If you must remap one, set the matching `WEB_PORT`, `IDENTITY_PORT`, `API_PORT` or `ACME_PORT` to the same value.
 - `/data` can be a named volume (as above) or a bind mount such as `/srv/qertum:/data`. The container starts as root only to make `/data` writable for its unprivileged user (UID 1654), then drops privileges.
 
@@ -54,7 +54,7 @@ The same run as a Compose file:
 ```yaml
 services:
   qertum:
-    image: qertum/qertum:1.0.0-rc1
+    image: qertum/qertum:1.0.0-rc1.1
     container_name: qertum
     restart: unless-stopped
     environment:

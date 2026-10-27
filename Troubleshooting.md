@@ -1,4 +1,4 @@
-> Documentation for the image tag **1.0.0-rc1**. See [Versions](Versions) for the documentation of a release.
+> Documentation for the image tag **1.0.0-rc1.1**. See [Versions](Versions) for the documentation of a release.
 
 # Troubleshooting
 
@@ -52,7 +52,7 @@ The service processes need the TPM device **and** its group. Pass both (`devices
 - To start over on a lab instance, stop the container and remove `users.json` from `/data/identity`; the next start seeds `admin` again. Only do this when you accept losing the other users.
 
 ### Sign-in fails with `invalid_redirect_uri` or a redirect mismatch
-The web client's registered redirect URI does not match the address you browse to. Common causes: you put a TLS proxy in front but did not set `Services__webfrontend__https__0`, or `QERTUM_HOST` or `WEB_PORT` differs from the address in your browser. See [TLS and Reverse Proxy](TLS-and-Reverse-Proxy).
+The error reads `The specified 'redirect_uri' is not valid for this client application` (ID2043). The web client's registered redirect URI does not match the address you browse to. The match is exact text: `localhost`, `127.0.0.1` and the machine's LAN IP are different values, so with `QERTUM_HOST=127.0.0.1` open `http://127.0.0.1:8080`, not `http://localhost:8080`. Common causes: you put a TLS proxy in front but did not set `Services__webfrontend__https__0`, or `QERTUM_HOST` or `WEB_PORT` differs from the address in your browser. See [TLS and Reverse Proxy](TLS-and-Reverse-Proxy).
 
 ### The API answers 401 to valid tokens
 `Identity__Authority` must equal the token's `iss` claim exactly, including scheme, host, port and any path (Keycloak: `https://host/realms/<realm>`). Also check `aud` contains `qertum-api` (or your `Identity__Audience`), and that clocks are in sync across hosts. Revoked tokens stay valid until they expire.
