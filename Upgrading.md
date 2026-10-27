@@ -32,6 +32,14 @@ docker compose -f deploy/multi-container/docker-compose.yml \
 
 Also refresh your copy of the `deploy/multi-container/` folder from the same release, so the compose file matches the image.
 
+## Notes for specific releases
+
+- **1.0.0-rc1.1**: the first start applies one migration. It adds the setting *When a CA certificate is revoked*
+  (Settings, Issuance) with the value *HardStop*, and a column that records when an issuer was taken out of service.
+  Nothing changes until a CA certificate is revoked. From then on a revoked root or intermediate stops issuing at once;
+  see [Issuer Compromise Recovery](Issuer-Compromise-Recovery). Choose *Retire* in Settings if you want only the
+  revoked issuer retired. A request body the API cannot read now answers 400 instead of 500.
+
 ## Check afterwards
 
 - `docker ps` shows every container `healthy`.

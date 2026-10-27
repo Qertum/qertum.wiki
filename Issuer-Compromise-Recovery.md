@@ -119,6 +119,11 @@ certificate is revoked** (`qca ca revoked-issuer`) chooses how far this goes:
   reports itself not initialized, every request is refused with 409, and the web UI sends administrators to onboarding.
   Generate or import a new root there **without** `force` and without the replace confirmation; the old issuer is not
   destroyed, so its CRL and OCSP keep working until you archive it. Then replace and re-trust as in case B step 5.
+
+  ![After a hard stop every web page opens Set Up Certificate Authority until a new root exists](https://raw.githubusercontent.com/wiki/Qertum/qertum/images/onboarding-after-revocation.png)
+
+  Until the new root exists the web UI opens this page for every address, so use `qca issuers list` and the REST API
+  to inspect the old issuer in the meantime. Its CRL and OCSP answers are not affected.
 - **Retire**: only the revoked issuer is retired. Issuers below it keep issuing until you retire them, and another active
   issuer can be made the default.
 
