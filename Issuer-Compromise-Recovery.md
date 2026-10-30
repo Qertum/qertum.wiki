@@ -1,4 +1,4 @@
-> Documentation for the image tag **1.0.0-rc1.1**. See [Versions](Versions) for the documentation of a release.
+> Documentation for the image tag **1.0.0-rc2**. See [Versions](Versions) for the documentation of a release.
 
 # Issuer compromise recovery
 
@@ -39,6 +39,8 @@ media or passphrase were.
 
 Goal: stop it issuing, make relying parties distrust it, move every service to a new intermediate. The root, and
 so every trust store, stays as it is.
+
+Shortcut: **renewing** the old intermediate (Issuers page **Renew**, or `qca issuers renew <old-id>`) does steps 2, 5 and 6 in one go: a new key under the same name, signed through the same request file and install, and at install it becomes the default and takes over the template pins while the old one is retired. Steps 7 to 12 stay the same. The timings below were measured with the separate steps.
 
 1. **Describe the old intermediate.** `qca issuers list`, then `qca issuers show <old-id>`. Note its serial number
    (hex), name constraints and path length: the replacement must be at least as strict.
@@ -116,14 +118,22 @@ issuing, stops being the default, and keeps answering CRL and OCSP for what it s
 certificate is revoked** (`qca ca revoked-issuer`) chooses how far this goes:
 
 - **HardStop** (the default): the issuer and every issuer below it are retired. With no issuer left that can sign, the CA
-  reports itself not initialized, every request is refused with 409, and the web UI sends administrators to onboarding.
-  Generate or import a new root there **without** `force` and without the replace confirmation; the old issuer is not
-  destroyed, so its CRL and OCSP keep working until you archive it. Then replace and re-trust as in case B step 5.
+  reports itself not initialized, every request is refused with 409, and the web UI shows a banner with **Renew it** and
+  **Set up a new CA** links. Either way the CA gets a new key and the old issuer is not destroyed, so its CRL and OCSP
+  keep working until you archive it:
+  - **Renew** the revoked root certificate (open it from **Revoked**, choose **Renew**, approve the request;
+    `qca cert renew <request id>`): the new root keeps the old name, organisation, algorithm and validity and becomes
+    the default as soon as the renewal is signed.
+  - **Renew** a revoked intermediate whose key Qertum held (Issuers page, **Renew**, or `qca issuers renew <id>`): a
+    new key under the same name, signed by its parent at once when Qertum holds the parent's key, otherwise through
+    the request file and install; it takes the old one's default seat and template pins.
+  - Or generate or import a new root in onboarding **without** `force` and without the replace confirmation.
 
-  ![After a hard stop every web page opens Set Up Certificate Authority until a new root exists](https://raw.githubusercontent.com/wiki/Qertum/qertum/images/onboarding-after-revocation.png)
+  After a root renewal, renew the intermediates below it the same way: each is then signed by the new root. Then
+  replace and re-trust as in case B step 5.
 
-  Until the new root exists the web UI opens this page for every address, so use `qca issuers list` and the REST API
-  to inspect the old issuer in the meantime. Its CRL and OCSP answers are not affected.
+  Until the new root exists every other page stays open, including the Issuers page and the audit log, so you can
+  inspect the old issuer, its CRL and its history. Onboarding itself says that the previous CA was revoked.
 - **Retire**: only the revoked issuer is retired. Issuers below it keep issuing until you retire them, and another active
   issuer can be made the default.
 

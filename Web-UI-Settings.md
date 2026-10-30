@@ -1,4 +1,4 @@
-> Documentation for the image tag **1.0.0-rc1.1**. See [Versions](Versions) for the documentation of a release.
+> Documentation for the image tag **1.0.0-rc2**. See [Versions](Versions) for the documentation of a release.
 
 # Settings
 
@@ -21,7 +21,7 @@ The CA's own identity.
 - **Expiring soon threshold (days)**: how close to expiry a certificate must be to be flagged on the [Dashboard](Web-UI-Dashboard-and-Notices) and to be picked up for automatic renewal. Default 30.
 - **PQC enforcement stage (CA default)**: *Off*, *Observe*, *Warn*, *Pilot* or *Enforce*. Qertum is post-quantum-first, so the default is **Enforce**, which refuses classical RSA and ECDSA keys. The page links to a preview of what each stage would do to your live certificates. See [Post-Quantum](Web-UI-Post-Quantum). Changing the stage needs the `admin` role.
 - **Issuer strength (post-quantum security level)**: *Off*, *Warn* (the default) or *Enforce*. A certificate or an intermediate CA whose post-quantum key claims a higher NIST security level than the CA key that signs it is allowed with a warning (*Warn*) or refused (*Enforce*). See [Post-Quantum](Web-UI-Post-Quantum#issuer-strength). Loosening it asks for confirmation, and changing it needs the `admin` role.
-- **When a CA certificate is revoked**: *HardStop* (the default) or *Retire*. Either way the revoked CA stops issuing at once, stops being the default and keeps answering CRL and OCSP. *HardStop* also retires every CA below it, so when no CA that can sign is left the CA reports itself not initialized and an administrator creates or imports a new root in onboarding. *Retire* leaves the rest of the hierarchy as it is. Only an administrator can change it, and moving to *Retire* asks first. See [Issuer Compromise Recovery](Issuer-Compromise-Recovery).
+- **When a CA certificate is revoked**: *HardStop* (the default) or *Retire*. Either way the revoked CA stops issuing at once, stops being the default and keeps answering CRL and OCSP. *HardStop* also retires every CA below it, so when no CA that can sign is left the CA reports itself not initialized until the revoked CA is renewed with a new key under the same name (a root from its certificate page, see [Renewing](Web-UI-Managing-Certificates#renewing); an intermediate with **Renew** on the Issuers page, see [Issuers and Trust](Web-UI-Issuers-and-Trust#intermediates)) or an administrator creates or imports a new root in onboarding. *Retire* leaves the rest of the hierarchy as it is. Only an administrator can change it, and moving to *Retire* asks first. See [Issuer Compromise Recovery](Issuer-Compromise-Recovery).
 
 ![The Issuance tab scrolled to the CA approval, issuer strength and revoked-CA settings](https://raw.githubusercontent.com/wiki/Qertum/qertum/images/settings-revoked-issuer.png)
 
@@ -29,7 +29,7 @@ The CA's own identity.
 
 ## Renewal
 
-- **Automatically revoke the source certificate when a renewal request is approved**: off by default, which leaves the old certificate valid until it expires, so a rollout can overlap. Turn it on if you want the old one revoked as *superseded* the moment the renewal is approved.
+- **Automatically revoke the source certificate when a renewal request is approved**: off by default, which leaves the old certificate valid until it expires, so a rollout can overlap. Turn it on if you want the old one revoked as *superseded* the moment the renewal is approved. It never applies to the root CA certificate: renewing the root retires the old one instead, which keeps what it signed valid.
 - **Enable automatic renewal scheduling**: when on, a background job periodically looks for issued certificates nearing expiry and files renewal requests for them. Certificates managed by ACME are left alone (their clients renew themselves), and certificates that already have a renewal in flight are skipped.
 
 ## Revocation

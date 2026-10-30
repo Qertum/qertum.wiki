@@ -1,4 +1,4 @@
-> Documentation for the image tag **1.0.0-rc1.1**. See [Versions](Versions) for the documentation of a release.
+> Documentation for the image tag **1.0.0-rc2**. See [Versions](Versions) for the documentation of a release.
 
 # Managing Certificates
 
@@ -8,7 +8,7 @@ Part of [Using the Web UI](Using-the-Web-UI). Once a request is issued it become
 
 Under **Certificates** in the sidebar:
 
-- **All Certificates** shows every issued certificate, including revoked ones, with the requester, status, valid-from and valid-to dates and the time remaining. Chips filter by **Valid**, **Expiring**, **Expired**, **Revoking** (a revocation that is queued but not yet done) and **Revoked**, each with a count, and the search box finds a common name or requester.
+- **All Certificates** shows every issued certificate, including revoked ones, with the requester, status, valid-from and valid-to dates and the time remaining. **Show only valid certificates** is ticked by default: it leaves out certificates that are expired, revoked or being revoked, or signed under a CA whose certificate is revoked or expired. A renewed certificate stays until it expires, so during the overlap you see both the original and its renewal, which tells you the new one still has to be installed. Chips filter by **Valid** (not expiring within 30 days), **Expiring**, **Expired**, **Revoking** (a revocation that is queued but not yet done) and **Revoked**, each with a count; the last three appear when the box is unticked. The search box finds a common name or requester.
 - **Expired** lists certificates past their end date. An empty list says so and tells you all active certificates are within their validity period.
 - **Revoked** lists certificates revoked before they expired, with their original validity period and the time they were revoked.
 
@@ -65,9 +65,13 @@ Downloading a private key or PFX is limited to the certificate's owner and admin
 
 Choose an optional **reason**: *Key Compromise*, *Superseded*, *Affiliation Changed*, *Cessation of Operation* or *Unspecified*. The dialog warns that this cannot be undone. The certificate is first marked as **Revoking**, then **Revoked** once the CA has processed it; after that it appears in the CRL and the OCSP responder answers it as revoked. Clients only notice if they check revocation, so keep certificate lifetimes short too.
 
+Revoking a **CA certificate** shows an extra warning. For the root, the CA stops issuing until it is renewed or replaced. For any other CA certificate (an intermediate, or any certificate marked as a CA), every certificate it signed fails for clients that check revocation, and if Qertum issues from that CA it stops signing at once, by default together with every CA below it. If it was the default issuer, all issuance stops until another CA is made the default on the **Issuers** page. A revoked CA keeps answering CRL and OCSP for what it signed. **Settings, Issuance, When a CA certificate is revoked** chooses whether the CAs below it stop too.
+
 ## Renewing
 
 **Renew** files a new request for the same certificate, copying the common name, type, algorithm, names and validity. The new request goes through approval like any other. By default the old certificate stays valid until it expires or you revoke it, so the rollout has an overlap; an administrator can instead have Qertum revoke the old one automatically when the renewal is approved, see [Settings](Web-UI-Settings#renewal). **View Original Request** jumps to the request the certificate came from.
+
+Renewing the **root CA certificate** works differently: once the renewal is approved, the CA gets a **new key** under the same name, organisation, algorithm and validity, and that new root becomes the default issuer. The old root is retired, not destroyed, so what it signed stays checkable through its CRL and OCSP; it is never revoked automatically. Clients must trust the new root. This is also the way back after the root certificate was revoked: renew it from **Revoked** instead of setting up a new CA. Install the new root on every relying party, then renew the certificates the old root signed.
 
 ## Bulk actions
 

@@ -1,4 +1,4 @@
-> Documentation for the image tag **1.0.0-rc1.1**. See [Versions](Versions) for the documentation of a release.
+> Documentation for the image tag **1.0.0-rc2**. See [Versions](Versions) for the documentation of a release.
 
 # Upgrading
 
@@ -34,6 +34,11 @@ Also refresh your copy of the `deploy/multi-container/` folder from the same rel
 
 ## Notes for specific releases
 
+- **1.0.0-rc2**: the first start applies two migrations: issuer names are no longer unique (a renewed CA keeps its
+  name) and each issuer records which issuer it renews. Certificates, CAs, the CRL, sign-in and the audit log carry
+  over unchanged, and the audit hash chains continue. Set `QERTUM_HOST` to the public address exactly as users type
+  it; behind a TLS proxy also set `QERTUM_PUBLIC_SCHEME=https` (single container) or `QERTUM_SCHEME=https` (multi
+  container), which sign-in behind a proxy now needs. The web UI has a new look, so pictures in older guides differ.
 - **1.0.0-rc1.1**: the first start applies one migration. It adds the setting *When a CA certificate is revoked*
   (Settings, Issuance) with the value *HardStop*, and a column that records when an issuer was taken out of service.
   Nothing changes until a CA certificate is revoked. From then on a revoked root or intermediate stops issuing at once;

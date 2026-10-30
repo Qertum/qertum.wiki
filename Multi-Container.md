@@ -1,4 +1,4 @@
-> Documentation for the image tag **1.0.0-rc1.1**. See [Versions](Versions) for the documentation of a release.
+> Documentation for the image tag **1.0.0-rc2**. See [Versions](Versions) for the documentation of a release.
 
 # Multi Container
 
@@ -31,10 +31,10 @@ Services start in dependency order on health: Redis and identity, then the API, 
 | Variable | Required | Meaning |
 |---|---|---|
 | `QERTUM_IMAGE` | yes | Image reference |
-| `QERTUM_HOST` | yes | Name or IP that browsers, ACME/EST clients **and the other containers** use. **Not `localhost`**: inside a container that is the container itself, and `apiservice` and `webfrontend` refuse to start (exit 64). On Docker Desktop, `host.docker.internal` works for a local trial |
+| `QERTUM_HOST` | yes | Public name or IP that browsers, ACME/EST clients **and the other containers** use, exactly as users type it (no NAT, DNS alias or other name in between; a different browser address fails sign-in with ID2043). **Not `localhost`**: inside a container that is the container itself, and `apiservice` and `webfrontend` refuse to start (exit 64). On Docker Desktop, `host.docker.internal` works for a local trial |
 | `QERTUM_EST_TLS_CERT`, `QERTUM_EST_TLS_KEY` | yes | Host paths of the EST server certificate chain and key (PEM) |
 | `QERTUM_DATA` | no | Host path or volume for `/data` (default: named volume `qertum-data`) |
-| `QERTUM_SCHEME` | no | `http` (default) or `https` for web, identity and API when a proxy terminates TLS for them. Never for ACME or EST |
+| `QERTUM_SCHEME` | no | `http` (default) or `https` for web, identity and API when a proxy terminates TLS for them. Never for ACME or EST  With `http` the web, identity and API containers log a warning at every start, and the API and web UI log one again on startup: sign-in, tokens and the admin password are then unencrypted. |
 | `WEB_PORT`, `IDENTITY_PORT`, `API_PORT`, `ACME_PORT`, `EST_PORT` | no | Advertised and published ports (defaults 8080–8084). Containers always listen on 8080–8084 inside |
 | `ACME_SCHEME` | no | `http` (default) or `https`; the scheme ACME advertises. Use `https` only when the ACME container terminates TLS itself |
 | `SEED_ADMIN_PASSWORD` | no | First-run admin password. Unset means `password`, which the first login forces you to change |

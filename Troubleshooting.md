@@ -1,4 +1,4 @@
-> Documentation for the image tag **1.0.0-rc1.1**. See [Versions](Versions) for the documentation of a release.
+> Documentation for the image tag **1.0.0-rc2**. See [Versions](Versions) for the documentation of a release.
 
 # Troubleshooting
 
@@ -38,6 +38,8 @@ The key must be readable by UID 1654: `chown 1654 tls.key && chmod 400 tls.key`.
 ### I remapped a port and sign-in or ACME broke
 Qertum advertises its port numbers in the OIDC authority, redirect URIs and ACME directory. A published host port must equal the container port. If you must change one, set the matching `WEB_PORT`, `IDENTITY_PORT`, `API_PORT`, `ACME_PORT` or `EST_PORT` to the published value.
 
+**Corner case: `QERTUM_HOST=localhost` with a remapped port (single container).** Sign-in may still work, but every API call answers 401, and the log says `Token rejected: its issuer ... does not equal Identity:Authority`. The API and web UI fetch the identity service's metadata from the advertised address, and inside the container `localhost` is the container itself: nothing listens on the remapped port there (the services always listen on 8080-8083 inside). Either keep the published ports equal to 8080-8083, or set `QERTUM_HOST` to the machine's host name or IP address, which the container reaches through the published port.
+
 ### TPM: Settings does not offer "Local TPM", or the API reports the TPM unavailable
 The service processes need the TPM device **and** its group. Pass both (`devices:` and `group_add:` with the numeric group of `/dev/tpmrm0`, which `stat -c %g /dev/tpmrm0` prints), for every container that builds the key ring. Images built before 2026-10-20 dropped the group when the container dropped from root, so the TPM was never usable; pull the image again if yours is older. Check with `curl <api>/v1/secret-storage/status` (needs a token): `tpmAvailable` must be `true`.
 
@@ -52,7 +54,7 @@ The service processes need the TPM device **and** its group. Pass both (`devices
 - To start over on a lab instance, stop the container and remove `users.json` from `/data/identity`; the next start seeds `admin` again. Only do this when you accept losing the other users.
 
 ### Sign-in fails with `invalid_redirect_uri` or a redirect mismatch
-The error reads `The specified 'redirect_uri' is not valid for this client application` (ID2043). The web client's registered redirect URI does not match the address you browse to. The match is exact text: `localhost`, `127.0.0.1` and the machine's LAN IP are different values, so with `QERTUM_HOST=127.0.0.1` open `http://127.0.0.1:8080`, not `http://localhost:8080`. Common causes: you put a TLS proxy in front but did not set `Services__webfrontend__https__0`, or `QERTUM_HOST` or `WEB_PORT` differs from the address in your browser. See [TLS and Reverse Proxy](TLS-and-Reverse-Proxy).
+The error reads `The specified 'redirect_uri' is not valid for this client application` (ID2043). The web client's registered redirect URI does not match the address you browse to. The match is exact text: `localhost`, `127.0.0.1` and the machine's LAN IP are different values, so with `QERTUM_HOST=127.0.0.1` open `http://127.0.0.1:8080`, not `http://localhost:8080`. Common causes: `QERTUM_HOST` is an internal name or IP while users browse to a public name that NAT, a DNS alias or a proxy maps to it (set `QERTUM_HOST` to the public name itself), you put a TLS proxy in front but did not set `QERTUM_PUBLIC_SCHEME=https` (single container) or `QERTUM_SCHEME=https` (multi container), or `WEB_PORT` differs from the port in your browser. The container log prints the exact address to open on every start. See [TLS and Reverse Proxy](TLS-and-Reverse-Proxy).
 
 ### The API answers 401 to valid tokens
 `Identity__Authority` must equal the token's `iss` claim exactly, including scheme, host, port and any path (Keycloak: `https://host/realms/<realm>`). Also check `aud` contains `qertum-api` (or your `Identity__Audience`), and that clocks are in sync across hosts. Revoked tokens stay valid until they expire.
@@ -87,6 +89,9 @@ The CA has not been onboarded yet. Create or import a root in the web UI.
 
 ### A request stays in `Approved` or `Processing`
 The queue consumer signs approved requests. Check it is running (`docker logs qertum-queueconsumer`, or the single container's log) and that the `ca.queue.depth` metric is not stuck. After a restart it resumes.
+
+### A certificate or CA is missing from the list
+**Show only valid certificates** is ticked by default on All Certificates and on the Issuers page. It hides what can no longer be used: expired, revoked or revoking certificates, anything signed under a CA whose certificate is revoked or expired, and archived or destroyed CAs. Untick it to see everything. The revoked-CA banner's **Renew it** link opens the Issuers page with it unticked.
 
 ### A revoked certificate still validates
 Relying parties use a cached CRL until it expires. The CRL is at `/crl` on the API port. Check its age; the queue consumer refreshes it on a schedule.

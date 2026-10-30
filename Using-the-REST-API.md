@@ -1,4 +1,4 @@
-> Documentation for the image tag **1.0.0-rc1.1**. See [Versions](Versions) for the documentation of a release.
+> Documentation for the image tag **1.0.0-rc2**. See [Versions](Versions) for the documentation of a release.
 
 # Using the REST API
 
@@ -79,8 +79,8 @@ To ask whether policy would accept a request without creating it, `POST /v1/cert
 | `GET /v1/certificate-requests` | view | List requests (paged) |
 | `GET /v1/certificate-requests/status-counts` | view | Counts by status |
 | `GET /v1/certificate-requests/summary` | view | Summary figures |
-| `GET /v1/certificate-requests/issued` | view | Issued certificates |
-| `GET /v1/certificate-requests/issued/validity-counts` | view | Issued, grouped by remaining validity |
+| `GET /v1/certificate-requests/issued` | view | Issued certificates; `validOnly=true` leaves out expired, revoked and revoking ones and those under a revoked or expired CA |
+| `GET /v1/certificate-requests/issued/validity-counts` | view | Issued, grouped by remaining validity; takes `validOnly=true` too |
 | `GET /v1/certificate-requests/rejected` | view | Rejected requests |
 | `GET /v1/certificate-requests/revoked` | view | Revoked certificates |
 | `GET /v1/certificate-requests/expired` | view | Expired certificates |
@@ -144,8 +144,9 @@ To ask whether policy would accept a request without creating it, `POST /v1/cert
 | `GET /v1/ca/certificate` | signed in | The CA certificate |
 | `POST /v1/ca/generate` | settings | Generate a root CA |
 | `POST /v1/ca/import` | settings | Import a CA |
-| `GET /v1/issuers` | view | List issuers |
+| `GET /v1/issuers` | view | List issuers; `validOnly=true` leaves out revoked, expired, archived and destroyed ones and those under a revoked or expired CA |
 | `GET /v1/issuers/{id}` | view | One issuer |
+| `POST /v1/issuers/{id}/renew` | admin | Renew an intermediate with a new key under the same name; finishes at once when Qertum holds the parent's key, else returns a request file for the parent to sign |
 | `GET /v1/issuers/{id}/certificate` | none | Issuer certificate, `format=der` for DER |
 | `GET /v1/issuers/{id}/chain` | none | Chain to the root |
 | `GET /v1/issuers/trust-bundle` | none | Roots of every active or retired issuer |

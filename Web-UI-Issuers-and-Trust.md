@@ -1,4 +1,4 @@
-> Documentation for the image tag **1.0.0-rc1.1**. See [Versions](Versions) for the documentation of a release.
+> Documentation for the image tag **1.0.0-rc2**. See [Versions](Versions) for the documentation of a release.
 
 # Issuers and Trust
 
@@ -25,6 +25,8 @@ Generating the CA files a **root CA request**, and the page then says *Root CA A
 
 ![The Issuing CAs page listing the root with its status, algorithm and downloads](https://raw.githubusercontent.com/wiki/Qertum/qertum/images/issuers.png)
 
+**Show only valid certificates** is ticked by default and leaves out CAs whose certificate is revoked or expired (and the CAs below them), and archived or destroyed ones. A retired CA whose certificate is still valid stays, such as the old root after a renewal: both roots then carry the same name, and the serial number, subject key and validity dates tell them apart. Untick it to see every issuer.
+
 Each row shows the name (a **Default** badge marks the issuer that signs new certificates unless a template is pinned to another), the **status** (*Active* or retired, and *Online* if Qertum holds its key), subject, algorithm, valid-to date, name **constraints**, and whether its **CRL** is published here or has to be uploaded.
 
 Per issuer you can download the **Certificate**, the **Chain** up to the root, and, as an administrator, the **Private key** or a **PFX**. Those last two are marked in red on purpose: exporting a CA private key is audited, can require step-up authentication and a second administrator, and is described in the dialog as *not a safe way to manage a CA private key*. Prefer an offline root.
@@ -39,6 +41,8 @@ Per issuer you can download the **Certificate**, the **Chain** up to the root, a
 - **Path length**: how many CA levels may sit below it. *0* means it issues leaf certificates only.
 - **Name constraints**: permitted and excluded DNS suffixes and IP ranges (CIDR), one per line, that restrict what the intermediate may ever sign.
 - **Parent**: an online parent *signs it now*; an offline parent, or a new offline root, gets a **request file** you sign on the offline machine. The intermediate waits as pending until you install the signed certificate with its chain.
+
+**Renew** appears on an intermediate that is active or revoked and whose key Qertum holds. The renewal gets a **new key** under the **same name**, subject, algorithm, constraints and parent, and takes the old intermediate's place: the default seat (if it held it, or if nothing is default because its revocation emptied it) and every template pinned to it. A live old intermediate keeps issuing until then, and is afterwards retired, not destroyed, so its CRL and OCSP keep answering. When Qertum holds the parent's key the renewal finishes at once. When the parent is an offline root or another CA, the page continues in the same ceremony as creating an intermediate: download the request file, have the parent sign it, install the certificate with its chain; the swap happens at install. A renewal of an imported intermediate must be signed by the same CA that issued the old one. CAs below a renewed intermediate are not moved; renew each of them afterwards and it is signed by the new one. After a root renewal, renewing an intermediate signs it under the new root.
 
 The same page lets you, with buttons that appear on a row when they apply to that issuer, make it the **default**, **retire** it (it stops signing new certificates but its certificates stay valid), **archive** a retired one once nothing it signed is still valid, **upload the CRL** of an offline issuer so Qertum serves it, and abandon a pending intermediate. Each of these is an administrator action recorded in the [audit log](Web-UI-Audit-Log).
 

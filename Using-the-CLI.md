@@ -1,4 +1,4 @@
-> Documentation for the image tag **1.0.0-rc1.1**. See [Versions](Versions) for the documentation of a release.
+> Documentation for the image tag **1.0.0-rc2**. See [Versions](Versions) for the documentation of a release.
 
 # Using the CLI (`qca`)
 
@@ -62,7 +62,7 @@ Exit codes are meaningful in scripts. For example `requests create --dry-run` ex
 | `requests` | List, create, approve and deny certificate requests |
 | `cert` | Inventory, list, download certificate or key, renew, history, metadata and notes |
 | `ca` | CA certificate info, CRL and delta CRL, who may approve CA-capable requests |
-| `issuers` | List and inspect issuers, create intermediates, rollover, trust bundle |
+| `issuers` | List and inspect issuers, create and renew intermediates (`qca issuers renew <id>`: new key, same name), rollover, trust bundle |
 | `root` | Offline root CA: create it, sign intermediate request files and its CRL, with no server |
 | `bulk` | Preview and run bulk revoke or renew |
 | `policies` | Issuance policies: draft, publish, archive |
