@@ -1,4 +1,4 @@
-> Documentation for the image tag **1.0.0-rc2**. See [Versions](Versions) for the documentation of a release.
+> Documentation for the image tag **1.0.0-rc3**. See [Versions](Versions) for the documentation of a release.
 
 # Single Container
 
@@ -15,7 +15,7 @@ docker run -d --name qertum \
   -p 8080:8080 -p 8081:8081 -p 8082:8082 -p 8083:8083 \
   -v qertum-data:/data \
   --restart unless-stopped \
-  qertum/qertum:1.0.0-rc2
+  qertum/qertum:1.0.0-rc3
 ```
 
 - `QERTUM_HOST` is the public address: the exact name or IP that browsers and ACME clients type to reach Qertum. **Set it.** The default, `localhost`, only works from the machine itself. Use the public-facing name itself, not an internal name that NAT, a DNS alias or a proxy translates to it: Qertum puts this text into the sign-in redirect and the issuer URL, and the browser's address must match it exactly. Browse to Qertum with exactly the text you gave as `QERTUM_HOST`: `localhost`, `127.0.0.1` and the machine's LAN IP are different values, and a browser address that differs from it fails sign-in with `The specified 'redirect_uri' is not valid for this client application` (ID2043).
@@ -54,7 +54,7 @@ The same run as a Compose file:
 ```yaml
 services:
   qertum:
-    image: qertum/qertum:1.0.0-rc2
+    image: qertum/qertum:1.0.0-rc3
     container_name: qertum
     restart: unless-stopped
     environment:

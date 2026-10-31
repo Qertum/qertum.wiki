@@ -1,8 +1,19 @@
-> Documentation for the image tag **1.0.0-rc2**. See [Versions](Versions) for the documentation of a release.
+> Documentation for the image tag **1.0.0-rc3**. See [Versions](Versions) for the documentation of a release.
 
 # Using the CLI (`qca`)
 
-> **Not distributed yet.** `qca` is not inside the container images, and it is not downloadable until the first public release ships it. This page describes how it behaves so you can plan scripts and runbooks; until then use the [Web UI](Using-the-Web-UI) or the [REST API](Using-the-REST-API) for the same operations.
+## Getting `qca`
+
+From 1.0.0-rc3 every release on GitHub carries `qca` as a single file for Linux (x64 and arm64, packed in a `.tar.gz`) and Windows (x64). It includes everything it needs, so no .NET install is required. macOS builds are not published yet.
+
+1. From the release page, download `SHA256SUMS` and the file for your machine: `qca.exe` (Windows x64), `qca-linux-x64.tar.gz` or `qca-linux-arm64.tar.gz`. The release names the version; the file names stay the same in every release.
+2. Check it against `SHA256SUMS`:
+   - Linux: `sha256sum --ignore-missing -c SHA256SUMS` should print `OK` for the file you downloaded.
+   - Windows (PowerShell): `(Get-FileHash .\qca.exe -Algorithm SHA256).Hash` must equal its line in `SHA256SUMS` (the comparison ignores case).
+3. Linux: unpack it and put `qca` on your `PATH`, for example `tar xzf qca-linux-x64.tar.gz && sudo mv qca /usr/local/bin/` (the archive holds just the executable `qca`). Windows: put `qca.exe` in a folder on your `PATH`.
+4. `qca --version` prints the release and the source commit, for example `1.0.0-rc3+<commit>`.
+
+The Windows file is not signed with a code-signing certificate, so Windows SmartScreen may say "Windows protected your PC" the first time it runs: choose **More info**, then **Run anyway**, after checking the file against `SHA256SUMS`. On Linux the file needs libssl, which every common distribution has; it does not need libicu. `qca` is not inside the container images.
 
 `qca` is the command line client for Qertum. It talks to the REST API, so it needs the same permissions as the matching web page, and everything it does is audited like a web action.
 
@@ -27,7 +38,7 @@ qca auth status     # who you are and when the session expires
 qca auth logout     # revokes the refresh token and clears the saved session
 ```
 
-`login` uses the OAuth device authorization flow, so it works over SSH and on machines without a browser. The session is saved in your user profile and refreshed automatically. For unattended jobs, pass a token with `--token` or `QERTUM_TOKEN` instead; see [Using the REST API](Using-the-REST-API#getting-a-token).
+`login` uses the OAuth device authorization flow, so it works over SSH and on machines without a browser. The session is saved in your user profile (on Linux and macOS readable by your account only) and refreshed automatically. For unattended jobs, pass a token with `--token` or `QERTUM_TOKEN` instead; see [Using the REST API](Using-the-REST-API#getting-a-token).
 
 If your organisation requires stronger authentication for sensitive operations (key download, issuer changes, bulk revoke, policy publish), the command refuses and prints the exact `qca auth login` line to run with the required options.
 

@@ -1,4 +1,4 @@
-> Documentation for the image tag **1.0.0-rc2**. See [Versions](Versions) for the documentation of a release.
+> Documentation for the image tag **1.0.0-rc3**. See [Versions](Versions) for the documentation of a release.
 
 # Upgrading
 
@@ -34,6 +34,21 @@ Also refresh your copy of the `deploy/multi-container/` folder from the same rel
 
 ## Notes for specific releases
 
+- **1.0.0-rc3**: a certificate template's key usages, extended key usages, name types and custom extensions are checked
+  when the template is saved, and again when a certificate is issued from it. A template saved earlier through the
+  REST API or `qca` with a value that cannot be read (broken JSON, a misspelt key usage, an OID not in dotted form)
+  used to issue certificates without that extension; its requests are now rejected, and the rejection reason names
+  the template and the field. Open the template, correct the field and save it, then submit the request again.
+  Templates edited only in the web UI are not affected.
+- **1.0.0-rc3**: the private key of the second certificate of a paired request (hybrid or signing + encryption) used to
+  be stored unencrypted in the database. The first start encrypts every such key, like the other private keys.
+  Backups taken before 1.0.0-rc3 still hold those keys in plain text: keep them as safe as the keys themselves, or
+  replace them with a new backup and delete the old ones.
+- **1.0.0-rc3**: requests and templates can no longer use the type `RootCA`; the root CA is set up in onboarding only. A
+  template with that type key (only possible through the REST API or `qca`) no longer accepts requests: create one
+  under another type key. ACME and EST refuse CSRs whose RSA key is shorter than 2048 bits or whose public exponent
+  is below 65537. Webhook listings no longer return the signing secret (they say whether one is set). An unexpected
+  server error answers with a fixed message and the correlation id instead of the internal error text.
 - **1.0.0-rc2**: the first start applies two migrations: issuer names are no longer unique (a renewed CA keeps its
   name) and each issuer records which issuer it renews. Certificates, CAs, the CRL, sign-in and the audit log carry
   over unchanged, and the audit hash chains continue. Set `QERTUM_HOST` to the public address exactly as users type

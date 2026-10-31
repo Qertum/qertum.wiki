@@ -1,4 +1,4 @@
-> Documentation for the image tag **1.0.0-rc2**. See [Versions](Versions) for the documentation of a release.
+> Documentation for the image tag **1.0.0-rc3**. See [Versions](Versions) for the documentation of a release.
 
 # Templates and Policies
 
@@ -35,7 +35,7 @@ A four-step form:
 
 1. **Basic info**: a display name (shown in the request wizard), a **type key** (a machine identifier stored on every request; letters, digits, hyphens and underscores, and it cannot be changed after creation), a description, and an optional **validity** in days that overrides the CA-wide default.
 2. **Key usage**: which key usages the certificate carries.
-3. **Extended key usage**: what the certificate may be used for, including custom OIDs.
+3. **Extended key usage**: what the certificate may be used for, including custom OIDs. A custom OID is written in dotted form (for example `1.3.6.1.5.5.7.3.1`); saving refuses one that is not, or one listed twice.
 4. **SANs and save**: which kinds of names the certificate may contain, then save.
 
 Besides those, a template can be tied to a **governing policy**, to a specific **issuer** ("signed by", otherwise the default issuer signs), and to its own [post-quantum stage](Web-UI-Post-Quantum) that overrides the CA default. Linking a policy needs `policies.publish`, and changing the stage needs the `admin` role. The templates used by ACME and EST are chosen in [Settings](Web-UI-Settings#acme).

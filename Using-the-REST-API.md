@@ -1,4 +1,4 @@
-> Documentation for the image tag **1.0.0-rc2**. See [Versions](Versions) for the documentation of a release.
+> Documentation for the image tag **1.0.0-rc3**. See [Versions](Versions) for the documentation of a release.
 
 # Using the REST API
 
@@ -97,7 +97,7 @@ To ask whether policy would accept a request without creating it, `POST /v1/cert
 | `POST /v1/certificate-requests/{id}/renew` | create | Renew |
 | `PUT /v1/certificate-requests/{id}/metadata` | owner or manage | Set owner team, contact, purpose and so on |
 | `GET /v1/certificate-requests/{id}/certificate` | view | Download certificate, `format=pem|crt|cer|p7b|pfx`, `pqc=true` for the second certificate |
-| `GET /v1/certificate-requests/{id}/private-key` | owner or admin | Download the key (audited, may need step-up) |
+| `GET /v1/certificate-requests/{id}/private-key` | owner or admin | Download the key (audited, may need step-up), `pqc=true` for the second key of a pair |
 | `POST /v1/certificate-requests/{id}/pfx` | owner or admin | Download a password-protected PFX (audited, may need step-up) |
 | `POST /v1/certificate-requests/{id}/notes` | view | Add a note |
 | `PUT /v1/certificate-requests/{id}/notes/{noteId}` | author | Edit a note |
@@ -135,6 +135,8 @@ To ask whether policy would accept a request without creating it, `POST /v1/cert
 | `GET /v1/pqc-exceptions` | admin | List exceptions |
 | `POST /v1/pqc-exceptions` | admin | Grant an exception |
 | `POST /v1/pqc-exceptions/{id}/revoke` | admin | End an exception |
+
+A template's `keyUsagesJson`, `extendedKeyUsagesJson` and `sanTypesJson` are JSON arrays of strings, and `customExtensionsJson` is null or an array of `{"oid", "value", "critical"}`. Create and update answer 400 with the field and the reason when one is not: key usages are `DigitalSignature`, `NonRepudiation`, `KeyEncipherment`, `KeyAgreement`, `DataEncipherment`, `KeyCertSign`, `CrlSign`, `EncipherOnly`, `DecipherOnly` (exact spelling), name types `dns`, `ip`, `email`, `upn`, OIDs in dotted form, nothing listed twice, and no custom extension under `2.5.29.*` (the standard X.509 extensions, which Qertum sets itself).
 
 ### CA and issuers
 
@@ -185,7 +187,7 @@ To ask whether policy would accept a request without creating it, `POST /v1/cert
 | `GET /v1/approvals` | signed in | List approvals |
 | `GET /v1/permissions` | admin | Role permissions |
 | `PUT /v1/permissions/{role}` | admin | Replace a role's permissions |
-| `GET /v1/webhooks` | settings | List subscriptions |
+| `GET /v1/webhooks` | settings | List subscriptions (a signing secret is never returned, only `hasSecret`) |
 | `POST /v1/webhooks` | settings | Create |
 | `PUT /v1/webhooks/{id}` | settings | Update |
 | `DELETE /v1/webhooks/{id}` | settings | Delete |
