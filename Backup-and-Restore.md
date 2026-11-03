@@ -1,4 +1,4 @@
-> Documentation for the image tag **1.0.0-rc4**. See [Versions](Versions) for the documentation of a release.
+> Documentation for the image tag **1.0.0-rc4.1**. See [Versions](Versions) for the documentation of a release.
 
 # Backup and Restore
 
@@ -18,7 +18,7 @@ deploy/multi-container/backup.sh ./backups
 
 The container is stopped briefly (a few seconds) so the database and key files are consistent, then restarted. Each backup produces `qertum-backup-<timestamp>.tar.gz` and a `.manifest` file listing a checksum for every file.
 
-Schedule it (cron, systemd timer, Task Scheduler) and **copy the archives to another machine**. A backup on the same disk does not protect against disk failure.
+The archive is readable only by the user who ran the script (mode 0600), because it holds the CA key. Schedule it (cron, systemd timer, Task Scheduler) and **copy the archives to another machine**. A backup on the same disk does not protect against disk failure.
 
 ## Prove the backup
 

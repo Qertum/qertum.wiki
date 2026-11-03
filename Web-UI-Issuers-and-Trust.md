@@ -1,4 +1,4 @@
-> Documentation for the image tag **1.0.0-rc4**. See [Versions](Versions) for the documentation of a release.
+> Documentation for the image tag **1.0.0-rc4.1**. See [Versions](Versions) for the documentation of a release.
 
 # Issuers and Trust
 

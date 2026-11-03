@@ -1,4 +1,4 @@
-> Documentation for the image tag **1.0.0-rc4**. See [Versions](Versions) for the documentation of a release.
+> Documentation for the image tag **1.0.0-rc4.1**. See [Versions](Versions) for the documentation of a release.
 
 # Upgrading
 
@@ -34,6 +34,9 @@ Also refresh your copy of the `deploy/multi-container/` folder from the same rel
 
 ## Notes for specific releases
 
+- **1.0.0-rc4.1**: backup archives are now written readable by their owner only (mode 0600). Archives taken with
+  earlier releases are readable by every local user of the machine that holds them: run `chmod 600` on them once.
+  No migration and no configuration change.
 - **1.0.0-rc4**: the encryption key ring in `/data/DataProtection-Keys` (which protects the CA key, stored private keys
   and webhook secrets) was written **unencrypted** by every earlier release, whatever secret storage was chosen: the
   local file key or the TPM was never applied to it. The first start of rc4 encrypts the key ring files (the API log
