@@ -1,4 +1,4 @@
-> Documentation for the image tag **1.0.0-rc3**. See [Versions](Versions) for the documentation of a release.
+> Documentation for the image tag **1.0.0-rc4**. See [Versions](Versions) for the documentation of a release.
 
 # TLS and Reverse Proxy
 
@@ -29,15 +29,16 @@ Qertum builds every advertised URL from one host name plus each service's port. 
    Run it as a second service on the same Docker network as `qertum`, and do **not** publish the container's own 8080–8082 to the host any more (the proxy owns those ports). Caddy's automatic HTTPS also needs port 80 reachable for its certificate challenge, or you supply your own certificates.
 2. Set `QERTUM_HOST` to the proxy's public host name, exactly as users type it in the browser. Not an internal name or IP that the proxy, NAT or a DNS alias maps it to: sign-in accepts only the address built from `QERTUM_HOST`.
 3. Set `QERTUM_PUBLIC_SCHEME=https`. The web, identity and API addresses Qertum advertises, and the web sign-in redirect it registers, then use `https://`, and the HTTP-transport flags default to their secure values (`IdentityService__DisableTransportSecurity=false`, `OpenIdConnect__RequireHttpsMetadata=true`, `Identity__RequireHttpsMetadata=true`). Any of them can still be set explicitly. The default is `http`, which changes nothing but logs a warning at every start, and the API and web UI log one again on startup, because sign-in, tokens and the admin password then travel unencrypted. ACME is not covered: its addresses stay `http://` because ACME must not sit behind a TLS-terminating proxy.
-4. Re-create the container.
+4. Set `QERTUM_TRUSTED_PROXIES` to the proxy's IP address or network, comma-separated for several (for example the Docker network both containers share: `docker network inspect <network>` shows its subnet, such as `172.18.0.0/16`). It is required with `QERTUM_PUBLIC_SCHEME=https`; without it the container stops at start (exit 64).
+5. Re-create the container.
 
-With `QERTUM_PUBLIC_SCHEME=https` the web, identity and API services take the client's scheme and address from the proxy's `X-Forwarded-Proto` and `X-Forwarded-For` headers, so only the proxy may reach those ports: anyone connecting to them directly could set the headers too. The proxy must send `X-Forwarded-Proto: https` and preserve the original `Host` header (Caddy and Traefik do both by default; nginx needs `proxy_set_header Host $host`). The identity service builds its endpoint URLs from the incoming request's scheme and host.
+With `QERTUM_PUBLIC_SCHEME=https` the web, identity and API services take the client's scheme and address from the proxy's `X-Forwarded-Proto` and `X-Forwarded-For` headers, and only from the addresses in `QERTUM_TRUSTED_PROXIES`: a request from anywhere else keeps its own scheme and address, whatever headers it sends. Still keep 8080–8082 unpublished, so the proxy stays the only way in. The proxy must send `X-Forwarded-Proto: https` and preserve the original `Host` header (Caddy and Traefik do both by default; nginx needs `proxy_set_header Host $host`). The identity service builds its endpoint URLs from the incoming request's scheme and host.
 
 Every Qertum service already sends `X-Content-Type-Options: nosniff`, `Referrer-Policy: no-referrer`, `X-Frame-Options: DENY` and a `Content-Security-Policy` (the web UI and the sign-in pages a full one that allows scripts from Qertum itself only; the API, ACME and EST `frame-ancestors 'none'`). Do not add these in the proxy as well: a second copy of a header can leave the browser to pick between them, and a second Content-Security-Policy is enforced on top of the first. The web UI loads no fonts, icons or scripts from other sites, so it also works without internet access. Adding `Strict-Transport-Security` at the proxy is fine and recommended, because only the proxy knows the connection is https.
 
 ## Multi container
 
-Set `QERTUM_SCHEME=https` in `.env` for web, identity and API behind a proxy; as above, they then trust the proxy's `X-Forwarded-*` headers, so publish their ports to the proxy only. Never set it for ACME or EST, which never trust those headers. See [Multi Container](Multi-Container#acme-no-tls-terminating-proxy) for ACME TLS.
+Set `QERTUM_SCHEME=https` and `QERTUM_TRUSTED_PROXIES` in `.env` for web, identity and API behind a proxy; as above, they then trust `X-Forwarded-*` headers from the proxy's addresses only, and their ports should be published to the proxy only. Never set it for ACME or EST, which never trust those headers. See [Multi Container](Multi-Container#acme-no-tls-terminating-proxy) for ACME TLS.
 
 ## Trusting the root
 

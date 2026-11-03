@@ -1,4 +1,4 @@
-> Documentation for the image tag **1.0.0-rc3**. See [Versions](Versions) for the documentation of a release.
+> Documentation for the image tag **1.0.0-rc4**. See [Versions](Versions) for the documentation of a release.
 
 # Upgrading
 
@@ -34,6 +34,26 @@ Also refresh your copy of the `deploy/multi-container/` folder from the same rel
 
 ## Notes for specific releases
 
+- **1.0.0-rc4**: the encryption key ring in `/data/DataProtection-Keys` (which protects the CA key, stored private keys
+  and webhook secrets) was written **unencrypted** by every earlier release, whatever secret storage was chosen: the
+  local file key or the TPM was never applied to it. The first start of rc4 encrypts the key ring files (the API log
+  says how many). Backups taken before rc4 still hold the key ring in plain text, so anyone with such a backup can
+  decrypt the CA key without the file key or the TPM: keep them as safe as the CA key itself, or replace them with a
+  new backup and delete the old ones. If you enabled TPM storage on an earlier release, nothing was lost: the key
+  ring was readable without the TPM; it is sealed to the TPM from rc4 on.
+- **1.0.0-rc4, breaking change**: behind a TLS proxy (`QERTUM_PUBLIC_SCHEME=https`, or `QERTUM_SCHEME=https` for
+  multi container) also set `QERTUM_TRUSTED_PROXIES` to the proxy's IP address or network (for example its Docker
+  network's subnet). Without it the container, or the web, identity and API containers, stop at start (exit 64).
+  The services now accept `X-Forwarded-Proto` and `X-Forwarded-For` only from those addresses; before, any client
+  that reached their ports directly could claim https or another address. Plain http deployments change nothing.
+- **1.0.0-rc4, breaking change**: an access token from the built-in identity provider carries the API audience
+  (`qertum-api`) only when the client asked for the `qertum-api` scope. Before, every token carried it, so a client
+  that requested only `openid profile` could still call the API with the user's roles. A client that calls the API
+  without requesting the scope now gets **401 Unauthorized**: add `scope=qertum-api` to its token request (with
+  `client_credentials`, also `-d scope=qertum-api` in curl) and check that its `clients.json` entry permits that scope.
+  The web UI, `qca` and the automation snippets already request it. Tokens issued before the upgrade stay valid until
+  they expire (about an hour); refresh tokens issued without the scope keep returning tokens without the audience,
+  so sign in again. Another OpenID Connect provider is not affected: its audience comes from its own settings.
 - **1.0.0-rc3**: a certificate template's key usages, extended key usages, name types and custom extensions are checked
   when the template is saved, and again when a certificate is issued from it. A template saved earlier through the
   REST API or `qca` with a value that cannot be read (broken JSON, a misspelt key usage, an OID not in dotted form)

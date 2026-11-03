@@ -1,4 +1,4 @@
-> Documentation for the image tag **1.0.0-rc3**. See [Versions](Versions) for the documentation of a release.
+> Documentation for the image tag **1.0.0-rc4**. See [Versions](Versions) for the documentation of a release.
 
 # Using the REST API
 
@@ -15,7 +15,7 @@ The API accepts a bearer token (a JWT) issued by your identity provider and vali
 | A person | Signs in through the web UI, or uses `qca auth login` (device authorization flow) |
 | A script or another system | The OAuth **client credentials** grant with a client defined in your identity provider |
 
-With the built-in identity provider, the token endpoint is `http://<QERTUM_HOST>:8081/connect/token`. An automation client is an entry in its `clients.json` with the `client_credentials` grant and the roles its tokens should carry; edit the file on the identity volume and restart the identity service. With another OpenID Connect provider, create a client there. Details and per-provider notes are in the identity provider documentation shipped with the release.
+With the built-in identity provider, the token endpoint is `http://<QERTUM_HOST>:8081/connect/token`. Request the `qertum-api` scope: only a token issued with it carries the audience the API accepts, and one without it is refused with 401. An automation client is an entry in its `clients.json` with the `client_credentials` grant and the roles its tokens should carry; edit the file on the identity volume and restart the identity service. With another OpenID Connect provider, create a client there. Details and per-provider notes are in the identity provider documentation shipped with the release.
 
 ```bash
 TOKEN=$(curl -s -u "$CLIENT_ID:$CLIENT_SECRET" \

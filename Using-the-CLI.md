@@ -1,17 +1,17 @@
-> Documentation for the image tag **1.0.0-rc3**. See [Versions](Versions) for the documentation of a release.
+> Documentation for the image tag **1.0.0-rc4**. See [Versions](Versions) for the documentation of a release.
 
 # Using the CLI (`qca`)
 
 ## Getting `qca`
 
-From 1.0.0-rc3 every release on GitHub carries `qca` as a single file for Linux (x64 and arm64, packed in a `.tar.gz`) and Windows (x64). It includes everything it needs, so no .NET install is required. macOS builds are not published yet.
+Every release on GitHub since the third release candidate carries `qca` as a single file for Linux (x64 and arm64, packed in a `.tar.gz`) and Windows (x64). It includes everything it needs, so no .NET install is required. macOS builds are not published yet.
 
 1. From the release page, download `SHA256SUMS` and the file for your machine: `qca.exe` (Windows x64), `qca-linux-x64.tar.gz` or `qca-linux-arm64.tar.gz`. The release names the version; the file names stay the same in every release.
 2. Check it against `SHA256SUMS`:
    - Linux: `sha256sum --ignore-missing -c SHA256SUMS` should print `OK` for the file you downloaded.
    - Windows (PowerShell): `(Get-FileHash .\qca.exe -Algorithm SHA256).Hash` must equal its line in `SHA256SUMS` (the comparison ignores case).
 3. Linux: unpack it and put `qca` on your `PATH`, for example `tar xzf qca-linux-x64.tar.gz && sudo mv qca /usr/local/bin/` (the archive holds just the executable `qca`). Windows: put `qca.exe` in a folder on your `PATH`.
-4. `qca --version` prints the release and the source commit, for example `1.0.0-rc3+<commit>`.
+4. `qca --version` prints the release and the source commit, for example `1.0.0-rc4+<commit>`.
 
 The Windows file is not signed with a code-signing certificate, so Windows SmartScreen may say "Windows protected your PC" the first time it runs: choose **More info**, then **Run anyway**, after checking the file against `SHA256SUMS`. On Linux the file needs libssl, which every common distribution has; it does not need libicu. `qca` is not inside the container images.
 
