@@ -1,4 +1,4 @@
-> Documentation for the image tag **1.0.0-rc4.2**. See [Versions](Versions) for the documentation of a release.
+> Documentation for the image tag **1.0.0-rc4.3**. See [Versions](Versions) for the documentation of a release.
 
 # Managing Certificates
 

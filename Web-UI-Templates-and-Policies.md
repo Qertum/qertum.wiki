@@ -1,4 +1,4 @@
-> Documentation for the image tag **1.0.0-rc4.2**. See [Versions](Versions) for the documentation of a release.
+> Documentation for the image tag **1.0.0-rc4.3**. See [Versions](Versions) for the documentation of a release.
 
 # Templates and Policies
 
@@ -55,6 +55,7 @@ Without a policy, a template issues whatever it is asked, within its own shape. 
 A policy holds rules; any rule left out is unrestricted:
 
 - **Allowed DNS suffixes** and **allowed IP ranges**: names and addresses a certificate may cover.
+- **Allowed email domains** and **allowed UPN suffixes**: the part after `@` of the email and user principal name entries a certificate may carry (that domain or below it). A client-authentication certificate with someone else's UPN signs in as them (smart-card logon, mTLS), so a template that issues UPNs, like the built-in **ClientAuth**, should be linked to a policy that lists your own suffixes.
 - **Allowed key algorithms**: for example post-quantum only.
 - **Maximum validity** in days.
 - **Requester roles**: who may ask for this kind of certificate.

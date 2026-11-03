@@ -1,4 +1,4 @@
-> Documentation for the image tag **1.0.0-rc4.2**. See [Versions](Versions) for the documentation of a release.
+> Documentation for the image tag **1.0.0-rc4.3**. See [Versions](Versions) for the documentation of a release.
 
 # TLS and Reverse Proxy
 
@@ -38,7 +38,7 @@ Every Qertum service already sends `X-Content-Type-Options: nosniff`, `Referrer-
 
 ## Multi container
 
-Set `QERTUM_SCHEME=https` and `QERTUM_TRUSTED_PROXIES` in `.env` for web, identity and API behind a proxy; as above, they then trust `X-Forwarded-*` headers from the proxy's addresses only, and their ports should be published to the proxy only. Never set it for ACME or EST, which never trust those headers. See [Multi Container](Multi-Container#acme-no-tls-terminating-proxy) for ACME TLS.
+Set `QERTUM_SCHEME=https` and `QERTUM_TRUSTED_PROXIES` in `.env` for web, identity and API behind a proxy; as above, they then trust `X-Forwarded-*` headers from the proxy's addresses only, and their ports should be published to the proxy only. The identity service then also refuses plain HTTP that reaches its port directly (`IdentityService__DisableTransportSecurity` defaults to `false`, as in the single container). Never set it for ACME or EST, which never trust those headers. See [Multi Container](Multi-Container#acme-no-tls-terminating-proxy) for ACME TLS.
 
 ## Trusting the root
 

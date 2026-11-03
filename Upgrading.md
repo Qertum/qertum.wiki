@@ -1,4 +1,4 @@
-> Documentation for the image tag **1.0.0-rc4.2**. See [Versions](Versions) for the documentation of a release.
+> Documentation for the image tag **1.0.0-rc4.3**. See [Versions](Versions) for the documentation of a release.
 
 # Upgrading
 
@@ -34,6 +34,23 @@ Also refresh your copy of the `deploy/multi-container/` folder from the same rel
 
 ## Notes for specific releases
 
+- **1.0.0-rc4.3**: tighter rules found by code scanning of the rc4.2 source. Two database migrations (new columns,
+  applied at start; existing policies keep issuing as before).
+  - Multi container with `QERTUM_SCHEME=https`: the identity service now refuses plain HTTP that reaches its port
+    directly. Through the TLS proxy nothing changes. To keep the old behaviour set
+    `IdentityService__DisableTransportSecurity=true`.
+  - A certificate issued from a template that can sign certificates (for example **SubordinateCA**) now has a path
+    length of 0: it signs end-entity certificates only. Use the issuer ceremony (`qca issuers create-intermediate`)
+    for a CA that issues further CAs. Certificates issued before are unchanged.
+  - Renewing the root through the shared renew route now needs a second person to approve, like a subordinate CA,
+    unless an administrator has waived that rule. Whoever filed a renewal of a CA certificate cannot approve it.
+  - Requests must give email and UPN entries as `local@domain`. Policies can now restrict both (allowed email
+    domains, allowed UPN suffixes); link the **ClientAuth** template to such a policy if you issue UPNs.
+  - Sign-in also stops after 100 failed attempts from one client address within 15 minutes, across all user names.
+  - `/connect/logout` without the signed-in user's own `id_token_hint` shows a confirmation page instead of signing
+    out at once. The Qertum web UI sends the hint; another application that links to `/connect/logout` without one
+    gets the page.
+  - `qca root sign` refuses a request named `root` or `chain` and never overwrites an earlier certificate file.
 - **1.0.0-rc4.2**: tighter rules found by code scanning of the rc4.1 source. No migration.
   - `PUT /v1/certificate-requests/{id}` no longer changes a request's status; a `status` in the body is ignored.
     Approve, reject and revoke have their own routes.

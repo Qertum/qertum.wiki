@@ -1,4 +1,4 @@
-> Documentation for the image tag **1.0.0-rc4.2**. See [Versions](Versions) for the documentation of a release.
+> Documentation for the image tag **1.0.0-rc4.3**. See [Versions](Versions) for the documentation of a release.
 
 # Configuration Reference
 
@@ -42,7 +42,7 @@ The published host port must equal the container port (or the matching `*_PORT` 
 | `IdentityService__SecretStorageProvider` | unset | `LocalFileKey` or `LocalTpm` for the identity service's own certificates |
 | `IdentityService__CertificateLifetimeDays` | `1825` | Validity of newly created identity signing certificates |
 | `IdentityService__CertificateRenewBeforeDays` | `90` | How far ahead of expiry a replacement is created. Keep it longer than your longest refresh-token lifetime |
-| `IdentityService__DisableTransportSecurity` | `true` (plain HTTP deployments) | Lets the identity service run over HTTP. Set `false` once the issuer is HTTPS |
+| `IdentityService__DisableTransportSecurity` | `true` with plain HTTP, `false` with `QERTUM_PUBLIC_SCHEME=https` / `QERTUM_SCHEME=https` | Lets the identity service accept plain HTTP. With https off, a request reaching its port directly over HTTP is refused |
 | `OpenIdConnect__RequireHttpsMetadata` | `false` (plain HTTP) | Same switch for the web UI's sign-in |
 
 ## Optional features
