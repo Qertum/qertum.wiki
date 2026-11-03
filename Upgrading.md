@@ -1,4 +1,4 @@
-> Documentation for the image tag **1.0.0-rc4.1**. See [Versions](Versions) for the documentation of a release.
+> Documentation for the image tag **1.0.0-rc4.2**. See [Versions](Versions) for the documentation of a release.
 
 # Upgrading
 
@@ -34,6 +34,17 @@ Also refresh your copy of the `deploy/multi-container/` folder from the same rel
 
 ## Notes for specific releases
 
+- **1.0.0-rc4.2**: tighter rules found by code scanning of the rc4.1 source. No migration.
+  - `PUT /v1/certificate-requests/{id}` no longer changes a request's status; a `status` in the body is ignored.
+    Approve, reject and revoke have their own routes.
+  - Revoking a CA certificate (a subordinate CA or the root) and renewing the root need `certificates.ca` as well as
+    the usual permission. Bulk revoke and bulk renew leave CA certificates out, and automatic renewal never renews
+    the root.
+  - ACME account keys must be RSA keys of at least 2048 bits (or an EC key), like the keys in certificate requests;
+    a client registered with a weaker RSA account key must register a new account.
+  - Sign-in counts failed attempts per user name and client address, so wrong passwords typed elsewhere no longer
+    lock you out; a looser per-user limit across all addresses remains.
+  - Signing out of the web UI is a form post; a bookmark or link to `/signout` no longer works.
 - **1.0.0-rc4.1**: backup archives are now written readable by their owner only (mode 0600). Archives taken with
   earlier releases are readable by every local user of the machine that holds them: run `chmod 600` on them once.
   No migration and no configuration change.

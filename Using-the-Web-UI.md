@@ -1,4 +1,4 @@
-> Documentation for the image tag **1.0.0-rc4.1**. See [Versions](Versions) for the documentation of a release.
+> Documentation for the image tag **1.0.0-rc4.2**. See [Versions](Versions) for the documentation of a release.
 
 # Using the Web UI
 
@@ -23,7 +23,7 @@ A sidebar on the left lists the pages, grouped as **Requests**, **Certificates**
 | `certificates.view` | See requests, certificates, notices, templates, policies and issuers |
 | `certificates.create` | File and renew certificate requests |
 | `certificates.manage` | Approve, reject, revoke, edit and delete requests |
-| `certificates.ca` | Request and approve certificates that can sign other certificates, such as a subordinate CA |
+| `certificates.ca` | Request and approve certificates that can sign other certificates, such as a subordinate CA, renew the root and revoke a CA certificate |
 | `settings.edit` | Change settings, templates, policy drafts, webhooks, ACME and EST credentials |
 | `policies.publish` | Put an issuance policy into force |
 | `admin` role | Roles, issuers, PQC exceptions, the audit log and the CA key operations |

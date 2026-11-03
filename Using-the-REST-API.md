@@ -1,4 +1,4 @@
-> Documentation for the image tag **1.0.0-rc4.1**. See [Versions](Versions) for the documentation of a release.
+> Documentation for the image tag **1.0.0-rc4.2**. See [Versions](Versions) for the documentation of a release.
 
 # Using the REST API
 
@@ -88,13 +88,13 @@ To ask whether policy would accept a request without creating it, `POST /v1/cert
 | `GET /v1/certificate-requests/{id}/timeline` | view | Lifecycle history |
 | `POST /v1/certificate-requests` | create | File a request (starts Pending) |
 | `POST /v1/certificate-requests/preview` | create | Check a request against policy |
-| `PUT /v1/certificate-requests/{id}` | manage | Edit a request |
+| `PUT /v1/certificate-requests/{id}` | manage | Edit a request's fields; the status changes only through approve, reject and revoke |
 | `DELETE /v1/certificate-requests/{id}` | manage | Delete a request |
 | `POST /v1/certificate-requests/{id}/approve` | manage | Approve |
 | `GET /v1/certificate-requests/{id}/approval-preview` | manage | Would approval pass policy |
 | `POST /v1/certificate-requests/{id}/reject` | manage | Reject |
-| `POST /v1/certificate-requests/{id}/revoke` | manage | Revoke, body `{ "reason": ... }` |
-| `POST /v1/certificate-requests/{id}/renew` | create | Renew |
+| `POST /v1/certificate-requests/{id}/revoke` | manage (a CA certificate: also `certificates.ca`) | Revoke, body `{ "reason": ... }` |
+| `POST /v1/certificate-requests/{id}/renew` | create (the root: also `certificates.ca`) | Renew |
 | `PUT /v1/certificate-requests/{id}/metadata` | owner or manage | Set owner team, contact, purpose and so on |
 | `GET /v1/certificate-requests/{id}/certificate` | view | Download certificate, `format=pem|crt|cer|p7b|pfx`, `pqc=true` for the second certificate |
 | `GET /v1/certificate-requests/{id}/private-key` | owner or admin | Download the key (audited, may need step-up), `pqc=true` for the second key of a pair |

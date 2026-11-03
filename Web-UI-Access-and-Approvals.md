@@ -1,4 +1,4 @@
-> Documentation for the image tag **1.0.0-rc4.1**. See [Versions](Versions) for the documentation of a release.
+> Documentation for the image tag **1.0.0-rc4.2**. See [Versions](Versions) for the documentation of a release.
 
 # Access and Approvals
 
@@ -27,7 +27,7 @@ The user menu also has **Profile** and **Change password**, which are handled by
 | `certificates.manage` | Approve, reject, revoke, edit and delete requests |
 | `settings.edit` | Change settings, generate or import the root CA, manage templates, policy drafts, webhooks, secret storage and the CRL base |
 | `policies.publish` | Put policies into force: publish drafts, link templates to policies, change the ACME and EST template keys |
-| `certificates.ca` | Request and approve certificates that can sign other certificates |
+| `certificates.ca` | Request and approve certificates that can sign other certificates, renew the root and revoke a CA certificate |
 
 Roles are **created in the identity provider** (for the built-in one, on its admin pages); this page decides what each role may do in the CA, and changes apply within a minute. The built-in `admin` role always has every permission and cannot be removed. To add a role to the matrix, type its name, tick at least one permission and press **Add**. Roles can be renamed, and changing grants is itself a sensitive operation.
 

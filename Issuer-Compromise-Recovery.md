@@ -1,4 +1,4 @@
-> Documentation for the image tag **1.0.0-rc4.1**. See [Versions](Versions) for the documentation of a release.
+> Documentation for the image tag **1.0.0-rc4.2**. See [Versions](Versions) for the documentation of a release.
 
 # Issuer compromise recovery
 
@@ -67,7 +67,8 @@ Shortcut: **renewing** the old intermediate (Issuers page **Renew**, or `qca iss
    CA-capable certificates are renewed by ceremony, not in bulk.
 9. **Revoke the originals (belt and braces).** `qca bulk revoke --issuer <old-id> --reason "issuer key compromised"`
    after the replacements are deployed. It is optional once step 7 is done, but it puts every serial on a CRL and in
-   the audit trail. A revoked certificate still counts as unexpired for archiving (see gap 1).
+   the audit trail. Bulk operations never include CA certificates: revoke a subordinate CA below the old issuer on
+   its own (Certificates page or `POST /v1/certificate-requests/<id>/revoke`), which needs `certificates.ca`. A revoked certificate still counts as unexpired for archiving (see gap 1).
 10. **Distribute the new chain** to every service that presents an intermediate: `GET /v1/issuers/<new-id>/chain`
     (anonymous), or `qca issuers trust-bundle` for the roots. The root did not change, so no trust store changes.
 11. **Keep the evidence.** `qca audit checkpoint --output json > incident-anchor.json` now, and `qca audit verify`
