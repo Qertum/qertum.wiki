@@ -1,8 +1,8 @@
-> Documentation for the image tag **1.0.0-rc4.3**. See [Versions](Versions) for the documentation of a release.
+> Documentation for the image tag **1.0.0-rc5**. See [Versions](Versions) for the documentation of a release.
 
 # Single Container
 
-All services except EST run in one container, supervised inside it, sharing one `/data` volume. Redis runs inside the container, bound to loopback with nothing on disk. This is the quickest way to a working CA.
+All services except EST run in one container, supervised inside it, sharing one `/data` volume. Valkey runs inside the container, bound to loopback with nothing on disk. This is the quickest way to a working CA.
 
 Not included: **EST**. If you need EST, use [Multi Container](Multi-Container).
 
@@ -10,12 +10,12 @@ Not included: **EST**. If you need EST, use [Multi Container](Multi-Container).
 
 ```bash
 docker run -d --name qertum \
-  -e QERTUM_HOST=192.168.1.50 \
+  -e QERTUM_HOST=localhost \
   -e IdentityService__SeedAdminPassword='choose-a-strong-password' \
-  -p 8080:8080 -p 8081:8081 -p 8082:8082 -p 8083:8083 \
+  -p 127.0.0.1:8080:8080 -p 127.0.0.1:8081:8081 -p 127.0.0.1:8082:8082 -p 8083:8083 \
   -v qertum-data:/data \
   --restart unless-stopped \
-  qertum/qertum:1.0.0-rc4.3
+  qertum/qertum:1.0.0-rc5
 ```
 
 - `QERTUM_HOST` is the public address: the exact name or IP that browsers and ACME clients type to reach Qertum. **Set it.** The default, `localhost`, only works from the machine itself. Use the public-facing name itself, not an internal name that NAT, a DNS alias or a proxy translates to it: Qertum puts this text into the sign-in redirect and the issuer URL, and the browser's address must match it exactly. Browse to Qertum with exactly the text you gave as `QERTUM_HOST`: `localhost`, `127.0.0.1` and the machine's LAN IP are different values, and a browser address that differs from it fails sign-in with `The specified 'redirect_uri' is not valid for this client application` (ID2043).
@@ -29,9 +29,17 @@ docker ps --filter name=qertum         # STATUS should become "healthy"
 docker logs qertum | tail -30           # lists the web, identity, API and ACME addresses
 ```
 
+For a remote Docker host, use an SSH tunnel with matching ports:
+
+```bash
+ssh -N -L 8080:127.0.0.1:8080 -L 8081:127.0.0.1:8081 -L 8082:127.0.0.1:8082 user@docker-host
+```
+
+Keep `QERTUM_HOST=localhost` and open `http://localhost:8080` locally. For normal remote access, follow [TLS and Reverse Proxy](TLS-and-Reverse-Proxy). The supplied Unraid compose file uses web port 8090; forward 8090 instead of 8080 when using it.
+
 ## First login and onboarding
 
-1. Browse to `http://<QERTUM_HOST>:8080`.
+1. Browse to `http://localhost:8080` on the Docker host. Browser/API HTTP ports bind to loopback. For remote access, use the TLS proxy setup below.
 2. Sign in as `admin` with the password you set in `IdentityService__SeedAdminPassword`. If you left it unset, the password is `password`, and the first login forces you to change it before anything else works.
 3. Follow the onboarding flow to **create or import your root CA**. You can generate a root in the browser, import an existing one (PEM, PKCS#7 or PKCS#12), or use an offline root with an online intermediate.
 4. Download the root certificate and install it as a trust anchor on every client that will rely on it. See [TLS and Reverse Proxy](TLS-and-Reverse-Proxy#trusting-the-root).
@@ -54,16 +62,16 @@ The same run as a Compose file:
 ```yaml
 services:
   qertum:
-    image: qertum/qertum:1.0.0-rc4.3
+    image: qertum/qertum:1.0.0-rc5
     container_name: qertum
     restart: unless-stopped
     environment:
-      QERTUM_HOST: "192.168.1.50"
+      QERTUM_HOST: "localhost"
       IdentityService__SeedAdminPassword: "choose-a-strong-password"
     ports:
-      - "8080:8080"
-      - "8081:8081"
-      - "8082:8082"
+      - "127.0.0.1:8080:8080"
+      - "127.0.0.1:8081:8081"
+      - "127.0.0.1:8082:8082"
       - "8083:8083"
     volumes:
       - qertum-data:/data
@@ -84,4 +92,4 @@ To install a newer release, see [Upgrading](Upgrading). **Take a backup first.**
 ## Limits to know
 
 - One container means one failure domain and no independent scaling. Fine for a lab or a small CA.
-- Plain HTTP puts tokens and credentials on the wire. Keep it on a trusted LAN, or put TLS in front of the web, identity and API ports. ACME is never put behind a TLS-terminating proxy. See [TLS and Reverse Proxy](TLS-and-Reverse-Proxy).
+- Plain HTTP puts tokens and credentials on the wire. Bind it to loopback for a local trial; put TLS in front of web, identity and API for remote use. ACME is never put behind a TLS-terminating proxy. See [TLS and Reverse Proxy](TLS-and-Reverse-Proxy).

@@ -1,4 +1,4 @@
-> Documentation for the image tag **1.0.0-rc4.3**. See [Versions](Versions) for the documentation of a release.
+> Documentation for the image tag **1.0.0-rc5**. See [Versions](Versions) for the documentation of a release.
 
 # Using the REST API
 
@@ -205,6 +205,10 @@ Some groups have more routes than listed here (editing and deleting ACME and EST
 ## Certificate revocation and status
 
 The CRL and OCSP responder follow their own protocol formats rather than the JSON conventions above. Point relying parties at `/v1/crl` and `/v1/ocsp` on the API port, or at the CRL and OCSP URLs embedded in the certificates themselves. ACME is served under `/acme/` on its own port and EST under `/.well-known/est/`; see [Architecture](Architecture).
+
+OCSP remains public and shares the certificate-request rate limit (100 requests per caller per 60 seconds, queue
+10 by default). GET and POST under both OCSP aliases use that same quota; anonymous callers are keyed by client
+address. A throttled request receives HTTP 429 before certificate-status lookup or response signing.
 
 ## See also
 

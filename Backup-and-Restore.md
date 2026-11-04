@@ -1,4 +1,4 @@
-> Documentation for the image tag **1.0.0-rc4.3**. See [Versions](Versions) for the documentation of a release.
+> Documentation for the image tag **1.0.0-rc5**. See [Versions](Versions) for the documentation of a release.
 
 # Backup and Restore
 
@@ -58,7 +58,7 @@ Restoring is a rollback, not a merge. **Everything after the backup is gone**, i
 - A certificate issued after the backup is still valid where it was installed, but this CA has no record of it and cannot revoke it.
 - A certificate revoked after the backup is no longer revoked; revoke it again.
 - CRL numbers roll back. After a restore publish a fresh CRL (`qca ca crl reset-base`, needs `settings.edit`) and check the number against what your relying parties last fetched.
-- Redis caches start empty and rebuild on first use.
+- Valkey caches start empty and rebuild on first use.
 - ACME accounts and EST credentials created after the backup must be registered again.
 
 ## TPM-sealed keys and moving hardware

@@ -1,4 +1,4 @@
-> Documentation for the image tag **1.0.0-rc4.3**. See [Versions](Versions) for the documentation of a release.
+> Documentation for the image tag **1.0.0-rc5**. See [Versions](Versions) for the documentation of a release.
 
 # Using the CLI (`qca`)
 
@@ -10,8 +10,8 @@ Every release on GitHub since the third release candidate carries `qca` as a sin
 2. Check it against `SHA256SUMS`:
    - Linux: `sha256sum --ignore-missing -c SHA256SUMS` should print `OK` for the file you downloaded.
    - Windows (PowerShell): `(Get-FileHash .\qca.exe -Algorithm SHA256).Hash` must equal its line in `SHA256SUMS` (the comparison ignores case).
-3. Linux: unpack it and put `qca` on your `PATH`, for example `tar xzf qca-linux-x64.tar.gz && sudo mv qca /usr/local/bin/` (the archive holds just the executable `qca`). Windows: put `qca.exe` in a folder on your `PATH`.
-4. `qca --version` prints the release and the source commit, for example `1.0.0-rc4.3+<commit>`.
+3. Linux: unpack it and put `qca` on your `PATH`, for example `tar xzf qca-linux-x64.tar.gz && sudo mv qca /usr/local/bin/` (the archive holds the executable `qca`, its `LICENSE` and `THIRD-PARTY-NOTICES.txt`). Windows: put `qca.exe` in a folder on your `PATH`; its licence notices are the release's `THIRD-PARTY-NOTICES.txt`.
+4. `qca --version` prints the release and the source commit, for example `1.0.0-rc5+<commit>`.
 
 The Windows file is not signed with a code-signing certificate, so Windows SmartScreen may say "Windows protected your PC" the first time it runs: choose **More info**, then **Run anyway**, after checking the file against `SHA256SUMS`. On Linux the file needs libssl, which every common distribution has; it does not need libicu. `qca` is not inside the container images.
 
@@ -88,6 +88,11 @@ Exit codes are meaningful in scripts. For example `requests create --dry-run` ex
 | `doctor` | Read-only check that the CA can be reached, trusted and used from this machine |
 
 Run `qca <group> --help` for the commands in a group.
+
+`qca est credentials create --username device` reads the enrollment password from a hidden terminal prompt.
+For automation, pipe one line from a secret manager and add `--password-stdin`. The former `--password` and `-p`
+options are refused because arguments appear in process lists and shell history. The command still prints the
+created password once; protect its output as a secret.
 
 ## Bulk operations
 

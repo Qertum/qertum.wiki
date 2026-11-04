@@ -1,4 +1,4 @@
-> Documentation for the image tag **1.0.0-rc4.3**. See [Versions](Versions) for the documentation of a release.
+> Documentation for the image tag **1.0.0-rc5**. See [Versions](Versions) for the documentation of a release.
 
 # Architecture
 
@@ -14,7 +14,7 @@ Qertum is a set of small services that share one data directory.
 | `acmeservice` | ACME server (RFC 8555) at `/acme/*` | 8083 |
 | `estservice` | EST server (RFC 7030) at `/.well-known/est/*`. Multi-container only. Always serves HTTPS | 8084 |
 | `queueconsumer` | Background worker: signs approved requests, finalizes revocations, auto-renews, delivers webhooks, refreshes the CRL. No port | none |
-| Redis | Shared cache for the published CRL and ACME nonces. Safe to lose; rebuilt on demand | 6379, internal |
+| Valkey (Redis-compatible, BSD-3-Clause) | Shared cache for the published CRL and ACME nonces. Safe to lose; rebuilt on demand | 6379, internal |
 
 The `qca` command-line client talks to the API over REST, like the web UI does.
 
@@ -60,7 +60,7 @@ Private keys are encrypted at rest with the key ring and are never returned by l
 
 | | Single container | Multi container |
 |---|---|---|
-| Containers | 1 (all services plus Redis inside) | 7 (one per service, plus Redis) |
+| Containers | 1 (all services plus Valkey inside) | 7 (one per service, plus Valkey) |
 | ACME | yes | yes |
 | EST | **no** | yes |
 | Expose ACME without exposing the UI/API | no (separate ports, one container) | yes |

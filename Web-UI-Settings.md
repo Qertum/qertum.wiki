@@ -1,4 +1,4 @@
-> Documentation for the image tag **1.0.0-rc4.3**. See [Versions](Versions) for the documentation of a release.
+> Documentation for the image tag **1.0.0-rc5**. See [Versions](Versions) for the documentation of a release.
 
 # Settings
 
@@ -44,6 +44,9 @@ The CA's own identity.
 - **Automatically approve ACME orders after successful domain validation**: off by default, so ACME orders land in **Pending** for a person. Turn it on for hands-off enrolment by clients that prove control of every name with an http-01 or dns-01 challenge. A link goes to the [ACME orders](Web-UI-Webhooks-and-ACME-Orders#acme-orders) page.
 - **Issuance template**: the template every ACME order is filed under, so the policy linked to it governs ACME issuance. Changing it needs `policies.publish`.
 - **Allowed http-01 challenge networks**: the address ranges the CA may connect to when validating an http-01 challenge. The list is exclusive, so with none listed every http-01 challenge fails (dns-01 is unaffected). The page warns what a private range means: an ACME client can name any host in it and have the CA fetch from it. Keep the list as small as your network allows.
+  Public catch-alls such as `0.0.0.0/0` and `::/0` do not permit internal targets. Add a specific internal range
+  (for example `10.1.0.0/16` or `fd00:1234::/32`) only when that access is intended. Link-local and metadata
+  addresses are always blocked.
 - **External account binding**: require it, and **Issue credential** to create keys clients register with. The key is shown once.
 
 Remember that [ACME must never sit behind a TLS-terminating proxy](TLS-and-Reverse-Proxy).
@@ -55,6 +58,12 @@ Only in the multi-container deployment, which includes EST.
 - **Automatically approve EST enrolment requests**: off by default; independent of the ACME switch.
 - **Issuance template**: as for ACME.
 - **Enrolment credentials**: username and password pairs EST clients authenticate with. **Issue credential** creates one (the password is shown once); a credential can be disabled to block further enrolments without affecting certificates already issued.
+
+Certificate-based re-enrolment accepts only an active certificate issued through EST with the **TLS client
+authentication** purpose (`1.3.6.1.5.5.7.3.2`) and **DigitalSignature** key usage. Create a dedicated template with
+those values and any required DNS SAN types, then select it as the EST issuance template. The default **WebServer**
+template has server authentication only; certificates issued with it must use credentials at `/simpleenroll` again.
+CA certificates, certificates from other workflows and certificates pending revocation cannot authenticate re-enrolment.
 
 ## Webhook destinations
 

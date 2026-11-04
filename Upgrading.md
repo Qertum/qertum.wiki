@@ -1,4 +1,4 @@
-> Documentation for the image tag **1.0.0-rc4.3**. See [Versions](Versions) for the documentation of a release.
+> Documentation for the image tag **1.0.0-rc5**. See [Versions](Versions) for the documentation of a release.
 
 # Upgrading
 
@@ -34,6 +34,32 @@ Also refresh your copy of the `deploy/multi-container/` folder from the same rel
 
 ## Notes for specific releases
 
+- **Protocol and access hardening (rc5)**: OCSP now shares the certificate-request rate limit, including anonymous
+  requests keyed by client address. Interactive web navigation now enforces every page's declared permissions.
+  `clients.json` and one-time API secret files receive the same owner-only Unix handling as `users.json`.
+- **EST changes (rc5)**: `qca est credentials create` uses a hidden password prompt or `--password-stdin`; the old
+  password arguments are refused. Certificate-based re-enrolment requires an issued EST certificate with explicit
+  client authentication and signing usage. Configure a dedicated EST client-authentication template, including DNS
+  SANs when needed. The default WebServer template remains server-only; use credentials at `/simpleenroll` again
+  for older devices. Certificates from other workflows and certificates pending revocation are refused.
+- **ACME network changes (rc5)**: public catch-all CIDRs no longer permit private/loopback targets. Add only the
+  specific internal ranges that your clients need; metadata and link-local addresses still cannot be allowed.
+- **Valkey replaces Redis (rc5)**: the shared cache is now Valkey (Redis-compatible, BSD-3-Clause). Single container:
+  nothing to do. Multi container: the new compose file pulls `valkey/valkey` for the `cache` service; `docker compose up -d`
+  replaces the old Redis container. The cache holds only regenerable data, so nothing is migrated.
+- **Deployment isolation and local HTTP defaults (rc5)**: recreate containers after reviewing the new compose files.
+  Browser/API ports bind to `127.0.0.1`; use a TLS proxy for remote access or SSH tunnels for a local trial.
+  Multi-container web/identity mount only their own subdirectories. Keep the existing named volume and project,
+  or add `docker-compose.bind.yml` with the existing absolute `QERTUM_DATA` path for bind installs.
+  No data moves or gets deleted; backup/restore keeps the same `/data` layout. Named subpaths need Docker 26+
+  and Compose 2.35+; the bind override needs Compose 2.24.4+. Existing web sessions need a fresh sign-in once.
+  Multi-container HTTP now fails unless `QERTUM_ALLOW_INSECURE_HTTP=true`; that lab opt-in also needs a bind
+  address reachable by containers. Prefer the complete [TLS proxy setup](TLS-and-Reverse-Proxy#multi-container).
+
+- **1.0.0-rc5**: the built-in identity provider creates `users.json` readable and writable by its owner only
+  (Unix mode 0600), including temporary files. Starting the identity service also repairs permissions on an existing
+  `users.json` without changing users or passwords. Run it as the owner of its data files. Windows continues to use
+  inherited data-directory ACLs. Copies and backups taken before this release retain their old permissions.
 - **1.0.0-rc4.3**: tighter rules found by code scanning of the rc4.2 source. Two database migrations (new columns,
   applied at start; existing policies keep issuing as before).
   - Multi container with `QERTUM_SCHEME=https`: the identity service now refuses plain HTTP that reaches its port

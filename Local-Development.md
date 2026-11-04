@@ -1,8 +1,8 @@
-> Documentation for the image tag **1.0.0-rc4.3**. See [Versions](Versions) for the documentation of a release.
+> Documentation for the image tag **1.0.0-rc5**. See [Versions](Versions) for the documentation of a release.
 
 # Local Development
 
-Run the whole stack from source on your own machine, with every service and a Redis container started for you by .NET Aspire. This is for trying Qertum out or developing against it. For anything that holds real certificates, use [Single Container](Single-Container) or [Multi Container](Multi-Container).
+Run the whole stack from source on your own machine, with every service and a Valkey container started for you by .NET Aspire. This is for trying Qertum out or developing against it. For anything that holds real certificates, use [Single Container](Single-Container) or [Multi Container](Multi-Container).
 
 ## Prerequisites
 
@@ -10,7 +10,7 @@ Run the whole stack from source on your own machine, with every service and a Re
 |---|---|---|
 | [.NET SDK](https://dotnet.microsoft.com/download) | 10.0 or newer | Builds and runs everything |
 | Aspire CLI | **13.6 or newer**, on your `PATH` | The AppHost needs it: `dotnet tool install --global aspire.cli --version 13.6.0` |
-| Docker | running daemon | The AppHost starts a Redis container |
+| Docker | running daemon | The AppHost starts a Valkey container |
 
 Check them:
 

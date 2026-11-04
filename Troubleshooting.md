@@ -1,4 +1,4 @@
-> Documentation for the image tag **1.0.0-rc4.3**. See [Versions](Versions) for the documentation of a release.
+> Documentation for the image tag **1.0.0-rc5**. See [Versions](Versions) for the documentation of a release.
 
 # Troubleshooting
 
@@ -56,6 +56,9 @@ The service processes need the TPM device **and** its group. Pass both (`devices
 ### Sign-in fails with `invalid_redirect_uri` or a redirect mismatch
 The error reads `The specified 'redirect_uri' is not valid for this client application` (ID2043). The web client's registered redirect URI does not match the address you browse to. The match is exact text: `localhost`, `127.0.0.1` and the machine's LAN IP are different values, so with `QERTUM_HOST=127.0.0.1` open `http://127.0.0.1:8080`, not `http://localhost:8080`. Common causes: `QERTUM_HOST` is an internal name or IP while users browse to a public name that NAT, a DNS alias or a proxy maps to it (set `QERTUM_HOST` to the public name itself), you put a TLS proxy in front but did not set `QERTUM_PUBLIC_SCHEME=https` (single container) or `QERTUM_SCHEME=https` (multi container), or `WEB_PORT` differs from the port in your browser. The container log prints the exact address to open on every start. See [TLS and Reverse Proxy](TLS-and-Reverse-Proxy).
 
+### After signing in, the browser loops between the web UI and the sign-in page
+Before rc5, signing in over plain `http` on an address other than `localhost` (for example `http://192.168.1.50:8080`) could never finish. The browser refused the sign-in cookies, because ASP.NET marks them `Secure` and browsers drop `Secure` cookies from an `http` page. The web log shows `Correlation failed`. The error page then asked for sign-in again, and Firefox finally reports "Too many attempts to navigate". rc5 and later issue those cookies without `Secure` on an `http` request. Upgrade, or put a TLS proxy in front (`QERTUM_PUBLIC_SCHEME=https`). Content-Security-Policy messages in the console about an inline script from a file named like `bfb11930-…` come from a browser extension, not from Qertum.
+
 ### The API answers 401 to valid tokens
 `Identity__Authority` must equal the token's `iss` claim exactly, including scheme, host, port and any path (Keycloak: `https://host/realms/<realm>`). Also check `aud` contains `qertum-api` (or your `Identity__Audience`), and that clocks are in sync across hosts. Revoked tokens stay valid until they expire.
 
@@ -97,7 +100,9 @@ The queue consumer signs approved requests. Check it is running (`docker logs qe
 Relying parties use a cached CRL until it expires. The CRL is at `/crl` on the API port. Check its age; the queue consumer refreshes it on a schedule.
 
 ### 429 Too Many Requests
-The API rate limiter on `/v1/certificate-requests` rejected the call. Slow the client down or raise `RateLimiting__PermitLimit`.
+The API rate limiter on certificate requests or OCSP rejected the call. Both OCSP methods and aliases share the
+certificate-request quota: 100 requests per caller per 60 seconds by default, with a queue of 10. Anonymous OCSP
+uses the client address. Slow the client down or raise `RateLimiting__PermitLimit`.
 
 ### Webhooks are not delivered to my internal receiver
 Private, loopback and link-local addresses are blocked unless an administrator adds an exact rule: Webhooks page, or `qca webhooks destinations add --url http://receiver.lan:8088 --ip 192.168.1.20`.
