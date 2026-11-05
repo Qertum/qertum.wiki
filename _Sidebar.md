@@ -35,6 +35,8 @@
 - [Identity Providers](Identity-Providers)
 - [Issuer Compromise Recovery](Issuer-Compromise-Recovery)
 - [Upgrading](Upgrading)
+- [Compliance](Compliance)
+- [Verify a Release](Verify-a-Release)
 - [Troubleshooting](Troubleshooting)
 
 **Releases**

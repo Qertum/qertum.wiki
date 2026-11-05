@@ -1,4 +1,4 @@
-> Documentation for the image tag **1.0.0-rc5**. See [Versions](Versions) for the documentation of a release.
+> Documentation for the image tag **1.0.0-rc6**. See [Versions](Versions) for the documentation of a release.
 
 # Qertum documentation
 
@@ -24,6 +24,8 @@ This wiki covers running Qertum on your own server or development machine.
 | Use an external identity provider, or require step-up authentication | [Identity Providers](Identity-Providers) |
 | Recover from a compromised CA key | [Issuer Compromise Recovery](Issuer-Compromise-Recovery) |
 | Install a new release | [Upgrading](Upgrading) |
+| Check that an image or download is a genuine signed release | [Verify a Release](Verify-a-Release) |
+| Meet GDPR, NIS2 or eIDAS duties, or see what personal data Qertum keeps | [Compliance](Compliance) |
 | Fix something that does not work | [Troubleshooting](Troubleshooting) |
 
 ## Before you start

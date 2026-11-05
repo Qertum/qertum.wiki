@@ -1,4 +1,4 @@
-> Documentation for the image tag **1.0.0-rc5**. See [Versions](Versions) for the documentation of a release.
+> Documentation for the image tag **1.0.0-rc6**. See [Versions](Versions) for the documentation of a release.
 
 # Configuration Reference
 
@@ -60,6 +60,21 @@ The published host port must equal the container port (or the matching `*_PORT` 
 | `OTEL_EXPORTER_OTLP_ENDPOINT` | unset | Where to export OpenTelemetry metrics and traces. Nothing leaves the process while unset |
 
 Two-person approval itself is switched on in the web UI under *Settings, Issuance*, not by a variable. Turning it on means that with a single administrator, the operations it gates cannot be done until it is switched off again.
+
+## Retention
+
+How long Qertum keeps records that can hold personal data ([Compliance](Compliance) lists what each holds). Set the same value on the API and the queue consumer; the single container shares one environment.
+
+| Variable | Default | Meaning |
+|---|---|---|
+| `AuditLog__File__RetainedFileCountLimit` | `365` | Audit log files kept, one per `AuditLog__File__RollingInterval` (`Day`). Older files are deleted, and `Audit` lifecycle events go with them. The identity service's own audit file always keeps 365 daily files |
+| `LifecycleEvents__DiagnosticRetentionDays` | `30` (at least 1) | Diagnostic lifecycle events |
+| `Approvals__RetentionDays` | `365` (1–3650) | Approval requests and decisions |
+| `BulkOperations__RetentionDays` | `365` (1–3650) | Bulk revoke and renew records |
+| `Notices__RetentionDays` | `90` (1–3650) | Resolved notices |
+| `BackgroundJobs__RetentionDays` | `30` (1–3650) | Finished background jobs |
+
+Records of issued certificates, revoked and expired ones included, are never deleted: a CA has to be able to say what it issued. Pending and rejected requests can be deleted.
 
 ## Webhook destinations
 
