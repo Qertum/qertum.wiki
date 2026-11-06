@@ -1,4 +1,4 @@
-> Documentation for the image tag **1.0.0-rc6**. See [Versions](Versions) for the documentation of a release.
+> Documentation for the newest release, Qertum **1.0.0-rc7**. Running an older release? See [Versions](Versions).
 
 # Local Development
 
@@ -9,7 +9,7 @@ Run the whole stack from source on your own machine, with every service and a Va
 | Tool | Version | Why |
 |---|---|---|
 | [.NET SDK](https://dotnet.microsoft.com/download) | 10.0 or newer | Builds and runs everything |
-| Aspire CLI | **13.6 or newer**, on your `PATH` | The AppHost needs it: `dotnet tool install --global aspire.cli --version 13.6.0` |
+| Aspire CLI | **13.6 or newer**, on your `PATH` | The AppHost needs it: `dotnet tool install --global aspire.cli --version 13.6.4` |
 | Docker | running daemon | The AppHost starts a Valkey container |
 
 Check them:

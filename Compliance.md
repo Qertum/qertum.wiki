@@ -1,4 +1,4 @@
-> Documentation for the image tag **1.0.0-rc6**. See [Versions](Versions) for the documentation of a release.
+> Documentation for the newest release, Qertum **1.0.0-rc7**. Running an older release? See [Versions](Versions).
 
 # Compliance (EU)
 
@@ -87,7 +87,7 @@ Qertum is not a qualified trust service and does not issue qualified certificate
 
 ## Cyber Resilience Act
 
-Qertum is not monetised: CALM Oy sells no licence, support plan or hosted service for it. It is therefore not made available in the course of a commercial activity, and the CRA's manufacturer obligations do not apply to it at present ([SECURITY.md](https://github.com/Qertum/qertum/blob/main/SECURITY.md) says what we do instead). Every release ships a CycloneDX SBOM for each image, and from 1.0.0-rc6 the images and release files are signed ([Verify a Release](Verify-a-Release)).
+Qertum is not monetised: CALM Oy sells no licence, support plan or hosted service for it. It is therefore not made available in the course of a commercial activity, and the CRA's manufacturer obligations do not apply to it at present ([SECURITY.md](https://github.com/Qertum/qertum/blob/main/SECURITY.md) says what we do instead). Every release ships a CycloneDX SBOM for each image, and from 1.0.0-rc7 the images and release files are signed ([Verify a Release](Verify-a-Release)).
 
 If you build Qertum into a product or service that you sell, you may become the manufacturer of that product under the CRA, with Qertum as a component you have to keep track of.
 

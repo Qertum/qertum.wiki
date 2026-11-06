@@ -1,6 +1,12 @@
-> Documentation for the image tag **1.0.0-rc6**. See [Versions](Versions) for the documentation of a release.
+> Documentation for the newest release, Qertum **1.0.0-rc7**. Running an older release? See [Versions](Versions).
 
 # Architecture
+
+![Qertum 1.0.0-rc7 architecture: services, integrations and manual CA trust hierarchy](https://raw.githubusercontent.com/wiki/Qertum/qertum/images/architecture.svg)
+
+This is the complete architecture for **1.0.0-rc7**. Each release has its own version-labelled diagram,
+preserved with its documentation. Key protection and integrations shown are available in that release.
+The tree illustrates manual CA ceremonies between independent installations, each with its own database and keys.
 
 ## Services
 
@@ -19,16 +25,6 @@ Qertum is a set of small services that share one data directory.
 The `qca` command-line client talks to the API over REST, like the web UI does.
 
 ## How requests flow
-
-```
- browser ──► webfrontend ──┐
- qca CLI ──────────────────┼──► apiservice ──┐
-                           │                 │
- ACME client ──► acmeservice ────────────────┼──► shared /data
- EST client  ──► estservice  ────────────────┤    (SQLite DB, CA keys,
-                                             │     key ring, audit logs)
-                    queueconsumer ───────────┘
-```
 
 - The web UI and `qca` call the API with bearer tokens. The API validates the tokens locally against the identity provider's published signing keys (JWKS); it does not call the provider for every request.
 - ACME and EST clients authenticate by protocol (signed JWS requests for ACME; HTTP Basic or a client certificate for EST), not by bearer token.

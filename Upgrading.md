@@ -1,4 +1,4 @@
-> Documentation for the image tag **1.0.0-rc6**. See [Versions](Versions) for the documentation of a release.
+> Documentation for the newest release, Qertum **1.0.0-rc7**. Running an older release? See [Versions](Versions).
 
 # Upgrading
 
@@ -34,6 +34,12 @@ Also refresh your copy of the `deploy/multi-container/` folder from the same rel
 
 ## Notes for specific releases
 
+- **Request and revocation hardening (rc7)**: a request's certificate type can be changed only while it is
+  Pending or Rejected. REST create and update accept at most 100 subject alternative names and 65,536
+  characters in `propertiesJson`; EST CSRs accept at most 100 DNS names. Full and delta CRL routes now share
+  the certificate-request and OCSP rate limit: 100 requests per caller per 60 seconds, with a queue of 10 by
+  default. A client that exceeds the configured limit receives HTTP 429. Existing issued certificates do not
+  change, and rc7 adds no database migration over rc6.
 - **Protocol and access hardening (rc5)**: OCSP now shares the certificate-request rate limit, including anonymous
   requests keyed by client address. Interactive web navigation now enforces every page's declared permissions.
   `clients.json` and one-time API secret files receive the same owner-only Unix handling as `users.json`.

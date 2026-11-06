@@ -1,4 +1,4 @@
-> Documentation for the image tag **1.0.0-rc6**. See [Versions](Versions) for the documentation of a release.
+> Documentation for the newest release, Qertum **1.0.0-rc7**. Running an older release? See [Versions](Versions).
 
 # TLS and Reverse Proxy
 

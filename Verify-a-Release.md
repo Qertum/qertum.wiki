@@ -1,8 +1,8 @@
-> Documentation for the image tag **1.0.0-rc6**. See [Versions](Versions) for the documentation of a release.
+> Documentation for the newest release, Qertum **1.0.0-rc7**. Running an older release? See [Versions](Versions).
 
 # Verify a Release
 
-From 1.0.0-rc6, every Qertum release is signed. The container images carry a signature in each registry (Docker Hub, Quay and GHCR), and the release's `SHA256SUMS` file carries one in `SHA256SUMS.sigstore.json`. `SHA256SUMS` lists every other file of the release: the deploy bundle, the `qca` binaries, the SBOMs and the third-party notices. Earlier releases are not signed.
+From 1.0.0-rc7, every Qertum release is signed. The container images carry a signature in each registry (Docker Hub, Quay and GHCR), and the release's `SHA256SUMS` file carries one in `SHA256SUMS.sigstore.json`. `SHA256SUMS` lists every other file of the release: the deploy bundle, the `qca` binaries, the SBOMs and the third-party notices. Earlier releases are not signed.
 
 The public keys are in the `signing/` folder of the source repository: `qertum-release-primary.pub` signs releases, and `qertum-release-spare.pub` is kept offline in case the primary is lost. Both keys were generated inside a YubiKey and cannot be copied out of it. Signatures are also recorded in the public Sigstore transparency log.
 
@@ -34,7 +34,7 @@ The first command proves `SHA256SUMS` is the file we signed (it prints `Verified
 ## When a check fails
 
 - Try `qertum-release-spare.pub`: the release notes say when the spare key signed a release.
-- Make sure the release is 1.0.0-rc6 or later.
+- Make sure the release is 1.0.0-rc7 or later.
 - Otherwise do not use the download. Report it as described in the [security policy](https://github.com/Qertum/qertum/blob/main/SECURITY.md).
 
 If a key is ever withdrawn, a GitHub security advisory and the release notes say so and name the releases it signed.

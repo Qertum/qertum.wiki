@@ -1,4 +1,4 @@
-> Documentation for the image tag **1.0.0-rc6**. See [Versions](Versions) for the documentation of a release.
+> Documentation for the newest release, Qertum **1.0.0-rc7**. Running an older release? See [Versions](Versions).
 
 # Using the REST API
 
@@ -52,6 +52,8 @@ ID=$(curl -s -H "$H" -H 'Content-Type: application/json' -d '{
   "propertiesJson": "{\"dnsNames\":[\"www.example.com\"]}"
 }' $API/certificate-requests | jq -r .id)
 
+# propertiesJson: at most 100 subject alternative names in all (DNS, IP, email, UPN) and 64 KiB; more is a 400.
+
 # 2. approve it (needs certificates.manage)
 curl -s -X POST -H "$H" $API/certificate-requests/$ID/approve
 
@@ -88,7 +90,7 @@ To ask whether policy would accept a request without creating it, `POST /v1/cert
 | `GET /v1/certificate-requests/{id}/timeline` | view | Lifecycle history |
 | `POST /v1/certificate-requests` | create | File a request (starts Pending) |
 | `POST /v1/certificate-requests/preview` | create | Check a request against policy |
-| `PUT /v1/certificate-requests/{id}` | manage | Edit a request's fields; the status changes only through approve, reject and revoke |
+| `PUT /v1/certificate-requests/{id}` | manage | Edit a request's fields; changing its type requires Pending or Rejected, otherwise 409. Status changes only through approve, reject and revoke |
 | `DELETE /v1/certificate-requests/{id}` | manage | Delete a request |
 | `POST /v1/certificate-requests/{id}/approve` | manage | Approve |
 | `GET /v1/certificate-requests/{id}/approval-preview` | manage | Would approval pass policy |
@@ -206,9 +208,11 @@ Some groups have more routes than listed here (editing and deleting ACME and EST
 
 The CRL and OCSP responder follow their own protocol formats rather than the JSON conventions above. Point relying parties at `/v1/crl` and `/v1/ocsp` on the API port, or at the CRL and OCSP URLs embedded in the certificates themselves. ACME is served under `/acme/` on its own port and EST under `/.well-known/est/`; see [Architecture](Architecture).
 
-OCSP remains public and shares the certificate-request rate limit (100 requests per caller per 60 seconds, queue
-10 by default). GET and POST under both OCSP aliases use that same quota; anonymous callers are keyed by client
-address. A throttled request receives HTTP 429 before certificate-status lookup or response signing.
+OCSP and the CRLs remain public and share the certificate-request rate limit (100 requests per caller per 60 seconds,
+queue 10 by default). GET and POST under both OCSP aliases, and the full and delta CRL routes (from 1.0.0-rc7), use that
+same quota; anonymous callers are keyed by client address. A throttled request receives HTTP 429 before certificate-status
+lookup, CRL building or response signing. CRL fetchers normally download once per CRL lifetime, so the limit only bites
+on a client that polls in a loop.
 
 ## See also
 

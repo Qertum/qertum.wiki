@@ -1,4 +1,4 @@
-> Documentation for the image tag **1.0.0-rc6**. See [Versions](Versions) for the documentation of a release.
+> Documentation for the newest release, Qertum **1.0.0-rc7**. Running an older release? See [Versions](Versions).
 
 # Configuration Reference
 
@@ -82,7 +82,7 @@ Webhooks may reach public HTTP(S) receivers by default. Private, loopback, link-
 
 ## Rate limits
 
-The API shares one caller quota across certificate requests and both OCSP aliases (GET and POST). It keys the
+The API shares one caller quota across certificate requests, both OCSP aliases (GET and POST) and the CRL routes (full and delta, from 1.0.0-rc7). It keys the
 window by signed-in identity, or by client address for anonymous requests. `RateLimiting__PermitLimit` defaults
 to 100 (at least 1), `RateLimiting__WindowSeconds` to 60 (at least 1), and `RateLimiting__QueueLimit` to 10 (at least
 0). Up to the queue limit, requests wait for the window to move on; beyond it they receive `429`.

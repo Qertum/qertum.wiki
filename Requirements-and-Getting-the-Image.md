@@ -1,4 +1,4 @@
-> Documentation for the image tag **1.0.0-rc6**. See [Versions](Versions) for the documentation of a release.
+> Documentation for the newest release, Qertum **1.0.0-rc7**. Running an older release? See [Versions](Versions).
 
 # Requirements and Getting the Image
 
@@ -48,18 +48,18 @@ Qertum publishes the same two multi-architecture images (linux/amd64 and linux/a
 | Multi container | `qertum/qertum-services` | `quay.io/qertum/qertum-services` | `ghcr.io/qertum/qertum-services` |
 
 ```bash
-docker pull qertum/qertum:1.0.0-rc6
-# or: docker pull quay.io/qertum/qertum:1.0.0-rc6
-# or: docker pull ghcr.io/qertum/qertum:1.0.0-rc6
+docker pull qertum/qertum:1.0.0-rc7
+# or: docker pull quay.io/qertum/qertum:1.0.0-rc7
+# or: docker pull ghcr.io/qertum/qertum:1.0.0-rc7
 ```
 
-All three registries carry identical images; use whichever suits you. For the multi-container deployment, set `QERTUM_IMAGE` to the `qertum-services` reference, for example `qertum/qertum-services:1.0.0-rc6`. If your organisation mirrors the images into a private registry, use that reference instead.
+All three registries carry identical images; use whichever suits you. For the multi-container deployment, set `QERTUM_IMAGE` to the `qertum-services` reference, for example `qertum/qertum-services:1.0.0-rc7`. If your organisation mirrors the images into a private registry, use that reference instead.
 
 Pin a specific tag instead of `latest` so that you control when you upgrade, and so you can roll back. See [Upgrading](Upgrading).
 
 ## Software bill of materials
 
-Each GitHub release attaches a CycloneDX SBOM for each image (`sbom-qertum-<tag>.cdx.json` and `sbom-qertum-services-<tag>.cdx.json`). It lists what is inside the image: the base operating system packages, the .NET runtime and the NuGet packages. Their checksums are in the release's `SHA256SUMS`, next to the deploy bundle's. Feed the file to your vulnerability scanner or inventory tool. It describes the image as published. From 1.0.0-rc6 the images and `SHA256SUMS` are signed, so the SBOMs are covered through their checksums: see [Verify a Release](Verify-a-Release).
+Each GitHub release attaches a CycloneDX SBOM for each image (`sbom-qertum-<tag>.cdx.json` and `sbom-qertum-services-<tag>.cdx.json`). It lists what is inside the image: the base operating system packages, the .NET runtime and the NuGet packages. Their checksums are in the release's `SHA256SUMS`, next to the deploy bundle's. Feed the file to your vulnerability scanner or inventory tool. It describes the image as published. From 1.0.0-rc7 the images and `SHA256SUMS` are signed, so the SBOMs are covered through their checksums: see [Verify a Release](Verify-a-Release).
 
 ## Which version am I running?
 
