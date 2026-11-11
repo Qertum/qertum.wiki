@@ -1,10 +1,10 @@
-> Documentation for the newest release, Qertum **1.0.0-rc7**. Running an older release? See [Versions](Versions).
+> Documentation for the newest release, Qertum **1.0.0**. Running an older release? See [Versions](Versions).
 
 # Architecture
 
-![Qertum 1.0.0-rc7 architecture: services, integrations and manual CA trust hierarchy](https://raw.githubusercontent.com/wiki/Qertum/qertum/images/architecture.svg)
+![Qertum 1.0.0 architecture: services, integrations and manual CA trust hierarchy](https://raw.githubusercontent.com/wiki/Qertum/qertum/images/architecture.svg)
 
-This is the complete architecture for **1.0.0-rc7**. Each release has its own version-labelled diagram,
+This is the complete architecture for **1.0.0**. Each release has its own version-labelled diagram,
 preserved with its documentation. Key protection and integrations shown are available in that release.
 The tree illustrates manual CA ceremonies between independent installations, each with its own database and keys.
 
@@ -23,6 +23,27 @@ Qertum is a set of small services that share one data directory.
 | Valkey (Redis-compatible, BSD-3-Clause) | Shared cache for the published CRL and ACME nonces. Safe to lose; rebuilt on demand | 6379, internal |
 
 The `qca` command-line client talks to the API over REST, like the web UI does.
+
+## Why Valkey, not Redis
+
+The shared cache was Redis until 1.0.0-rc5 and is now [Valkey](https://valkey.io/), for licensing reasons:
+
+- Since Redis 7.4 the server is no longer BSD-licensed; Redis 8 is offered only under RSALv2, SSPLv1 or
+  AGPLv3. None of them fits a server that Qertum ships inside its own MIT-licensed images.
+- Valkey is the Linux Foundation fork of Redis 7.2 and stays under the BSD-3-Clause licence. Its licence
+  is included with the images (`licenses/valkey/`, `THIRD-PARTY-NOTICES.txt`).
+- Valkey speaks the same protocol. Qertum still uses the MIT-licensed StackExchange.Redis client and the
+  `Aspire.StackExchange.Redis.DistributedCaching` package: those are client libraries for the protocol,
+  not the Redis server, so their names stay. The plan is to move to Valkey's own .NET client (Valkey GLIDE)
+  once Aspire supports it.
+- Because only common commands are used, the cache also works against a Redis-compatible server you run
+  yourself (point `ConnectionStrings__cache`, or `VALKEY_ADDRESS` in the multi-container layout, at it).
+  Only Valkey is tested and shipped.
+- Nothing else changed: the cache holds only the published CRL, the delta CRL, ACME nonces and sign-in
+  attempt counters, all safe to lose. The connection string is still `ConnectionStrings__cache`.
+
+Do not swap a Redis 8 image back in: it would put a copyleft or source-available server into the
+distributed images.
 
 ## How requests flow
 

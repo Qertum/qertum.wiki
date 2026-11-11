@@ -1,4 +1,4 @@
-> Documentation for the newest release, Qertum **1.0.0-rc7**. Running an older release? See [Versions](Versions).
+> Documentation for the newest release, Qertum **1.0.0**. Running an older release? See [Versions](Versions).
 
 # Troubleshooting
 
@@ -40,7 +40,7 @@ Qertum advertises its port numbers in the OIDC authority, redirect URIs and ACME
 
 **Corner case: `QERTUM_HOST=localhost` with a remapped port (single container).** Sign-in may still work, but every API call answers 401, and the log says `Token rejected: its issuer ... does not equal Identity:Authority`. The API and web UI fetch the identity service's metadata from the advertised address, and inside the container `localhost` is the container itself: nothing listens on the remapped port there (the services always listen on 8080-8083 inside). Either keep the published ports equal to 8080-8083, or set `QERTUM_HOST` to the machine's host name or IP address, which the container reaches through the published port.
 
-**Before 1.0.0-rc7, single container: `API_PORT` remapped.** Sign-in works, then every page says `Unable to load dashboard. Connection refused (localhost:<API_PORT>)`. The web UI called the API inside the container on the advertised port instead of 8082. Fixed in 1.0.0-rc7; on an older image keep the API published on 8082 (`-p 8082:8082`, `API_PORT` unset).
+**Before 1.0.0, single container: `API_PORT` remapped.** Sign-in works, then every page says `Unable to load dashboard. Connection refused (localhost:<API_PORT>)`. The web UI called the API inside the container on the advertised port instead of 8082. Fixed in 1.0.0; on an older image keep the API published on 8082 (`-p 8082:8082`, `API_PORT` unset).
 
 ### TPM: Settings does not offer "Local TPM", or the API reports the TPM unavailable
 The service processes need the TPM device **and** its group. Pass both (`devices:` and `group_add:` with the numeric group of `/dev/tpmrm0`, which `stat -c %g /dev/tpmrm0` prints), for every container that builds the key ring. Images built before 2026-10-20 dropped the group when the container dropped from root, so the TPM was never usable; pull the image again if yours is older. Check with `curl <api>/v1/secret-storage/status` (needs a token): `tpmAvailable` must be `true`.
@@ -121,7 +121,7 @@ The output names the differing path or the failed check (`manifest`, `archive`, 
 
 | Symptom | Fix |
 |---|---|
-| `dotnet run` for the AppHost fails asking for Aspire | Install the Aspire CLI 13.6 or newer: `dotnet tool install --global aspire.cli --version 13.6.4` |
+| `dotnet run` for the AppHost fails asking for Aspire | Install the Aspire CLI 13.6.5 or newer: `dotnet tool install --global aspire.cli --version 13.6.5` |
 | Integration tests (`IT-*`) fail | Start Docker; they need a daemon. These are not regressions when Docker was down |
 | Stale state after changes | `scripts/reset-dev-environment.sh` |
 | Port already in use | Stop the other process; the Aspire dashboard lists the URL each service got |

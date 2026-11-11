@@ -1,4 +1,4 @@
-> Documentation for the newest release, Qertum **1.0.0-rc7**. Running an older release? See [Versions](Versions).
+> Documentation for the newest release, Qertum **1.0.0**. Running an older release? See [Versions](Versions).
 
 # Post-Quantum
 

@@ -1,4 +1,4 @@
-> Documentation for the newest release, Qertum **1.0.0-rc7**. Running an older release? See [Versions](Versions).
+> Documentation for the newest release, Qertum **1.0.0**. Running an older release? See [Versions](Versions).
 
 # Multi Container
 
@@ -41,6 +41,7 @@ Services start in dependency order on health: Valkey and identity, then the API,
 | `QERTUM_BIND_ADDRESS` | no | Browser/API host binding; default `127.0.0.1`. Use a TLS proxy for remote access. |
 | `QERTUM_ALLOW_INSECURE_HTTP` | no | Default `false`; explicit `true` permits a deliberately isolated plaintext lab. Requires a reachable bind address and public authority. |
 | `SEED_ADMIN_PASSWORD` | no | First-run admin password. Unset means `password`, which the first login forces you to change |
+| `VALKEY_ADDRESS` | no | Container environment, not set by the compose file: `host:port` of an external Valkey to use instead of the `cache` service (default `cache:6379`). The older name `REDIS_ADDRESS` is still read |
 
 ## Layout
 
@@ -51,10 +52,14 @@ Services start in dependency order on health: Valkey and identity, then the API,
 - The initializer creates the two subdirectories and fixes their ownership before identity/web start.
   It preserves every existing file and copies the legacy identity seed secret into `identity/` only
   when needed. Web sessions from earlier deployments need a fresh sign-in once; new web keys persist.
-- The disk layout remains compatible with single-container backups. API still mounts the whole volume,
-  so existing backup/restore wrappers include identity and web state. The queue consumer still sees
-  identity audit logs for checkpoints. This isolates web/identity from CA files; CA hosts retain the
-  shared SQLite/key access required by this deployment.
+- API, ACME, EST and the queue consumer mount the volume but see `/data/identity` and `/data/web` as
+  empty in-memory directories, so a compromised CA host cannot read the identity provider's users,
+  signing keys and secret storage or the web key ring (from 1.0.0). API and the queue consumer get
+  `identity/audit-logs` back read-only for audit checkpoints. The CA hosts still share the SQLite
+  database and CA keys, as this deployment requires.
+- The disk layout remains compatible with single-container backups. The `qertum-data-init` container
+  is the only one that mounts the whole volume; the backup and restore wrappers take it from there, so
+  archives include identity and web state.
 - Valkey remains internal and never published.
 
 ## Existing bind-mounted data
@@ -119,7 +124,14 @@ TPM_DEVICE=/dev/tpmrm0 TPM_GROUP=105 docker compose \
   --env-file deploy/multi-container/.env up -d
 ```
 
-A TPM-sealed key never leaves that TPM, so a backup restored onto other hardware cannot decrypt the CA key. Read [Backup and Restore](Backup-and-Restore#tpm-sealed-keys-and-moving-hardware) before enabling it. It has been run on one x86_64 TPM 2.0 (migration to the TPM, restart, issuing before and after, leaving TPM storage again, a sealed backup that cannot be read without the TPM). Other TPMs, firmware TPMs, arm64 and a cleared or replaced TPM are not tested. Try it on a spare machine first.
+Qertum unseals a wrapping key into process memory; encryption and CA signing still run in software.
+The sealed blob needs its original TPM, so a backup restored onto other hardware cannot decrypt
+the CA key. Read [Backup and Restore](Backup-and-Restore#tpm-sealed-keys-and-moving-hardware) before enabling it.
+The 2026-11-09 check on one x86_64 firmware TPM 2.0 (Microsoft Pluton, AMD Ryzen AI Max+ 395) covered all six non-root service processes, CA and identity-provider
+migration to TPM storage, two whole-stack restarts, issuing and reading existing keys, migration back to file keys,
+and a healthy whole-stack restart without a device. Separate disposable software-TPM tests verified failure
+after clearing or replacing its state. Physical clear or replacement, discrete TPM chips, other firmware TPMs and arm64 remain untested.
+Try it on a spare installation first.
 
 ## Moving from the single container
 

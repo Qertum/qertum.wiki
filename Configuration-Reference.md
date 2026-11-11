@@ -1,4 +1,4 @@
-> Documentation for the newest release, Qertum **1.0.0-rc7**. Running an older release? See [Versions](Versions).
+> Documentation for the newest release, Qertum **1.0.0**. Running an older release? See [Versions](Versions).
 
 # Configuration Reference
 
@@ -30,6 +30,7 @@ The published host port must equal the container port (or the matching `*_PORT` 
 | `QERTUM_API_INTROSPECTION_SECRET` | generated | Secret of the internal `qertum-api` client. Leave unset to generate and persist one on `/data` (the identity subdirectory in multi-container deployments) |
 | `WEB_PORT`, `IDENTITY_PORT`, `API_PORT`, `ACME_PORT`, `EST_PORT` | 8080–8084 | Advertised ports |
 | `ASPNETCORE_ENVIRONMENT` | `Production` | Keeps API reference pages and health endpoints off |
+| `VALKEY_ADDRESS` | `cache:6379` | Multi container only; container environment, not set by the compose file. `host:port` of an external Valkey to use instead of the `cache` service. The pre-1.0.0 name `REDIS_ADDRESS` is still read. [Why Valkey](Architecture#why-valkey-not-redis) |
 
 ## Identity and sign-in
 
@@ -42,6 +43,7 @@ The published host port must equal the container port (or the matching `*_PORT` 
 | `Identity__StepUp__AcrValues` | `mfa` | Accepted `acr` values, comma separated, case sensitive |
 | `Identity__StepUp__MaxAgeSeconds` | `300` | Maximum age of `auth_time` (1 to 86400) |
 | `IdentityService__SecretStorageProvider` | unset | `LocalFileKey` or `LocalTpm` for the identity service's own certificates |
+| `IdentityService__AccessTokenLifetimeMinutes` | `10` | Lifetime of access tokens from the built-in identity provider, 1 to 60 minutes. The API checks tokens locally, so a disabled, deleted or demoted user keeps API access until the next refresh, at most this long. |
 | `IdentityService__CertificateLifetimeDays` | `1825` | Validity of newly created identity signing certificates |
 | `IdentityService__CertificateRenewBeforeDays` | `90` | How far ahead of expiry a replacement is created. Keep it longer than your longest refresh-token lifetime |
 | `IdentityService__DisableTransportSecurity` | `true` with plain HTTP, `false` with `QERTUM_PUBLIC_SCHEME=https` / `QERTUM_SCHEME=https` | Lets the identity service accept plain HTTP. With https off, a request reaching its port directly over HTTP is refused |
@@ -82,7 +84,7 @@ Webhooks may reach public HTTP(S) receivers by default. Private, loopback, link-
 
 ## Rate limits
 
-The API shares one caller quota across certificate requests, both OCSP aliases (GET and POST) and the CRL routes (full and delta, from 1.0.0-rc7). It keys the
+The API shares one caller quota across certificate requests, both OCSP aliases (GET and POST) and the CRL routes (full and delta, from 1.0.0). It keys the
 window by signed-in identity, or by client address for anonymous requests. `RateLimiting__PermitLimit` defaults
 to 100 (at least 1), `RateLimiting__WindowSeconds` to 60 (at least 1), and `RateLimiting__QueueLimit` to 10 (at least
 0). Up to the queue limit, requests wait for the window to move on; beyond it they receive `429`.

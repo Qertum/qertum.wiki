@@ -1,4 +1,4 @@
-> Documentation for the newest release, Qertum **1.0.0-rc7**. Running an older release? See [Versions](Versions).
+> Documentation for the newest release, Qertum **1.0.0**. Running an older release? See [Versions](Versions).
 
 # Settings
 
@@ -29,7 +29,7 @@ The CA's own identity.
 
 ## Renewal
 
-- **Automatically revoke the source certificate when a renewal request is approved**: off by default, which leaves the old certificate valid until it expires, so a rollout can overlap. Turn it on if you want the old one revoked as *superseded* the moment the renewal is approved. It never applies to the root CA certificate: renewing the root retires the old one instead, which keeps what it signed valid.
+- **Automatically revoke the source certificate when a renewal request is approved**: off by default, which leaves the old certificate valid until it expires, so a rollout can overlap. Turn it on to queue revocation of the old certificate as *superseded* when the renewal is approved, including ACME and EST automatic approval. It never applies to the root CA certificate: renewing the root retires the old one instead, which keeps what it signed valid.
 - **Enable automatic renewal scheduling**: when on, a background job periodically looks for issued certificates nearing expiry and files renewal requests for them. Certificates managed by ACME are left alone (their clients renew themselves), and certificates that already have a renewal in flight are skipped.
 
 ## Revocation
@@ -71,7 +71,7 @@ Controls which addresses [webhook](Web-UI-Webhooks-and-ACME-Orders#webhooks) del
 
 ## System
 
-- **Secret storage**: shows the current provider (the local file key by default) and offers **Migrate to** a local TPM, when one is passed through to the container. A key sealed to a TPM never leaves that TPM, so a backup restored onto other hardware cannot decrypt the CA key; migrate back before moving host. See [Backup and Restore](Backup-and-Restore#tpm-sealed-keys-and-moving-hardware).
+- **Secret storage**: shows the current provider (the local file key by default) and offers **Migrate to** a local TPM, when one is passed through to the container. Qertum unseals the wrapping key into process memory; the sealed blob needs its original TPM, so a backup restored onto other hardware cannot decrypt the CA key. Migrate back before moving host. See [Backup and Restore](Backup-and-Restore#tpm-sealed-keys-and-moving-hardware).
 - **Dashboard attention**: the thresholds behind *Attention required*: how old a pending approval may get, how many days of failures to show, and how old a backup or a verified restore may be.
 - **Backup and recovery** (read-only): when the backup script last reported a backup and a restore.
 

@@ -1,4 +1,4 @@
-> Documentation for the newest release, Qertum **1.0.0-rc7**. Running an older release? See [Versions](Versions).
+> Documentation for the newest release, Qertum **1.0.0**. Running an older release? See [Versions](Versions).
 
 # Using the REST API
 
@@ -206,10 +206,12 @@ Some groups have more routes than listed here (editing and deleting ACME and EST
 
 ## Certificate revocation and status
 
+If callers revoke the same issued certificate concurrently, only one request is accepted. Its revocation reason is retained through background processing, CRL and OCSP publication; competing requests cannot replace it or queue another revocation.
+
 The CRL and OCSP responder follow their own protocol formats rather than the JSON conventions above. Point relying parties at `/v1/crl` and `/v1/ocsp` on the API port, or at the CRL and OCSP URLs embedded in the certificates themselves. ACME is served under `/acme/` on its own port and EST under `/.well-known/est/`; see [Architecture](Architecture).
 
 OCSP and the CRLs remain public and share the certificate-request rate limit (100 requests per caller per 60 seconds,
-queue 10 by default). GET and POST under both OCSP aliases, and the full and delta CRL routes (from 1.0.0-rc7), use that
+queue 10 by default). GET and POST under both OCSP aliases, and the full and delta CRL routes (from 1.0.0), use that
 same quota; anonymous callers are keyed by client address. A throttled request receives HTTP 429 before certificate-status
 lookup, CRL building or response signing. CRL fetchers normally download once per CRL lifetime, so the limit only bites
 on a client that polls in a loop.

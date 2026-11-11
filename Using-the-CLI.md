@@ -1,4 +1,4 @@
-> Documentation for the newest release, Qertum **1.0.0-rc7**. Running an older release? See [Versions](Versions).
+> Documentation for the newest release, Qertum **1.0.0**. Running an older release? See [Versions](Versions).
 
 # Using the CLI (`qca`)
 
@@ -7,11 +7,11 @@
 Every release on GitHub since the third release candidate carries `qca` as a single file for Linux (x64 and arm64, packed in a `.tar.gz`) and Windows (x64). It includes everything it needs, so no .NET install is required. macOS builds are not published yet.
 
 1. From the release page, download `SHA256SUMS`, `SHA256SUMS.sigstore.json` and the file for your machine: `qca.exe` (Windows x64), `qca-linux-x64.tar.gz` or `qca-linux-arm64.tar.gz`. The release names the version; the file names stay the same in every release.
-2. Check that `SHA256SUMS` is signed by us ([Verify a Release](Verify-a-Release), from 1.0.0-rc7), then check your file against it:
+2. Check that `SHA256SUMS` is signed by us ([Verify a Release](Verify-a-Release), from 1.0.0), then check your file against it:
    - Linux: `sha256sum --ignore-missing -c SHA256SUMS` should print `OK` for the file you downloaded.
    - Windows (PowerShell): `(Get-FileHash .\qca.exe -Algorithm SHA256).Hash` must equal its line in `SHA256SUMS` (the comparison ignores case).
 3. Linux: unpack it and put `qca` on your `PATH`, for example `tar xzf qca-linux-x64.tar.gz && sudo mv qca /usr/local/bin/` (the archive holds the executable `qca`, its `LICENSE` and `THIRD-PARTY-NOTICES.txt`). Windows: put `qca.exe` in a folder on your `PATH`; its licence notices are the release's `THIRD-PARTY-NOTICES.txt`.
-4. `qca --version` prints the release and the source commit, for example `1.0.0-rc7+<commit>`.
+4. `qca --version` prints the release and the source commit, for example `1.0.0+<commit>`.
 
 The Windows file is not signed with a code-signing certificate, so Windows SmartScreen may say "Windows protected your PC" the first time it runs: choose **More info**, then **Run anyway**, after checking the file against `SHA256SUMS`. On Linux the file needs libssl, which every common distribution has; it does not need libicu. `qca` is not inside the container images.
 
@@ -97,6 +97,9 @@ created password once; protect its output as a secret.
 ## Bulk operations
 
 `qca bulk revoke` and `qca bulk renew` only **preview** by default: they print how many certificates match and the exact `qca bulk execute <id> --confirm-count N` line to run. Nothing changes until you run it, and the count must match what the preview showed.
+
+The creator's stable identity subject determines access to a bulk operation. Legacy operations without a subject
+are accessible only to administrators; matching a display name does not grant access.
 
 ## First checks
 

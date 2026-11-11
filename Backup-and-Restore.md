@@ -1,4 +1,4 @@
-> Documentation for the newest release, Qertum **1.0.0-rc7**. Running an older release? See [Versions](Versions).
+> Documentation for the newest release, Qertum **1.0.0**. Running an older release? See [Versions](Versions).
 
 # Backup and Restore
 
@@ -64,6 +64,11 @@ Restoring is a rollback, not a merge. **Everything after the backup is gone**, i
 ## TPM-sealed keys and moving hardware
 
 If you enabled TPM-backed secret storage, the key ring is sealed to that one TPM. A backup restores only onto the same TPM. Before moving to new hardware, migrate back to the local file key (Settings, Secret Storage), restart, take a fresh backup, and test it. If the TPM is lost or cleared without having done this, what it protected cannot be recovered; restore an older backup taken before TPM storage was enabled.
+
+The TPM protects a wrapping key that Qertum unseals into process memory; CA signing runs in software.
+An issuer key exported before TPM loss preserves that key separately. It does not recover the Data
+Protection key ring, stored certificate private keys or identity-provider keys, so it does not restore
+the protected installation.
 
 ## Do not use key export as a backup
 

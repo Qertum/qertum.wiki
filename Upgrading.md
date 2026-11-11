@@ -1,4 +1,4 @@
-> Documentation for the newest release, Qertum **1.0.0-rc7**. Running an older release? See [Versions](Versions).
+> Documentation for the newest release, Qertum **1.0.0**. Running an older release? See [Versions](Versions).
 
 # Upgrading
 
@@ -32,6 +32,46 @@ docker compose -f deploy/multi-container/docker-compose.yml \
 
 Also refresh your copy of the `deploy/multi-container/` folder from the same release, so the compose file matches the image.
 
+## Changes in 1.0.0 (from 1.0.0-rc7)
+
+- ACME and EST automatically approved renewals now honor `AutoRevokeOnRenewal`: the replaced certificate enters
+  pending revocation with reason `superseded` when the renewal is approved, as with manual approval. This applies
+  to new renewals after upgrading. Review older protocol renewals and revoke superseded certificates manually
+  where needed; existing rows are not changed.
+
+- Startup encrypts legacy plaintext CA key files, including per-issuer files, with the existing Data Protection
+  key ring. Files are replaced atomically with owner-only Unix permissions. Back up the data volume before upgrading;
+  if migration fails, startup stops with the original key intact. Older backups still contain their original key
+  material and must remain protected.
+- Bulk operations without a stable creator subject become administrator-only. Create a new preview under your
+  current identity if you need to resume a legacy operation as a non-administrator.
+- ACME renewal classification requires a previously issued certificate for the same name and account. Pending,
+  approved, processing and revocation-pending requests do not qualify for the Pilot-stage classical-key exception.
+- TPM secret storage passes wrapping keys through process pipes when sealing and unsealing; it no longer writes
+  plaintext wrapping keys to temporary files. Existing TPM-sealed blobs remain compatible.
+- Multi container: API, ACME, EST and the queue consumer no longer see `/data/identity` and `/data/web`
+  (an empty in-memory directory hides them; API and the queue consumer read `identity/audit-logs` only).
+  Refresh `deploy/multi-container/` and run `docker compose up -d`: the `data-init` container is now named
+  `qertum-data-init`, and the backup and restore wrappers take the volume from it. With the bind override,
+  refresh `docker-compose.bind.yml` too. Restoring an older archive works: the restore wrapper re-runs
+  `qertum-data-init` first.
+- The built-in identity provider registers the web UI's localhost development addresses
+  (`localhost:7077`, `localhost:5137`) only in Development. Outside it they are ignored even when an
+  existing `clients.json` lists them; packaged deployments get the real address from the image. A
+  standalone identity provider whose web UI really runs on one of those addresses must run in Development
+  or list a different address.
+- The sign-in form refuses usernames over 256 and passwords over 1024 characters.
+- The built-in identity provider issues access tokens valid for 10 minutes instead of an hour
+  (`IdentityService__AccessTokenLifetimeMinutes`, 1 to 60), so a disabled or deleted user loses API access within
+  that time. The web UI and `qca` renew tokens on their own.
+- The first save of the CA settings no longer takes a posted PQC stage: it starts at Enforce, and only an
+  administrator changes it (Settings, or `PUT /v1/settings/pqc-stage`).
+- `qca` replaces terminal control characters in server text with `?` and writes key files without
+  following a symbolic link at the output path.
+- Multi container: the image reads the cache address from `VALKEY_ADDRESS`. The old name `REDIS_ADDRESS`
+  still works, so an existing override needs no change; rename it when convenient. Code and documentation
+  now name the cache Valkey throughout; [why Valkey](Architecture#why-valkey-not-redis).
+
 ## Notes for specific releases
 
 - **Request and revocation hardening (rc7)**: a request's certificate type can be changed only while it is
@@ -50,7 +90,7 @@ Also refresh your copy of the `deploy/multi-container/` folder from the same rel
   for older devices. Certificates from other workflows and certificates pending revocation are refused.
 - **ACME network changes (rc5)**: public catch-all CIDRs no longer permit private/loopback targets. Add only the
   specific internal ranges that your clients need; metadata and link-local addresses still cannot be allowed.
-- **Valkey replaces Redis (rc5)**: the shared cache is now Valkey (Redis-compatible, BSD-3-Clause). Single container:
+- **Valkey replaces Redis (rc5)**: the shared cache is now Valkey (Redis-compatible, BSD-3-Clause; [why](Architecture#why-valkey-not-redis)). Single container:
   nothing to do. Multi container: the new compose file pulls `valkey/valkey` for the `cache` service; `docker compose up -d`
   replaces the old Redis container. The cache holds only regenerable data, so nothing is migrated.
 - **Deployment isolation and local HTTP defaults (rc5)**: recreate containers after reviewing the new compose files.
