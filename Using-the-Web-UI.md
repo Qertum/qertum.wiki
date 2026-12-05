@@ -1,6 +1,8 @@
-> Documentation for the newest release, Qertum **1.0.0**. Running an older release? See [Versions](Versions).
+> Development documentation, ahead of the releases. Newest release: **1.0.0**. See [Versions](Versions) for the documentation of a release.
 
 # Using the Web UI
+
+The signed-in sidebar shows the server version. Select it to open About, which shows the build revision and current release notes without requiring internet access.
 
 The web UI is where people request, approve, download and revoke certificates, and where administrators run the CA: templates, policies, issuers, settings, roles and the audit log. It is served by the `webfrontend` service, by default on port 8080: `http://<QERTUM_HOST>:8080`.
 
@@ -44,7 +46,7 @@ A sidebar on the left lists the pages, grouped as **Requests**, **Certificates**
 | Change how the CA behaves | [Settings](Web-UI-Settings) |
 | Decide who may do what, or require a second approver | [Access and Approvals](Web-UI-Access-and-Approvals) |
 | Plan the move to post-quantum keys | [Post-Quantum](Web-UI-Post-Quantum) |
-| Send events to other systems, or debug an ACME client | [Webhooks and ACME Orders](Web-UI-Webhooks-and-ACME-Orders) |
+| Send events to other systems, or debug an ACME client | [Notifications and ACME Orders](Web-UI-Notifications-and-ACME-Orders) |
 | Find out who did what | [Audit Log](Web-UI-Audit-Log) |
 
 ## A typical day

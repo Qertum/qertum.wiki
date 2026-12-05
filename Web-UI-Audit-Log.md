@@ -1,4 +1,4 @@
-> Documentation for the newest release, Qertum **1.0.0**. Running an older release? See [Versions](Versions).
+> Development documentation, ahead of the releases. Newest release: **1.0.0**. See [Versions](Versions) for the documentation of a release.
 
 # Audit Log
 
@@ -29,4 +29,4 @@ The log is separate from the per-certificate **history** on each certificate pag
 ## See also
 
 - [Access and Approvals](Web-UI-Access-and-Approvals) for the permissions the log records changes to.
-- [Webhooks and ACME Orders](Web-UI-Webhooks-and-ACME-Orders#webhooks) to send audit events to another system as they happen.
+- [Notifications and ACME Orders](Web-UI-Notifications-and-ACME-Orders#notifications) to send audit events to another system as they happen.

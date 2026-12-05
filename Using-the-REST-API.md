@@ -1,6 +1,8 @@
-> Documentation for the newest release, Qertum **1.0.0**. Running an older release? See [Versions](Versions).
+> Development documentation, ahead of the releases. Newest release: **1.0.0**. See [Versions](Versions) for the documentation of a release.
 
 # Using the REST API
+
+An authenticated caller can read the server version, source revision and current release notes using `GET /v1/server-version`. Development builds report `dev` and may have no notes.
 
 Everything the web UI and `qca` do goes through the REST API of the `apiservice`, by default on port 8082. All routes are under `/v1`, for example `http://<QERTUM_HOST>:8082/v1/certificate-requests`. Requests and responses are JSON.
 
@@ -78,7 +80,7 @@ To ask whether policy would accept a request without creating it, `POST /v1/cert
 
 | Route | P: | Purpose |
 |---|---|---|
-| `GET /v1/certificate-requests` | view | List requests (paged) |
+| `GET /v1/certificate-requests` | view | List requests (paged); a request not yet issued carries `effectiveValidityDays` |
 | `GET /v1/certificate-requests/status-counts` | view | Counts by status |
 | `GET /v1/certificate-requests/summary` | view | Summary figures |
 | `GET /v1/certificate-requests/issued` | view | Issued certificates; `validOnly=true` leaves out expired, revoked and revoking ones and those under a revoked or expired CA |
@@ -86,7 +88,7 @@ To ask whether policy would accept a request without creating it, `POST /v1/cert
 | `GET /v1/certificate-requests/rejected` | view | Rejected requests |
 | `GET /v1/certificate-requests/revoked` | view | Revoked certificates |
 | `GET /v1/certificate-requests/expired` | view | Expired certificates |
-| `GET /v1/certificate-requests/{id}` | view | One request |
+| `GET /v1/certificate-requests/{id}` | view | One request. `validityDays` is what it asked for (null = the default); until it is issued, `effectiveValidityDays` is the validity it will get (its own value, else the template default, else the CA default; for a root CA request, the validity chosen at onboarding) |
 | `GET /v1/certificate-requests/{id}/timeline` | view | Lifecycle history |
 | `POST /v1/certificate-requests` | create | File a request (starts Pending) |
 | `POST /v1/certificate-requests/preview` | create | Check a request against policy |
@@ -189,10 +191,18 @@ A template's `keyUsagesJson`, `extendedKeyUsagesJson` and `sanTypesJson` are JSO
 | `GET /v1/approvals` | signed in | List approvals |
 | `GET /v1/permissions` | admin | Role permissions |
 | `PUT /v1/permissions/{role}` | admin | Replace a role's permissions |
-| `GET /v1/webhooks` | settings | List subscriptions (a signing secret is never returned, only `hasSecret`) |
-| `POST /v1/webhooks` | settings | Create |
-| `PUT /v1/webhooks/{id}` | settings | Update |
-| `DELETE /v1/webhooks/{id}` | settings | Delete |
+| `GET /v1/notifications/subscriptions?channel=` | settings | List subscriptions with their targets (a signing secret is never returned, only `hasSecret`) |
+| `GET /v1/notifications/subscriptions/{id}` | settings | One subscription |
+| `POST /v1/notifications/subscriptions` | settings | Create, with or without `targets`; each target names its `channel` (`Webhook`, `Email`) |
+| `PUT /v1/notifications/subscriptions/{id}` | settings | Change the fields; without `targets` the targets stay (and must fit the new family), with `targets` the whole set is replaced (matched by `id`; missing ones removed; webhook `secret` null keeps, `""` clears) |
+| `POST /v1/notifications/subscriptions/{id}/targets` | settings | Add one target (at most 10 per subscription) |
+| `PUT /v1/notifications/subscriptions/{id}/targets/{targetId}` | settings | Change one target (its `channel` cannot change) |
+| `DELETE /v1/notifications/subscriptions/{id}/targets/{targetId}` | settings | Remove one target and its pending deliveries |
+| `DELETE /v1/notifications/subscriptions/{id}` | settings | Delete with targets and pending deliveries |
+| `POST /v1/notifications/subscriptions/{id}/test` | settings | Send a test event to every enabled target, or `{"targetId": …}` |
+| `GET /v1/notifications/deliveries?subscriptionId=&channel=&skip=&take=` | settings | Delivery history (no payload, URL or recipients) |
+| `GET /v1/notifications/channels` | settings | Which channels this server can use |
+| `GET/POST/PUT/DELETE /v1/webhooks` | settings | The 1.0 webhook routes, deprecated until 2.0 (`Deprecation` header): subscriptions with exactly one webhook target; editing any other answers `409` |
 | `GET /v1/webhook-destinations` | admin | Allowed destinations |
 | `GET /v1/acme/orders` | settings | ACME orders |
 | `GET /v1/acme/external-account-keys` | settings | ACME external account bindings |

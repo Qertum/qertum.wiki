@@ -1,4 +1,4 @@
-> Documentation for the newest release, Qertum **1.0.0**. Running an older release? See [Versions](Versions).
+> Development documentation, ahead of the releases. Newest release: **1.0.0**. See [Versions](Versions) for the documentation of a release.
 
 # Settings
 
@@ -6,7 +6,7 @@ Part of [Using the Web UI](Using-the-Web-UI). **Settings** ("CA Settings") contr
 
 ![The Issuance tab of CA Settings with validity, expiry threshold and the PQC enforcement stage](https://raw.githubusercontent.com/wiki/Qertum/qertum/images/settings-issuance.png)
 
-The page is split into tabs. **Changes on every tab are kept until you press Save settings**, which applies them all at once. The one exception is the Webhook destinations tab, whose buttons save on their own.
+The page is split into tabs. **Changes on every tab are kept until you press Save settings**, which applies them all at once. Webhook destinations moved to the Webhook tab of [Notifications](Web-UI-Notifications-and-ACME-Orders#webhook-deliveries).
 
 ## Authority
 
@@ -41,7 +41,7 @@ The CA's own identity.
 
 ## ACME
 
-- **Automatically approve ACME orders after successful domain validation**: off by default, so ACME orders land in **Pending** for a person. Turn it on for hands-off enrolment by clients that prove control of every name with an http-01 or dns-01 challenge. A link goes to the [ACME orders](Web-UI-Webhooks-and-ACME-Orders#acme-orders) page.
+- **Automatically approve ACME orders after successful domain validation**: off by default, so ACME orders land in **Pending** for a person. Turn it on for hands-off enrolment by clients that prove control of every name with an http-01 or dns-01 challenge. A link goes to the [ACME orders](Web-UI-Notifications-and-ACME-Orders#acme-orders) page.
 - **Issuance template**: the template every ACME order is filed under, so the policy linked to it governs ACME issuance. Changing it needs `policies.publish`.
 - **Allowed http-01 challenge networks**: the address ranges the CA may connect to when validating an http-01 challenge. The list is exclusive, so with none listed every http-01 challenge fails (dns-01 is unaffected). The page warns what a private range means: an ACME client can name any host in it and have the CA fetch from it. Keep the list as small as your network allows.
   Public catch-alls such as `0.0.0.0/0` and `::/0` do not permit internal targets. Add a specific internal range
@@ -64,10 +64,6 @@ authentication** purpose (`1.3.6.1.5.5.7.3.2`) and **DigitalSignature** key usag
 those values and any required DNS SAN types, then select it as the EST issuance template. The default **WebServer**
 template has server authentication only; certificates issued with it must use credentials at `/simpleenroll` again.
 CA certificates, certificates from other workflows and certificates pending revocation cannot authenticate re-enrolment.
-
-## Webhook destinations
-
-Controls which addresses [webhook](Web-UI-Webhooks-and-ACME-Orders#webhooks) deliveries may reach. The **public destination mode** is *Any public origin* (default), *Listed public origins only*, or the JSON configuration default; **exact-origin rules** allow a specific origin, public or internal, so a receiver on your own network can be reached deliberately. Each change here applies at once.
 
 ## System
 

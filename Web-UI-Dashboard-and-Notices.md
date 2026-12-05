@@ -1,4 +1,4 @@
-> Documentation for the newest release, Qertum **1.0.0**. Running an older release? See [Versions](Versions).
+> Development documentation, ahead of the releases. Newest release: **1.0.0**. See [Versions](Versions) for the documentation of a release.
 
 # Dashboard and Notices
 
@@ -31,7 +31,7 @@ The dashboard only reads; nothing on it changes anything.
 
 The page has three views: **Open**, **Resolved** and **All**. A notice closes by itself when the situation ends, for example when the renewal is issued, so there is nothing to dismiss by hand. Each notice shows the certificate, what is wrong, since when, and the **owner team and contact** recorded on the certificate. Filling those in on the certificate page, see [Managing Certificates](Web-UI-Managing-Certificates#recorded-facts), is what turns a notice into "ask this person".
 
-Notices are produced by a background job that runs on an interval, so a new one is not instant. They need `certificates.view`, and notices about the same events can also be delivered to other systems through [webhooks](Web-UI-Webhooks-and-ACME-Orders#webhooks).
+Notices are produced by a background job that runs on an interval, so a new one is not instant. They need `certificates.view`, and notices about the same events can also be delivered to other systems through [notifications](Web-UI-Notifications-and-ACME-Orders#notifications).
 
 ## See also
 

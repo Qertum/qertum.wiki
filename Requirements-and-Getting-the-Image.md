@@ -1,4 +1,4 @@
-> Documentation for the newest release, Qertum **1.0.0**. Running an older release? See [Versions](Versions).
+> Development documentation, ahead of the releases. Newest release: **1.0.0**. See [Versions](Versions) for the documentation of a release.
 
 # Requirements and Getting the Image
 
@@ -8,11 +8,12 @@
 |---|---|
 | A Linux, macOS or Windows host with **Docker** (Engine or Desktop) and Docker Compose v2 | Container deployments |
 | About 1 GB free RAM and a few GB of disk | The database is SQLite; growth is slow |
+| On x86-64: a processor with the **x86-64-v2** feature level | The .NET 11 runtime in the images needs it. Processors from about 2009 on have it; arm64 hosts are not affected |
 | A stable **host name or IP address** | Qertum bakes it into every URL it advertises. Changing it later changes the OIDC issuer and ACME directory URL |
 | Free TCP ports | Single container: 8080–8083. Multi container: 8080–8084 |
 | A way to keep `/data` safe and backed up | See [Backup and Restore](Backup-and-Restore) |
 
-For a source build or local development you also need the **.NET 10 SDK** and, for the full stack, the **Aspire CLI 13.6.5 or newer**. See [Local Development](Local-Development).
+For a source build or local development you also need the **.NET 11 SDK** and, for the full stack, the **Aspire CLI 17.0.0 or newer**. See [Local Development](Local-Development).
 
 Optional:
 
@@ -53,7 +54,7 @@ docker pull qertum/qertum:1.0.0
 # or: docker pull ghcr.io/qertum/qertum:1.0.0
 ```
 
-All three registries carry identical images; use whichever suits you. For the multi-container deployment, set `QERTUM_IMAGE` to the `qertum-services` reference, for example `qertum/qertum-services:1.0.0`. If your organisation mirrors the images into a private registry, use that reference instead.
+All three registries carry identical images; use whichever suits you. `latest` names the newest final release (never a release candidate); pin an exact version such as `1.0.0` in production, so an upgrade happens only when you choose it. For the multi-container deployment, set `QERTUM_IMAGE` to the `qertum-services` reference, for example `qertum/qertum-services:1.0.0`. If your organisation mirrors the images into a private registry, use that reference instead.
 
 Pin a specific tag instead of `latest` so that you control when you upgrade, and so you can roll back. See [Upgrading](Upgrading).
 

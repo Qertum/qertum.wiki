@@ -1,4 +1,4 @@
-> Documentation for the newest release, Qertum **1.0.0**. Running an older release? See [Versions](Versions).
+> Development documentation, ahead of the releases. Newest release: **1.0.0**. See [Versions](Versions) for the documentation of a release.
 
 # Troubleshooting
 
@@ -107,7 +107,7 @@ certificate-request quota: 100 requests per caller per 60 seconds by default, wi
 uses the client address. Slow the client down or raise `RateLimiting__PermitLimit`.
 
 ### Webhooks are not delivered to my internal receiver
-Private, loopback and link-local addresses are blocked unless an administrator adds an exact rule: Webhooks page, or `qca webhooks destinations add --url http://receiver.lan:8088 --ip 192.168.1.20`.
+Private, loopback and link-local addresses are blocked unless an administrator adds an exact rule: the Webhook tab of the Notifications page, or `qca webhooks destinations add --url http://receiver.lan:8088 --ip 192.168.1.20`.
 
 ## Backup and restore
 
@@ -121,7 +121,7 @@ The output names the differing path or the failed check (`manifest`, `archive`, 
 
 | Symptom | Fix |
 |---|---|
-| `dotnet run` for the AppHost fails asking for Aspire | Install the Aspire CLI 13.6.5 or newer: `dotnet tool install --global aspire.cli --version 13.6.5` |
+| `dotnet run` for the AppHost fails asking for Aspire | Install the Aspire CLI 17.0.0 or newer: `dotnet tool install --global aspire.cli --version 17.0.0` |
 | Integration tests (`IT-*`) fail | Start Docker; they need a daemon. These are not regressions when Docker was down |
 | Stale state after changes | `scripts/reset-dev-environment.sh` |
 | Port already in use | Stop the other process; the Aspire dashboard lists the URL each service got |

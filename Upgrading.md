@@ -1,4 +1,4 @@
-> Documentation for the newest release, Qertum **1.0.0**. Running an older release? See [Versions](Versions).
+> Development documentation, ahead of the releases. Newest release: **1.0.0**. See [Versions](Versions) for the documentation of a release.
 
 # Upgrading
 
@@ -31,6 +31,27 @@ docker compose -f deploy/multi-container/docker-compose.yml \
 ```
 
 Also refresh your copy of the `deploy/multi-container/` folder from the same release, so the compose file matches the image.
+
+## Changes in 1.1.0 (from 1.0.0)
+
+- The images run on **.NET 11** (1.0.0 ran on .NET 10). Nothing changes in how you start or configure them,
+  and 1.1.0 adds no database migration for this. On an x86-64 host the processor must support the
+  **x86-64-v2** feature level (processors from about 2009 on); arm64 hosts are not affected.
+- Base64 and base64url input must be canonical: the unused bits at the end of the text must be zero, as every
+  standard encoder writes them. This applies to ACME requests (JWS parts, CSR) and EST request bodies. A
+  client that sends other bits gets the same error as for any text that is not base64.
+- A source build needs the **.NET 11 SDK**.
+- **Webhooks become notification subscriptions.** On first start the API migrates the database: every webhook
+  becomes a subscription with the same id, name, family, events and encrypted secret and one webhook target,
+  and pending deliveries carry on. Receivers see no change. `/v1/webhooks` and `qca webhooks` keep working
+  (deprecated until 2.0). Email notifications stay off until you set `Notifications__Email__Smtp__Host` and
+  the related variables on the API and the queue consumer ([Configuration Reference](Configuration-Reference#notifications)).
+  To go back to 1.0.0, restore the backup taken before the upgrade: subscriptions with email or several
+  targets do not exist in 1.0.0.
+- **Old delivery history is pruned.** Five minutes after the queue consumer starts, and daily after that, it
+  deletes delivered and failed deliveries older than `Notifications__DeliveryRetentionDays` (90 days); pending
+  ones stay. That includes the 1.0 webhook deliveries the upgrade carried over. To keep more history, set a larger
+  value (up to 3650) on the queue consumer before upgrading, or keep the backup taken before the upgrade.
 
 ## Changes in 1.0.0 (from 1.0.0-rc7)
 
@@ -198,4 +219,4 @@ Also refresh your copy of the `deploy/multi-container/` folder from the same rel
 ## Notes
 
 - The identity service rotates its own signing certificates at start-up when the newest is within `IdentityService__CertificateRenewBeforeDays` (default 90) of expiry. A container that never restarts never rotates, so restart at least once inside that window. Normal upgrades cover it.
-- Webhook destination rules became stricter in some releases: private addresses are blocked unless an administrator adds an exact rule. If webhooks to an internal receiver stop after an upgrade, add the rule (Webhooks page, or `qca webhooks destinations add`).
+- Webhook destination rules became stricter in some releases: private addresses are blocked unless an administrator adds an exact rule. If webhooks to an internal receiver stop after an upgrade, add the rule (Webhook tab of the Notifications page, or `qca webhooks destinations add`).

@@ -23,7 +23,7 @@
   - [Settings](Web-UI-Settings)
   - [Access and Approvals](Web-UI-Access-and-Approvals)
   - [Post-Quantum](Web-UI-Post-Quantum)
-  - [Webhooks and ACME Orders](Web-UI-Webhooks-and-ACME-Orders)
+  - [Notifications and ACME Orders](Web-UI-Notifications-and-ACME-Orders)
   - [Audit Log](Web-UI-Audit-Log)
 - [Using the CLI](Using-the-CLI)
 - [Using the REST API](Using-the-REST-API)
@@ -42,5 +42,4 @@
 **Releases**
 
 - [Roadmap](Roadmap)
-
 - [Versions](Versions)

@@ -1,4 +1,4 @@
-> Documentation for the newest release, Qertum **1.0.0**. Running an older release? See [Versions](Versions).
+> Development documentation, ahead of the releases. Newest release: **1.0.0**. See [Versions](Versions) for the documentation of a release.
 
 # Compliance (EU)
 
@@ -22,6 +22,7 @@ This page is for the organisation that runs Qertum. It lists the personal data Q
 | Lifecycle events | Database | Same as the audit log | `Audit` events follow the audit window; `Diagnostic` events `LifecycleEvents__DiagnosticRetentionDays` (30) days |
 | Approval requests and decisions (requester, decider) | Database | Administrators | `Approvals__RetentionDays` (365) days |
 | Bulk operation records (who started them) | Database | Administrators | `BulkOperations__RetentionDays` (365) days |
+| Email notification recipients | Notification subscriptions (email targets), and the delivery rows of each message sent | Whoever an administrator subscribes, and the certificate's contact when a Notice subscription includes it | Until the target is changed or deleted; delivery rows for `Notifications__DeliveryRetentionDays` (90) days after they finish. Never written to the audit log |
 | ACME account contacts (`mailto:` URIs) | Database | Whoever registered the ACME account | With the ACME account |
 | EST user names | Database | Usually devices, sometimes people | Until the credential is removed |
 | Client IP address | Memory and the shared cache only, for rate limiting and sign-in attempt limits | Anyone who calls the API, ACME, EST or the sign-in page | For the limiter window (API: `RateLimiting__WindowSeconds`, 60 s). Not written to the database or the audit log |
@@ -29,6 +30,7 @@ This page is for the organisation that runs Qertum. It lists the personal data Q
 Data that leaves the installation only where you send it:
 
 - **Webhook bodies** carry `requestedBy`, `decidedBy` and `contactEmail` to the receivers an administrator configures. Treat each receiver as a recipient in your records.
+- **Notification emails** carry the same event fields to their recipients, through the SMTP server the operator configured. Treat that server and each recipient as recipients in your records.
 - **Logs** go to the container's standard output, and to an OpenTelemetry collector only when `OTEL_EXPORTER_OTLP_ENDPOINT` is set. Your log collection decides how long they are kept.
 - **Backups** hold everything on `/data`, so they hold all of the above. Apply your retention to the backups too, and keep them encrypted: they also hold the CA keys.
 

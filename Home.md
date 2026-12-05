@@ -1,4 +1,4 @@
-> Documentation for the newest release, Qertum **1.0.0**. Running an older release? See [Versions](Versions).
+> Development documentation, ahead of the releases. Newest release: **1.0.0**. See [Versions](Versions) for the documentation of a release.
 
 # Qertum documentation
 
@@ -24,6 +24,7 @@ This wiki covers running Qertum on your own server or development machine.
 | Use an external identity provider, or require step-up authentication | [Identity Providers](Identity-Providers) |
 | Recover from a compromised CA key | [Issuer Compromise Recovery](Issuer-Compromise-Recovery) |
 | Install a new release | [Upgrading](Upgrading) |
+| See planned releases | [Roadmap](Roadmap) |
 | Check that an image or download is a genuine signed release | [Verify a Release](Verify-a-Release) |
 | Meet GDPR, NIS2 or eIDAS duties, or see what personal data Qertum keeps | [Compliance](Compliance) |
 | Fix something that does not work | [Troubleshooting](Troubleshooting) |

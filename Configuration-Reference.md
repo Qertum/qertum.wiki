@@ -1,4 +1,4 @@
-> Documentation for the newest release, Qertum **1.0.0**. Running an older release? See [Versions](Versions).
+> Development documentation, ahead of the releases. Newest release: **1.0.0**. See [Versions](Versions) for the documentation of a release.
 
 # Configuration Reference
 
@@ -74,13 +74,32 @@ How long Qertum keeps records that can hold personal data ([Compliance](Complian
 | `Approvals__RetentionDays` | `365` (1–3650) | Approval requests and decisions |
 | `BulkOperations__RetentionDays` | `365` (1–3650) | Bulk revoke and renew records |
 | `Notices__RetentionDays` | `90` (1–3650) | Resolved notices |
+| `Notifications__DeliveryRetentionDays` | `90` (1–3650) | Delivered and failed notification deliveries (queue consumer only); pending ones are kept |
 | `BackgroundJobs__RetentionDays` | `30` (1–3650) | Finished background jobs |
 
 Records of issued certificates, revoked and expired ones included, are never deleted: a CA has to be able to say what it issued. Pending and rejected requests can be deleted.
 
+## Notifications
+
+Email notifications go through an SMTP server you set here; the web UI cannot change it. Without `Notifications__Email__Smtp__Host` the email channel is off and email targets cannot be added. Set these on the **API service and the queue consumer** (the single container shares one environment); keep the password in your secret store, never in a committed file.
+
+| Variable | Default | Meaning |
+|---|---|---|
+| `Notifications__Email__Smtp__Host` | empty | SMTP server; empty turns email notifications off |
+| `Notifications__Email__Smtp__Port` | `587` (1–65535) | SMTP port |
+| `Notifications__Email__Smtp__Security` | `StartTls` | `StartTls` (required STARTTLS, usually 587), `Implicit` (TLS from the start, usually 465) or `None` (no encryption: mail and credentials in clear text; logged as a warning and shown on the Email tab) |
+| `Notifications__Email__Smtp__Username` | empty | SMTP user; empty: no authentication |
+| `Notifications__Email__Smtp__Password` | empty | SMTP password |
+| `Notifications__Email__Smtp__FromAddress` | empty | Sender address; required when the host is set |
+| `Notifications__Email__Smtp__FromName` | `Qertum` | Sender display name |
+| `Notifications__Email__Smtp__TimeoutSeconds` | `30` (1–300) | Connection and command timeout |
+| `Notifications__PublicWebUrl` | empty | Public address of the web UI, for links back to the item in a notification (queue consumer); empty: no links |
+
+The SMTP server is chosen by the operator, so the webhook destination rules do not apply to it.
+
 ## Webhook destinations
 
-Webhooks may reach public HTTP(S) receivers by default. Private, loopback, link-local and cloud-metadata addresses are blocked unless an administrator adds an exact rule on the Webhooks page or with `qca webhooks destinations add`. Plan these rules before relying on webhooks to internal receivers.
+Webhooks may reach public HTTP(S) receivers by default. Private, loopback, link-local and cloud-metadata addresses are blocked unless an administrator adds an exact rule on the Webhook tab of the Notifications page or with `qca webhooks destinations add`. Plan these rules before relying on webhooks to internal receivers.
 
 ## Rate limits
 

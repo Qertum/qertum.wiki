@@ -1,10 +1,14 @@
-> Documentation for the newest release, Qertum **1.0.0**. Running an older release? See [Versions](Versions).
+> Development documentation, ahead of the releases. Newest release: **1.0.0**. See [Versions](Versions) for the documentation of a release.
 
 # Using the CLI (`qca`)
 
+Run `qca version` to see the client version and, when signed in, the server version. Use `--output json` for machine-readable output. `qca --version` reports the client version without contacting the server.
+
+The JSON object has `clientVersion`, `server` (an object with `version` and `commit`, or null), `serverStatus` (`available`, `not-signed-in`, or `unavailable`) and `majorMinorMismatch` (true, false, or null when versions cannot be compared). A server request failure returns exit code 1 and still prints JSON.
+
 ## Getting `qca`
 
-Every release on GitHub since the third release candidate carries `qca` as a single file for Linux (x64 and arm64, packed in a `.tar.gz`) and Windows (x64). It includes everything it needs, so no .NET install is required. macOS builds are not published yet.
+Every release on GitHub since the third release candidate carries `qca` as one executable file for Linux (x64 and arm64, packed in a `.tar.gz`) and Windows (x64). It includes everything it needs, so no .NET install is required. From 1.1.0 it is compiled to native code, so it starts in a few milliseconds and is about a third of the earlier size. The Linux builds need glibc 2.27 or newer: RHEL, Rocky or AlmaLinux 8, Ubuntu 18.04, Debian 10 and later all qualify; Alpine (musl) does not. macOS builds are not published yet.
 
 1. From the release page, download `SHA256SUMS`, `SHA256SUMS.sigstore.json` and the file for your machine: `qca.exe` (Windows x64), `qca-linux-x64.tar.gz` or `qca-linux-arm64.tar.gz`. The release names the version; the file names stay the same in every release.
 2. Check that `SHA256SUMS` is signed by us ([Verify a Release](Verify-a-Release), from 1.0.0), then check your file against it:
@@ -51,6 +55,9 @@ qca requests create --common-name www.example.com --san www.example.com --type W
 # create it; it waits as Pending until someone approves
 qca requests create -n www.example.com --san www.example.com -T WebServer -k ECDSA-P256
 
+# show every property of it, including the validity it asks for or the default it will get
+qca requests show <id>
+
 # approve, and wait until it is issued
 qca requests approve <id> --wait
 
@@ -80,7 +87,8 @@ Exit codes are meaningful in scripts. For example `requests create --dry-run` ex
 | `pqc` | Post-quantum enforcement stage and exceptions (admin) |
 | `acme` | ACME external account bindings and order diagnostics |
 | `est` | EST enrollment credentials |
-| `webhooks` | Webhook subscriptions and allowed destinations |
+| `notifications` | Notification subscriptions (`subscriptions`), their targets with one subcommand per channel (`targets add webhook <id> --url …`, `targets add email <id> --to …`), test sends, delivery history, channel status |
+| `webhooks` | 1.0 webhook subscriptions (deprecated until 2.0; use `notifications`) and allowed destinations |
 | `notices` | Expiry and stalled-renewal notices |
 | `approvals` | Two-person approval of sensitive operations |
 | `permissions` | Role permissions; `permissions me` shows your own |

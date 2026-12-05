@@ -1,8 +1,10 @@
+> Development documentation, ahead of the releases. Newest release: **1.0.0**. See [Versions](Versions) for the documentation of a release.
+
 # Release roadmap
 
 This page describes plans, not commitments. Scope and dates can change as work is designed, tested, or reprioritised. Security fixes can be released separately. A version ships only when its release checks pass.
 
-The roadmap is a snapshot as of 25 November 2026. For the current plan, see the [latest roadmap](https://github.com/Qertum/qertum/wiki/Roadmap); older release documentation contains the plan as it stood at that release.
+The roadmap is a snapshot as of 6 December 2026. For the current plan, see the [latest roadmap](https://github.com/Qertum/qertum/wiki/Roadmap); older release documentation contains the plan as it stood at that release.
 
 We aim to try smaller minor releases roughly every four weeks. The first three dates below are existing six-week planning targets and may change as their scope is split and rescheduled. Later versions are ordered plans without committed dates. A large item may take more than one release.
 
@@ -11,7 +13,7 @@ We aim to try smaller minor releases roughly every four weeks. The first three d
 | 1.1.0 | 23 December 2026 | Move to .NET 11; email notifications for every event that webhooks deliver; native `qca` command-line binaries; avoid redundant release CI runs. |
 | 1.2.0 | 3 February 2027 | Track observed certificate deployments and show their locations; headless operation; Prometheus metrics; Slack notifications; compliance follow-ups including accessibility and personal-data handling. |
 | 1.3.0 | 17 March 2027 | Import certificates and revocation state from an existing CA; ACME profiles; image software inventory and build provenance; a local certificate installation agent with deployment verification; Microsoft Teams notifications. |
-| 1.4.0 | To be scheduled | Server database support alongside SQLite; export, review and apply configuration as code. |
+| 1.4.0 | To be scheduled | Server database support alongside SQLite; export, review and apply configuration as code; a choice of BouncyCastle or OpenSSL as the engine for key generation and certificate signing, with an optional FIPS mode. |
 | 1.5.0 | To be scheduled | Delegated OCSP responders and external CRL publication; certificate linting before issuance; early destruction of retired issuer keys and withdrawal of compromised roots from trust bundles. |
 | 1.6.0 | To be scheduled | Audit streaming to security monitoring systems; cryptographic inventory and compliance reports. |
 | 1.7.0 | To be scheduled | Controlled recovery of escrowed encryption keys; managed trust-store rollout and retirement on enrolled machines. |
