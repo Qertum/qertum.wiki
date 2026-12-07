@@ -1,4 +1,4 @@
-> Development documentation, ahead of the releases. Newest release: **1.0.0**. See [Versions](Versions) for the documentation of a release.
+> Documentation for the newest release, Qertum **1.1.0**. Running an older release? See [Versions](Versions).
 
 # Notifications and ACME Orders
 
@@ -12,6 +12,8 @@ Part of [Using the Web UI](Using-the-Web-UI). Both pages need `settings.edit`. N
 - **Email**: a plain-text message to a list of addresses, through the SMTP server your operator configured.
 
 Slack follows in 1.2.0 and Microsoft Teams in 1.3.0, as further channels of the same subscriptions.
+
+![A new subscription with a webhook and an email target](https://raw.githubusercontent.com/wiki/Qertum/qertum/images/notification-form.png)
 
 The page has three tabs. **Subscriptions** lists every subscription with a badge per channel and offers **Test**, **Edit** and **Delete**. **Webhook** and **Email** show the recent deliveries of that channel (status, attempts, last error), and hold that channel's own setup.
 

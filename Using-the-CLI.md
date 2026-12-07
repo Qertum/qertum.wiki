@@ -1,4 +1,4 @@
-> Development documentation, ahead of the releases. Newest release: **1.0.0**. See [Versions](Versions) for the documentation of a release.
+> Documentation for the newest release, Qertum **1.1.0**. Running an older release? See [Versions](Versions).
 
 # Using the CLI (`qca`)
 
@@ -15,7 +15,7 @@ Every release on GitHub since the third release candidate carries `qca` as one e
    - Linux: `sha256sum --ignore-missing -c SHA256SUMS` should print `OK` for the file you downloaded.
    - Windows (PowerShell): `(Get-FileHash .\qca.exe -Algorithm SHA256).Hash` must equal its line in `SHA256SUMS` (the comparison ignores case).
 3. Linux: unpack it and put `qca` on your `PATH`, for example `tar xzf qca-linux-x64.tar.gz && sudo mv qca /usr/local/bin/` (the archive holds the executable `qca`, its `LICENSE` and `THIRD-PARTY-NOTICES.txt`). Windows: put `qca.exe` in a folder on your `PATH`; its licence notices are the release's `THIRD-PARTY-NOTICES.txt`.
-4. `qca --version` prints the release and the source commit, for example `1.0.0+<commit>`.
+4. `qca --version` prints the release and the source commit, for example `1.1.0+<commit>`.
 
 The Windows file is not signed with a code-signing certificate, so Windows SmartScreen may say "Windows protected your PC" the first time it runs: choose **More info**, then **Run anyway**, after checking the file against `SHA256SUMS`. On Linux the file needs libssl, which every common distribution has; it does not need libicu. `qca` is not inside the container images.
 
