@@ -10,12 +10,13 @@ Part of [Using the Web UI](Using-the-Web-UI). Both pages need `settings.edit`. N
 
 - **Webhook**: an HTTP POST of the event to a URL of yours. Use it to feed a SIEM, open a ticket or kick off a deployment.
 - **Email**: a plain-text message to a list of addresses, through the SMTP server your operator configured.
+- **Slack**: a formatted message in a Slack channel, through a Slack incoming webhook.
 
-Slack follows in 1.2.0 and Microsoft Teams in 1.3.0, as further channels of the same subscriptions.
+Microsoft Teams follows in 1.3.0, as a further channel of the same subscriptions.
 
 ![A new subscription with a webhook and an email target](https://raw.githubusercontent.com/wiki/Qertum/qertum/images/notification-form.png)
 
-The page has three tabs. **Subscriptions** lists every subscription with a badge per channel and offers **Test**, **Edit** and **Delete**. **Webhook** and **Email** show the recent deliveries of that channel (status, attempts, last error), and hold that channel's own setup.
+The page has four tabs. **Subscriptions** lists every subscription with a badge per channel and offers **Test**, **Edit** and **Delete**. **Webhook**, **Email** and **Slack** show the recent deliveries of that channel (status, attempts, last error), and hold that channel's own setup.
 
 **New subscription** asks for:
 
@@ -26,10 +27,11 @@ The page has three tabs. **Subscriptions** lists every subscription with a badge
 - **Channels**: one or more targets. Each can be switched off or removed on its own.
   - **Add webhook**: the **URL** may hold placeholders, substituted for each delivery, such as `{event}`, `{commonName}`, `{status}`, `{certificateType}`, `{keyAlgorithm}`, `{ownerTeam}`, `{ticketReference}`, `{serialNumber}`, `{validTo}` and `{timestamp}`; query parameters are not covered by the signature, so treat them as informational. An optional **signing secret** adds an `X-Webhook-Signature: sha256=<hmac>` header, an HMAC-SHA256 of the request body, so your receiver can check that the message came from Qertum and was not altered. The secret is stored encrypted and never shown again; leave the field blank when editing to keep it.
   - **Add email**: up to 20 **recipients**, one per line. Every recipient gets the message as a blind copy, so they do not see each other. For the *Notice* family, **Also send to the certificate's contact** adds the contact email recorded on the certificate. The button appears only when email is configured on this server.
+  - **Add Slack**: the Slack **incoming-webhook URL** (see [Slack deliveries](#slack-deliveries)). It is stored encrypted and shown only masked afterwards, as `hooks.slack.com/services/T…/B…/••••`; leave the field empty when editing to keep it, or paste a new one to replace it.
 
 **Test** sends a sample event of the subscription's family, marked *Test notification*, to each enabled target, so you can check a receiver or a mailbox before a real event happens.
 
-Deliveries are made by a background worker. If a target fails, Qertum retries with a growing delay (30 seconds, then doubling, up to a day) and marks the delivery **failed** after 5 attempts, so a short outage on your side does not lose events; a refusal that retrying cannot fix (an SMTP 5xx answer) fails at once. Failed deliveries show up under *Attention required* on the [Dashboard](Web-UI-Dashboard-and-Notices). Finished deliveries are kept for `Notifications__DeliveryRetentionDays` (90) days.
+Deliveries are made by a background worker. If a target fails, Qertum retries with a growing delay (30 seconds, then doubling, up to a day) and marks the delivery **failed** after 5 attempts, so a short outage on your side does not lose events; a refusal that retrying cannot fix (an SMTP 5xx answer, a Slack channel that no longer exists) fails at once. Failed deliveries show up under *Attention required* on the [Dashboard](Web-UI-Dashboard-and-Notices). Finished deliveries are kept for `Notifications__DeliveryRetentionDays` (90) days.
 
 ### Webhook deliveries
 
@@ -43,6 +45,43 @@ The SMTP server is not set in the web UI: the operator sets it in the environmen
 
 The subject is the event's title and the certificate or item name; the body lists the event's fields, who did it, when, and a link back to the item in the web UI when `Notifications__PublicWebUrl` is set. A recipient the server refuses is noted on the delivery while the others still get the message.
 
+### Slack deliveries
+
+A Slack target posts to one channel through a Slack **incoming webhook**. To get its URL:
+
+1. At [api.slack.com/apps](https://api.slack.com/apps), choose **Create New App** → **From scratch**, name it (for example *Qertum*) and pick your workspace.
+2. Under **Incoming Webhooks**, switch **Activate Incoming Webhooks** on, then **Add New Webhook to Workspace** and choose the channel.
+3. Copy the webhook URL, `https://hooks.slack.com/services/T…/B…/…`, into **Add Slack**.
+
+Workflow Builder webhooks (`https://hooks.slack.com/triggers/…`) take a different message format and are refused. Qertum accepts only `https://hooks.slack.com/services/<workspace>/<app>/<token>`, without a port, query or fragment.
+
+**The URL is a credential**: anyone who has it can post to the channel. Qertum stores it encrypted, never returns it (the web UI and `qca` show only the masked form), never writes it to a log, the audit log or a delivery row, and reads it from the target at each attempt, so a delivery that is retried after you replace the URL uses the new one. If the URL leaks, remove the webhook in the Slack app, add a new one and paste it into the target.
+
+Under the **Listed public origins only** destination mode, an `admin` first adds an exact-origin rule for `https://hooks.slack.com` (port 443) on the **Webhook** tab; until then Slack targets are refused with that instruction. Under *Any public origin* nothing is needed.
+
+Each message has the event's title as a header, its fields, the detail (for example *Test notification*), who did it and when, and an **Open in Qertum** button when `Notifications__PublicWebUrl` is set. Slack shows the title and item name in its notifications. Event values are escaped, so a certificate name can never become an `@channel` mention or a link. For example:
+
+```text
+Certificate issued
+Common name             Days left
+web01.example.com       365
+alice · 2026-12-08 10:30 UTC
+[ Open in Qertum ]
+```
+
+What Slack answers decides what happens to the delivery; the **Slack** tab shows Slack's own code as the last error:
+
+| Slack answers | Delivery | What to do |
+|---|---|---|
+| `200 ok` | delivered | |
+| `429` (rate limited) | retried after the delay Slack asks for | nothing; Slack allows about one message per second per webhook |
+| `5xx`, timeout, network error | retried with the growing delay | nothing, unless it persists |
+| `404 channel_not_found`, `410 channel_is_archived` | failed at once | point the webhook at a live channel, or add a new webhook |
+| `403 invalid_token`, `404 no_service`, `403 action_prohibited` | failed at once | the webhook was removed or the app uninstalled: add a new webhook and replace the URL |
+| `400 invalid_payload` | failed at once | report it: Qertum built a message Slack did not accept |
+
+A message posted to Slack is stored by Slack under your workspace's retention; see [Compliance](Compliance).
+
 ### From the command line
 
 `qca notifications` manages the same subscriptions (see [Using the CLI](Using-the-CLI)). A subscription is created on its own and its targets are added one by one, each channel with its own options:
@@ -51,7 +90,10 @@ The subject is the event's title and the certificate or item name; the body list
 qca notifications subscriptions create --name expiry --family Notice
 qca notifications targets add webhook <subscription-id> --url https://hooks.example.com/qertum --secret <secret>
 qca notifications targets add email <subscription-id> --to pki@example.com --include-contact
+printf '%s' "$SLACK_WEBHOOK_URL" | qca notifications targets add slack <subscription-id> --slack-url -
 ```
+
+`--slack-url -` reads the Slack URL from standard input, which keeps it out of shell history and process listings; `qca notifications targets update slack <subscription-id> <target-id> --slack-url -` replaces it, and leaving `--slack-url` out keeps it.
  The 1.0 `/v1/webhooks` API and `qca webhooks` keep working until 2.0 for subscriptions that have exactly one webhook target.
 
 ## ACME orders

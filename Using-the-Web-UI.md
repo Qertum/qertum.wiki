@@ -2,7 +2,7 @@
 
 # Using the Web UI
 
-The signed-in sidebar shows the server version. Select it to open About, which shows the build revision and current release notes without requiring internet access.
+The signed-in sidebar shows the server version. Select it to open About, which shows the build revision and current release notes without requiring internet access. When an administrator has turned on the [update check](Configuration-Reference#update-check), About also says whether a newer release exists.
 
 The web UI is where people request, approve, download and revoke certificates, and where administrators run the CA: templates, policies, issuers, settings, roles and the audit log. It is served by the `webfrontend` service, by default on port 8080: `http://<QERTUM_HOST>:8080`.
 
@@ -26,6 +26,7 @@ A sidebar on the left lists the pages, grouped as **Requests**, **Certificates**
 | `certificates.create` | File and renew certificate requests |
 | `certificates.manage` | Approve, reject, revoke, edit and delete requests |
 | `certificates.ca` | Request and approve certificates that can sign other certificates, such as a subordinate CA, renew the root and revoke a CA certificate |
+| `deployments.report` | Report that a certificate you own is installed at a name and address; for installation agents (REST and `qca` only) |
 | `settings.edit` | Change settings, templates, policy drafts, webhooks, ACME and EST credentials |
 | `policies.publish` | Put an issuance policy into force |
 | `admin` role | Roles, issuers, PQC exceptions, the audit log and the CA key operations |
@@ -40,6 +41,7 @@ A sidebar on the left lists the pages, grouped as **Requests**, **Certificates**
 | Ask for a certificate, or enrol an ACME client | [Requesting Certificates](Web-UI-Requesting-Certificates) |
 | Approve or reject what is waiting | [Approving Requests](Web-UI-Approving-Requests) |
 | Download, renew, revoke or annotate a certificate | [Managing Certificates](Web-UI-Managing-Certificates) |
+| See on a world map where certificates are deployed | [Managing Certificates](Web-UI-Managing-Certificates#deployment-map) |
 | Revoke or renew many certificates at once | [Managing Certificates](Web-UI-Managing-Certificates#bulk-actions) |
 | Define certificate types and the rules they must obey | [Templates and Policies](Web-UI-Templates-and-Policies) |
 | Set up or roll over the CA, export the trust bundle | [Issuers and Trust](Web-UI-Issuers-and-Trust) |

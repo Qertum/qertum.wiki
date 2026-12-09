@@ -43,6 +43,10 @@ Services start in dependency order on health: Valkey and identity, then the API,
 | `SEED_ADMIN_PASSWORD` | no | First-run admin password. Unset means `password`, which the first login forces you to change |
 | `VALKEY_ADDRESS` | no | Container environment, not set by the compose file: `host:port` of an external Valkey to use instead of the `cache` service (default `cache:6379`). The older name `REDIS_ADDRESS` is still read |
 
+## Metrics
+
+To send metrics to Prometheus 3.x, set `OTEL_EXPORTER_OTLP_METRICS_ENDPOINT` in `.env`; the compose file passes it to every container. Each container reports its own name; leave `OTEL_SERVICE_NAME` unset. Prometheus needs its OTLP receiver turned on and must be on the `qertum` network: see [Prometheus Metrics](Prometheus-Metrics).
+
 ## Layout
 
 - Containers are named `qertum-<service>` (`qertum-apiservice`, `qertum-cache`, ...). The backup scripts depend on these names; do not rename them.

@@ -2,7 +2,7 @@
 
 # Using the REST API
 
-An authenticated caller can read the server version, source revision and current release notes using `GET /v1/server-version`. Development builds report `dev` and may have no notes.
+An authenticated caller can read the server version, source revision and current release notes using `GET /v1/server-version`. Development builds report `dev` and may have no notes. Its `update` object reports the optional update check: `state` (`Disabled`, `Development`, `Unreachable`, `UpToDate` or `UpdateAvailable`), `latestVersion`, `releaseUrl`, `lastSuccessUtc`, `lastAttemptUtc` and `lastError`.
 
 Everything the web UI and `qca` do goes through the REST API of the `apiservice`, by default on port 8082. All routes are under `/v1`, for example `http://<QERTUM_HOST>:8082/v1/certificate-requests`. Requests and responses are JSON.
 
@@ -100,7 +100,13 @@ To ask whether policy would accept a request without creating it, `POST /v1/cert
 | `POST /v1/certificate-requests/{id}/revoke` | manage (a CA certificate: also `certificates.ca`) | Revoke, body `{ "reason": ... }` |
 | `POST /v1/certificate-requests/{id}/renew` | create (the root: also `certificates.ca`) | Renew |
 | `PUT /v1/certificate-requests/{id}/metadata` | owner or manage | Set owner team, contact, purpose and so on |
-| `GET /v1/certificate-requests/{id}/certificate` | view | Download certificate, `format=pem|crt|cer|p7b|pfx`, `pqc=true` for the second certificate |
+| `GET /v1/certificate-requests/{id}/observations` | view | Where the certificate was seen, newest first: `source` (`AcmeValidation`, `EstPeer`, `Retrieved`, `Probe`, `Acknowledgement`), `address`, `identifier`, `firstSeenUtc`, `lastSeenUtc`, `reported` (true only for an acknowledgement: the target's own claim, not an observation), `site` (`{id, name}` of the site whose range holds the address, or null: unlocated), `location` (`{source, name, countryCode, city, latitude, longitude}`: `source` `Site` when a site holds the address, else `Geolocation` from the embedded database for a public address; null when neither places it) |
+| `POST /v1/certificate-requests/{id}/acknowledgements` | deployments.report + owner or admin | Report the certificate installed: `{"fingerprint": "<sha256 hex of the leaf>", "name": "www.example.com", "address": "192.0.2.10"}`. 204 recorded (a repeat moves its last-seen time), 409 not issued, 422 when the fingerprint is not this certificate's (or its PQC certificate's) or the name is not one of its names (a wildcard name covers one label) |
+| `GET /v1/certificate-requests/{id}/probes` | view | Endpoint probe report: whether the certificate is probed (and why not), never-probe, names not probed, and per name, address and port the `state` (`Current`, `Stale`, `Other`, `Unreachable`, `NotAllowed`), served fingerprint, chain match and times |
+| `GET /v1/certificate-requests/{id}/probes/history?page=` | view | How the probe results changed, newest first, 100 per page |
+| `PUT /v1/certificate-requests/{id}/probe-exclusion` | view + requester or manage | Never probe this certificate (`{"excluded": true}`); kept by renewals |
+| `POST /v1/certificate-requests/{id}/probe` | view + requester or manage | Probe now: 202 queued (or already queued), 409 when probing is off, 422 with the reason when the certificate is not probed |
+| `GET /v1/certificate-requests/{id}/certificate` | view | Download certificate, `format=pem|crt|cer|p7b`, `pqc=true` for the second certificate, `chain=true` appends the CA certificate (pem, crt, p7b); each download is recorded as a retrieval (see observations) |
 | `GET /v1/certificate-requests/{id}/private-key` | owner or admin | Download the key (audited, may need step-up), `pqc=true` for the second key of a pair |
 | `POST /v1/certificate-requests/{id}/pfx` | owner or admin | Download a password-protected PFX (audited, may need step-up) |
 | `POST /v1/certificate-requests/{id}/notes` | view | Add a note |
@@ -172,6 +178,14 @@ A template's `keyUsagesJson`, `extendedKeyUsagesJson` and `sanTypesJson` are JSO
 
 | Route | P: | Purpose |
 |---|---|---|
+| `GET /v1/sites`, `GET /v1/sites/{id}` | view | Sites: name, `latitude`, `longitude`, `ranges` (canonical CIDR) |
+| `GET /v1/deployment-map` | view | Where issued, unexpired certificates are deployed: `points` (one per site or geolocated city: `location`, `certificateCount`, `state` = worst of `Stale`, `Unreachable`, `Current`, `Observed`, the four per-state counts, and up to 100 `certificates` {`id`, `commonName`, `state`}), `unlocatedCertificates`, `geolocation` (attribution). Filters `issuerId`, `template`, `ownerTeam`, `state` (400 for an unknown state) |
+| `GET /v1/geolocation` | view | The embedded IP geolocation database: `available`, `source`, `databaseBuildDateUtc`, `attribution` and `licenseUrl` (show the attribution wherever locations are displayed: CC BY 4.0) |
+| `POST /v1/sites`, `PUT /v1/sites/{id}`, `DELETE /v1/sites/{id}` | admin | Create, replace or delete a site (`{"name": "HQ", "latitude": 60.17, "longitude": 24.94, "ranges": ["10.0.0.0/8"]}`); 409 when another site has the name (ignoring case) or one of the ranges. An observed address in a site's range is placed there, the most specific prefix winning; the observations list shows it as `site` |
+| `POST /v1/data-subjects/export` | admin | Every value the CA database holds for one person (`{"name", "subject", "email", "address"}`, at least one, exact match): `records` (`store`, `recordId`, `field`, `value`, `context`, `atUtc`, `erasable`, `keptReason`), `truncated` (more than 5000), `notCovered`. Step-up; audited with the fields and count only |
+| `POST /v1/data-subjects/erasures` | admin | Create a pending erasure for the same query: 201 `{id, preview}`. Nothing is erased yet |
+| `GET /v1/data-subjects/erasures/{id}` | admin | Status (`Pending`, `Executed`, `Expired`), who and when, counts; never the query |
+| `POST /v1/data-subjects/erasures/{id}/execute` | admin | Erase, once, within 24 hours: `{id, erased: {store: count}, keptCount}`; 409 when executed or expired. Step-up and two-person approval (`data-subject-erase`) |
 | `POST /v1/bulk-operations/preview` | by kind | Preview a bulk revoke or renew |
 | `POST /v1/bulk-operations/{id}/execute` | by kind | Run a previewed operation |
 | `POST /v1/bulk-operations/{id}/cancel` | by kind | Cancel a preview |
@@ -185,6 +199,10 @@ A template's `keyUsagesJson`, `extendedKeyUsagesJson` and `sanTypesJson` are JSO
 | `PUT /v1/settings/revoked-issuer` | admin | HardStop or Retire: what revoking an issuer's own certificate does |
 | `PUT /v1/settings/issuer-strength` | admin | Off, Warn or Enforce: a key may not claim a higher post-quantum level than its issuer |
 | `PUT /v1/settings/two-person-approval` | admin | Switch two-person approval |
+| `PUT /v1/settings/update-check` | admin | Switch the check for newer releases (`{"enabled": true}`) |
+| `PUT /v1/settings/est-peer-recording` | admin | Switch recording of the EST enrolling device's IP address (`{"enabled": false}`); on by default |
+| `GET /v1/settings/probe` | settings | Endpoint probe settings |
+| `PUT /v1/settings/probe` | admin | Replace the endpoint probe settings (`{"enabled": true, "allowedNetworks": ["10.0.0.0/8"], "allowedNames": [".corp.example"], "ports": [443]}`); off by default, step-up when enabled |
 | `POST /v1/approvals` | signed in | Ask a second administrator to approve |
 | `POST /v1/approvals/{id}/approve` | signed in | Approve (a different administrator than the requester) |
 | `POST /v1/approvals/{id}/deny` | signed in | Deny (an administrator) |

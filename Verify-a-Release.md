@@ -20,6 +20,17 @@ cosign verify --key qertum-release-primary.pub qertum/qertum-services:<tag>
 
 Use the same command with `quay.io/qertum/...` or `ghcr.io/qertum/...` if you pull from there. A good result prints `The signatures were verified against the specified public key` and a JSON line naming the image digest. Pull by that digest (`qertum/qertum@sha256:...`) if you want to be sure you run exactly what was checked.
 
+## Check an image's SBOM
+
+From 1.2.0, each image also carries its software bill of materials (CycloneDX) as a signed attestation, so you can check what is inside an image straight from the registry:
+
+```
+cosign verify-attestation --key qertum-release-primary.pub --type cyclonedx qertum/qertum:<tag>
+cosign verify-attestation --key qertum-release-primary.pub --type cyclonedx qertum/qertum-services:<tag>
+```
+
+A good result prints `Verification for ... The following checks were performed` and the attestation as JSON; its `predicate` is the SBOM, the same document as the release's `sbom-*.cdx.json` file. Earlier releases carry no attestation.
+
 ## Check the release files
 
 Download `SHA256SUMS`, `SHA256SUMS.sigstore.json` and the files you need from the GitHub release into one folder, then:

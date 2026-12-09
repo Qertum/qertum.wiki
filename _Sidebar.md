@@ -26,11 +26,22 @@
   - [Notifications and ACME Orders](Web-UI-Notifications-and-ACME-Orders)
   - [Audit Log](Web-UI-Audit-Log)
 - [Using the CLI](Using-the-CLI)
+  - [Requesting and Approving](CLI-Requesting-and-Approving)
+  - [Managing Certificates](CLI-Managing-Certificates)
+  - [Templates and Policies](CLI-Templates-and-Policies)
+  - [Issuers and Trust](CLI-Issuers-and-Trust)
+  - [Post-Quantum](CLI-Post-Quantum)
+  - [ACME and EST](CLI-ACME-and-EST)
+  - [Notifications](CLI-Notifications)
+  - [Access and Audit](CLI-Access-and-Audit)
+  - [Deployment Tracking](CLI-Deployment-Tracking)
+  - [Automation and Scripting](CLI-Automation-and-Scripting)
 - [Using the REST API](Using-the-REST-API)
 
 **Operate**
 
 - [Configuration Reference](Configuration-Reference)
+- [Prometheus Metrics](Prometheus-Metrics)
 - [Backup and Restore](Backup-and-Restore)
 - [Identity Providers](Identity-Providers)
 - [Issuer Compromise Recovery](Issuer-Compromise-Recovery)

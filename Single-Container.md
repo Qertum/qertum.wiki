@@ -89,6 +89,10 @@ docker logs -f qertum
 
 To install a newer release, see [Upgrading](Upgrading). **Take a backup first.**
 
+## Metrics
+
+To send metrics to Prometheus 3.x, set `OTEL_EXPORTER_OTLP_METRICS_ENDPOINT` in the `.env` file; the compose file passes it to the container. Each process inside reports its own name. Prometheus needs its OTLP receiver turned on: see [Prometheus Metrics](Prometheus-Metrics).
+
 ## Limits to know
 
 - One container means one failure domain and no independent scaling. Fine for a lab or a small CA.

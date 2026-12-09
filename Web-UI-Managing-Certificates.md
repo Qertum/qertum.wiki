@@ -86,6 +86,30 @@ For mass changes, open **Bulk actions** from the certificate list.
 
 The work then runs in the background, and a preview that was never executed can be cancelled. A bulk revoke is one of the sensitive operations that can require [step-up authentication and a second administrator](Web-UI-Access-and-Approvals#two-person-approval) if your organisation enabled them.
 
+## Deployment map
+
+**Deployment map** in the menu (anyone with `certificates.view`) shows on a world map where issued, unexpired
+certificates were seen: where an ACME validation reached, an EST client enrolled, the endpoint probe found them
+served, or a deployment target reported them installed. An address inside one of your sites is drawn at the site;
+any other public address at the city the geolocation database built into Qertum gives it. Private addresses are
+never looked up (add a site for those networks), and no lookup leaves the CA.
+
+A point's size grows with the number of certificates there and its colour gives the worst state among them:
+red **stale** (a probe found an older or another certificate served: the renewal is not deployed), amber
+**unreachable**, green **current** (served), blue **observed** (seen, never probed). Click a point, or focus it and
+press Enter, to list its certificates. Filter by state, issuer, template or owner team; the filters stay in the
+address, so a link opens the same view. The table under the map holds the same places, sortable, for screen readers
+and keyboards. City-level locations are approximate and a cloud address shows the provider's region. The map outline
+is Natural Earth (public domain) served by Qertum itself, and the attribution and date of the geolocation data are
+shown under it. `qca map list` prints the same places.
+
+A certificate counts as **deployed** only when the endpoint probe saw it served or an installation agent reported
+it; an issuance address or a download is not a deployment. Its history (the certificate page and `qca cert history`)
+records when it was **first seen deployed**, when it was **seen at a new address**, and when a probe found one of its
+names **serving an older certificate**. These entries name the host name and, inside a site, the site, never the
+address. When a deployed certificate's renewal is issued but not seen deployed a week before the old one expires, a
+**Not deployed** notice is raised, see [Dashboard and Notices](Web-UI-Dashboard-and-Notices#notices).
+
 ## See also
 
 - [Requesting Certificates](Web-UI-Requesting-Certificates) and [Approving Requests](Web-UI-Approving-Requests) for how a certificate comes to exist.

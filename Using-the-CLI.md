@@ -4,7 +4,9 @@
 
 Run `qca version` to see the client version and, when signed in, the server version. Use `--output json` for machine-readable output. `qca --version` reports the client version without contacting the server.
 
-The JSON object has `clientVersion`, `server` (an object with `version` and `commit`, or null), `serverStatus` (`available`, `not-signed-in`, or `unavailable`) and `majorMinorMismatch` (true, false, or null when versions cannot be compared). A server request failure returns exit code 1 and still prints JSON.
+The JSON fields are described in [Automation and Scripting](CLI-Automation-and-Scripting#version-checks-in-a-pipeline).
+
+When signed in, `qca version` also prints an `Update:` line: `disabled`, `development`, `unreachable`, `up-to-date` or `update-available` with the latest version. The state never changes the exit code; `qca doctor` warns when a newer release is available. An administrator switches the check with `qca ca update-check set on|off`; `qca ca update-check show` prints the current setting.
 
 ## Getting `qca`
 
@@ -32,7 +34,7 @@ The Windows file is not signed with a code-signing certificate, so Windows Smart
 | `-t, --token` | `QERTUM_TOKEN` | A bearer token; bypasses the saved session |
 | `-o, --output` | | `table` (default) or `json` |
 
-Use `--output json` in scripts. Errors print the reason and, when the server sent one, a `correlation id:` line; quote it when you report a problem.
+Use `--output json` in scripts ([Automation and Scripting](CLI-Automation-and-Scripting)). Errors print the reason and, when the server sent one, a `correlation id:` line; quote it when you report a problem.
 
 ## Signing in
 
@@ -44,70 +46,50 @@ qca auth logout     # revokes the refresh token and clears the saved session
 
 `login` uses the OAuth device authorization flow, so it works over SSH and on machines without a browser. The session is saved in your user profile (on Linux and macOS readable by your account only) and refreshed automatically. For unattended jobs, pass a token with `--token` or `QERTUM_TOKEN` instead; see [Using the REST API](Using-the-REST-API#getting-a-token).
 
-If your organisation requires stronger authentication for sensitive operations (key download, issuer changes, bulk revoke, policy publish), the command refuses and prints the exact `qca auth login` line to run with the required options.
+If your organisation requires stronger authentication for sensitive operations (key download, issuer changes, bulk revoke, policy publish, data-subject export and erasure), the command refuses and prints the exact `qca auth login` line to run with the required options.
+
+## Command groups
+
+Each area has its own page with the commands, the permissions they need and typical sequences. `qca <group> --help` lists a group's commands, and every command's `--help` says what it **Needs**, its **Exit codes** and an **Example**.
+
+| Group | Purpose | Page |
+|---|---|---|
+| `requests` | List, create, approve and deny certificate requests | [Requesting and Approving](CLI-Requesting-and-Approving) |
+| `approvals` | Two-person approval of sensitive operations | [Requesting and Approving](CLI-Requesting-and-Approving#two-person-approval) |
+| `cert` | Inventory, list, download certificate or key, renew, history, metadata, notes, observations and probe results | [Managing Certificates](CLI-Managing-Certificates) |
+| `bulk` | Preview and run bulk revoke or renew | [Managing Certificates](CLI-Managing-Certificates#bulk-operations) |
+| `notices` | Expiry, stalled-renewal and not-deployed notices | [Managing Certificates](CLI-Managing-Certificates#notices) |
+| `policies` | Issuance policies: draft, publish, archive | [Templates and Policies](CLI-Templates-and-Policies) |
+| `issuers` | List and inspect issuers, create and renew intermediates, retire and archive, trust bundle | [Issuers and Trust](CLI-Issuers-and-Trust) |
+| `ca` | CA certificate info, CRL base, CA-wide settings | [Issuers and Trust](CLI-Issuers-and-Trust#ca-settings-and-crl) |
+| `root` | Offline root CA: create it, sign intermediate request files and its CRL, with no server | [Issuers and Trust](CLI-Issuers-and-Trust#offline-root) |
+| `pqc` | Post-quantum enforcement stage, exceptions and report | [Post-Quantum](CLI-Post-Quantum) |
+| `acme` | ACME external account bindings and order diagnostics | [ACME and EST](CLI-ACME-and-EST) |
+| `est` | EST enrollment credentials and peer recording | [ACME and EST](CLI-ACME-and-EST#est) |
+| `notifications` | Subscriptions, their webhook, email and Slack targets, test sends, delivery history, channels | [Notifications](CLI-Notifications) |
+| `webhooks` | 1.0 webhook subscriptions (deprecated until 2.0) and allowed webhook destinations | [Notifications](CLI-Notifications#webhook-destinations-and-the-10-commands) |
+| `permissions` | Role permissions; `permissions me` shows your own | [Access and Audit](CLI-Access-and-Audit) |
+| `audit` | Audit log, chain checkpoint, offline verification of copied log files | [Access and Audit](CLI-Access-and-Audit#audit-log) |
+| `data-subject` | Export and erase one person's data (GDPR) | [Access and Audit](CLI-Access-and-Audit#personal-data-gdpr) |
+| `probe` | Endpoint probe settings | [Deployment Tracking](CLI-Deployment-Tracking#endpoint-probe) |
+| `sites` | Sites that place observed addresses | [Deployment Tracking](CLI-Deployment-Tracking#sites-geolocation-and-the-map) |
+| `geolocation` | The embedded IP geolocation database | [Deployment Tracking](CLI-Deployment-Tracking#sites-geolocation-and-the-map) |
+| `map` | The deployment map's places | [Deployment Tracking](CLI-Deployment-Tracking#sites-geolocation-and-the-map) |
+| `auth` | Sign in, status, sign out | [Signing in](#signing-in) on this page |
+| `version` | Client and server versions | [Getting qca](#getting-qca) on this page |
+| `doctor` | Read-only check that the CA can be reached, trusted and used from this machine | [First checks](#first-checks) on this page |
+
+Exit codes, JSON output, tokens for pipelines and waiting for a result are on [Automation and Scripting](CLI-Automation-and-Scripting).
 
 ## Everyday tasks
 
 ```bash
-# ask whether policy would accept a request, without creating anything
-qca requests create --common-name www.example.com --san www.example.com --type WebServer --dry-run
-
-# create it; it waits as Pending until someone approves
-qca requests create -n www.example.com --san www.example.com -T WebServer -k ECDSA-P256
-
-# show every property of it, including the validity it asks for or the default it will get
-qca requests show <id>
-
-# approve, and wait until it is issued
-qca requests approve <id> --wait
-
-# download the certificate (PEM, CRT, CER, P7B or PFX)
+qca requests create -n www.example.com --san www.example.com -T WebServer -k ECDSA-P256   # waits as Pending
+qca requests approve <id> --wait                                                         # issue it
 qca cert download-cert <id> -F pem -f www.example.com.pem
-
-# renew, history, listing
 qca cert renew <id>
-qca cert history <id>
 qca cert list --status issued
-qca cert inventory
 ```
-
-Exit codes are meaningful in scripts. For example `requests create --dry-run` exits 0 when the request would be accepted and 2 when policy would reject it; `requests approve --wait` exits 0 when everything was issued, 1 on a rejection or failed call, and 3 on timeout while still in progress. Every command's `--help` lists its **Needs** (permissions), **Exit codes** and an **Example**.
-
-## Command groups
-
-| Group | Purpose |
-|---|---|
-| `requests` | List, create, approve and deny certificate requests |
-| `cert` | Inventory, list, download certificate or key, renew, history, metadata and notes |
-| `ca` | CA certificate info, CRL and delta CRL, who may approve CA-capable requests |
-| `issuers` | List and inspect issuers, create and renew intermediates (`qca issuers renew <id>`: new key, same name), rollover, trust bundle |
-| `root` | Offline root CA: create it, sign intermediate request files and its CRL, with no server |
-| `bulk` | Preview and run bulk revoke or renew |
-| `policies` | Issuance policies: draft, publish, archive |
-| `pqc` | Post-quantum enforcement stage and exceptions (admin) |
-| `acme` | ACME external account bindings and order diagnostics |
-| `est` | EST enrollment credentials |
-| `notifications` | Notification subscriptions (`subscriptions`), their targets with one subcommand per channel (`targets add webhook <id> --url …`, `targets add email <id> --to …`), test sends, delivery history, channel status |
-| `webhooks` | 1.0 webhook subscriptions (deprecated until 2.0; use `notifications`) and allowed destinations |
-| `notices` | Expiry and stalled-renewal notices |
-| `approvals` | Two-person approval of sensitive operations |
-| `permissions` | Role permissions; `permissions me` shows your own |
-| `audit` | Audit log, chain checkpoint, and offline verification of copied log files |
-| `doctor` | Read-only check that the CA can be reached, trusted and used from this machine |
-
-Run `qca <group> --help` for the commands in a group.
-
-`qca est credentials create --username device` reads the enrollment password from a hidden terminal prompt.
-For automation, pipe one line from a secret manager and add `--password-stdin`. The former `--password` and `-p`
-options are refused because arguments appear in process lists and shell history. The command still prints the
-created password once; protect its output as a secret.
-
-## Bulk operations
-
-`qca bulk revoke` and `qca bulk renew` only **preview** by default: they print how many certificates match and the exact `qca bulk execute <id> --confirm-count N` line to run. Nothing changes until you run it, and the count must match what the preview showed.
-
-The creator's stable identity subject determines access to a bulk operation. Legacy operations without a subject
-are accessible only to administrators; matching a display name does not grant access.
 
 ## First checks
 
@@ -115,6 +97,7 @@ are accessible only to administrators; matching a display name does not grant ac
 
 ## See also
 
+- [Automation and Scripting](CLI-Automation-and-Scripting)
 - [Using the Web UI](Using-the-Web-UI)
 - [Using the REST API](Using-the-REST-API)
 - [Troubleshooting](Troubleshooting)

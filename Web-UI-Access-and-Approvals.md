@@ -28,6 +28,7 @@ The user menu also has **Profile** and **Change password**, which are handled by
 | `settings.edit` | Change settings, generate or import the root CA, manage templates, policy drafts, webhooks, secret storage and the CRL base |
 | `policies.publish` | Put policies into force: publish drafts, link templates to policies, change the ACME and EST template keys |
 | `certificates.ca` | Request and approve certificates that can sign other certificates, renew the root and revoke a CA certificate |
+| `deployments.report` | Report that a certificate you own is installed at a name and address (deployment acknowledgement); give it alone to an installation agent's client |
 
 Roles are **created in the identity provider** (for the built-in one, on its admin pages); this page decides what each role may do in the CA, and changes apply within a minute. The built-in `admin` role always has every permission and cannot be removed. To add a role to the matrix, type its name, tick at least one permission and press **Add**. Roles can be renamed, and changing grants is itself a sensitive operation.
 
@@ -53,7 +54,7 @@ The **Approvals** page (every signed-in user) is the inbox for it.
 
 The list on the page shows each request with its status. The switch is off by default, only an administrator can change it, and turning it off needs no approval.
 
-Two-person approval is separate from **step-up authentication**, where the identity provider must have recently verified you with a stronger method before the most sensitive operations (key and PFX download, issuer changes, bulk execute, role changes, policy publish). Qertum reads the result from your sign-in token; if it is missing or too old, the operation is refused until you have authenticated with the required strength. See the identity provider notes shipped with the release for how to configure it.
+Two-person approval is separate from **step-up authentication**, where the identity provider must have recently verified you with a stronger method before the most sensitive operations (key and PFX download, issuer changes, bulk execute, role changes, policy publish, data-subject export and erasure). Qertum reads the result from your sign-in token; if it is missing or too old, the operation is refused until you have authenticated with the required strength. See the identity provider notes shipped with the release for how to configure it.
 
 ## See also
 

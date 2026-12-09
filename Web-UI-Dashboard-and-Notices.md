@@ -12,8 +12,8 @@ The first page after sign-in. It needs `certificates.view`.
 
 From top to bottom:
 
-- **Attention required** lists things that need a person: requests that have waited too long for approval, failed issuance, failed webhook deliveries, and an overdue backup or restore check. When there is nothing, it says **All clear** with the time it checked. The thresholds are set in [Settings](Web-UI-Settings#system).
-- **Request pipeline** counts requests as a funnel: total, pending, approved (approved and waiting to be issued), issued, and denied.
+- **Attention required** lists things that need a person: requests that have waited too long for approval, failed issuance, failed webhook deliveries, an overdue backup or restore check, and a newer Qertum release when the [update check](Configuration-Reference#update-check) is on. When there is nothing, it says **All clear** with the time it checked. The thresholds are set in [Settings](Web-UI-Settings#system).
+- **Request pipeline** counts requests as a funnel: total, pending, approved (approved and waiting to be issued), issued, deployed and denied. **Deployed** counts the issued, unexpired certificates that the endpoint probe saw being served or that an installation agent reported; an issuance address or a download does not count. It is part of the issued count, which keeps its meaning, and opens the [deployment map](Web-UI-Managing-Certificates#deployment-map). Below it, **N renewals not yet seen deployed** counts issued renewals of deployed certificates that nobody has seen installed yet; it opens the notices.
 - **Certificate validity** shows how the issued certificates divide into valid, expiring soon, expired and revoked, as one bar plus four tiles. "Expiring soon" uses the threshold from [Settings](Web-UI-Settings#issuance), 30 days by default.
 - **Latest activity** lists the most recent requests with their status and validity, with a link to all requests.
 
@@ -26,6 +26,7 @@ The dashboard only reads; nothing on it changes anything.
 - **Expiring**: the certificate is close to its end date.
 - **Stalled**: a renewal is waiting for approval and has been for too long.
 - **Failed**: a renewal was attempted and failed.
+- **Not deployed**: a certificate was seen deployed, its renewal is issued, but nobody has seen the renewal deployed, and the old certificate expires within 7 days (`Notices__RenewalNotDeployedDays`). It closes when the probe sees the renewal served or an agent reports it. Renewals of certificates that were never seen deployed raise nothing, so installations without probes or agents get no such notices.
 
 ![The Expiry Notices page with Open, Resolved and All views](https://raw.githubusercontent.com/wiki/Qertum/qertum/images/notices.png)
 

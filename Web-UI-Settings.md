@@ -26,6 +26,7 @@ The CA's own identity.
 ![The Issuance tab scrolled to the CA approval, issuer strength and revoked-CA settings](https://raw.githubusercontent.com/wiki/Qertum/qertum/images/settings-revoked-issuer.png)
 
 - Further switches on this tab govern the CA approval requirement for certificates that can sign other certificates, and two-person approval, see [Access and Approvals](Web-UI-Access-and-Approvals#two-person-approval).
+- **Check for new Qertum releases**: *off* (the default) or *on*. When on, Qertum asks the release feed on GitHub about once a day whether a newer release exists, without sending any identifier of your installation, and shows the answer on the About page and in the Attention panel. It never downloads or installs anything. Leave it off on an air-gapped installation. Only an administrator can change it, and each change is audited. See [Configuration Reference](Configuration-Reference#update-check).
 
 ## Renewal
 
@@ -56,6 +57,7 @@ Remember that [ACME must never sit behind a TLS-terminating proxy](TLS-and-Rever
 Only in the multi-container deployment, which includes EST.
 
 - **Automatically approve EST enrolment requests**: off by default; independent of the ACME switch.
+- **Record the enrolling device's address**: *on* (the default) or *off*. When on, each EST enrolment records the IP address the request came from (the device or its NAT) with the certificate, so you can see where it went. The address can belong to a person's device. Turning it off records nothing further; addresses already recorded stay until the retention period removes them. Only an administrator can change it; each change is audited (`EstPeerRecordingChanged`). Same as `qca est peer-recording set on|off`.
 - **Issuance template**: as for ACME.
 - **Enrolment credentials**: username and password pairs EST clients authenticate with. **Issue credential** creates one (the password is shown once); a credential can be disabled to block further enrolments without affecting certificates already issued.
 
@@ -64,6 +66,17 @@ authentication** purpose (`1.3.6.1.5.5.7.3.2`) and **DigitalSignature** key usag
 those values and any required DNS SAN types, then select it as the EST issuance template. The default **WebServer**
 template has server authentication only; certificates issued with it must use credentials at `/simpleenroll` again.
 CA certificates, certificates from other workflows and certificates pending revocation cannot authenticate re-enrolment.
+
+## Probing
+
+The endpoint probe: off by default. When on, the CA makes outbound TLS connections to the names in its issued certificates and records which certificate each endpoint actually serves (this one, an older one, or another), so you can see where an old certificate is still in use. Everything on this tab is visible to `settings.edit` holders and changed only by an administrator, with its own **Save probe settings** button (the general Save does not change it). Each change is audited with the old and new lists (`ProbeSettingsChanged`); the webhook event carries only the counts. With step-up enabled, saving needs a recent second factor; no second administrator is needed. Same as `qca probe settings set`.
+
+- **Probing**: *on* or *off*.
+- **Networks the probe may connect to**: one CIDR or address per line, at most 50. With none listed nothing is probed. A private, loopback or shared range needs its own entry (`0.0.0.0/0` does not include it); link-local addresses are never probed.
+- **Names to probe**: names or suffixes such as `.corp.example`, one per line. Empty means every name whose address is in an allowed network.
+- **Ports**: 1 to 10 ports; default 443.
+
+A certificate's owner can opt it out on its page (never probe).
 
 ## System
 
