@@ -1,4 +1,4 @@
-> Development documentation, ahead of the releases. Newest release: **1.1.0**. See [Versions](Versions) for the documentation of a release.
+> Documentation for the newest release, Qertum **1.2.0**. Running an older release? See [Versions](Versions).
 
 # Requirements and Getting the Image
 
@@ -49,12 +49,12 @@ Qertum publishes the same two multi-architecture images (linux/amd64 and linux/a
 | Multi container | `qertum/qertum-services` | `quay.io/qertum/qertum-services` | `ghcr.io/qertum/qertum-services` |
 
 ```bash
-docker pull qertum/qertum:1.1.0
-# or: docker pull quay.io/qertum/qertum:1.1.0
-# or: docker pull ghcr.io/qertum/qertum:1.1.0
+docker pull qertum/qertum:1.2.0
+# or: docker pull quay.io/qertum/qertum:1.2.0
+# or: docker pull ghcr.io/qertum/qertum:1.2.0
 ```
 
-All three registries carry identical images; use whichever suits you. `latest` names the newest final release (never a release candidate); pin an exact version such as `1.1.0` in production, so an upgrade happens only when you choose it. For the multi-container deployment, set `QERTUM_IMAGE` to the `qertum-services` reference, for example `qertum/qertum-services:1.1.0`. If your organisation mirrors the images into a private registry, use that reference instead.
+All three registries carry identical images; use whichever suits you. `latest` names the newest final release (never a release candidate); pin an exact version such as `1.2.0` in production, so an upgrade happens only when you choose it. For the multi-container deployment, set `QERTUM_IMAGE` to the `qertum-services` reference, for example `qertum/qertum-services:1.2.0`. If your organisation mirrors the images into a private registry, use that reference instead.
 
 Pin a specific tag instead of `latest` so that you control when you upgrade, and so you can roll back. See [Upgrading](Upgrading).
 

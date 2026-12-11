@@ -1,4 +1,4 @@
-> Development documentation, ahead of the releases. Newest release: **1.1.0**. See [Versions](Versions) for the documentation of a release.
+> Documentation for the newest release, Qertum **1.2.0**. Running an older release? See [Versions](Versions).
 
 # Managing Certificates
 
@@ -93,6 +93,8 @@ certificates were seen: where an ACME validation reached, an EST client enrolled
 served, or a deployment target reported them installed. An address inside one of your sites is drawn at the site;
 any other public address at the city the geolocation database built into Qertum gives it. Private addresses are
 never looked up (add a site for those networks), and no lookup leaves the CA.
+
+![The deployment map with points in all four states and the table of places below it](https://raw.githubusercontent.com/wiki/Qertum/qertum/images/deployment-map.png)
 
 A point's size grows with the number of certificates there and its colour gives the worst state among them:
 red **stale** (a probe found an older or another certificate served: the renewal is not deployed), amber

@@ -1,4 +1,4 @@
-> Development documentation, ahead of the releases. Newest release: **1.1.0**. See [Versions](Versions) for the documentation of a release.
+> Documentation for the newest release, Qertum **1.2.0**. Running an older release? See [Versions](Versions).
 
 # Troubleshooting
 
@@ -123,7 +123,7 @@ The output names the differing path or the failed check (`manifest`, `archive`, 
 |---|---|
 | `dotnet run` for the AppHost fails asking for Aspire | Install the Aspire CLI 17.0.0 or newer: `dotnet tool install --global aspire.cli --version 17.0.0` |
 | Integration tests (`IT-*`) fail | Start Docker; they need a daemon. These are not regressions when Docker was down |
-| Stale state after changes | `scripts/reset-dev-environment.sh` |
+| Stale state after changes | Stop the AppHost and remove the build output, see [Local Development](Local-Development#reset-to-a-clean-state) |
 | Port already in use | Stop the other process; the Aspire dashboard lists the URL each service got |
 
 ## Still stuck?

@@ -1,4 +1,4 @@
-> Development documentation, ahead of the releases. Newest release: **1.1.0**. See [Versions](Versions) for the documentation of a release.
+> Documentation for the newest release, Qertum **1.2.0**. Running an older release? See [Versions](Versions).
 
 # Verify a Release
 
@@ -41,6 +41,22 @@ sha256sum --check --ignore-missing SHA256SUMS
 ```
 
 The first command proves `SHA256SUMS` is the file we signed (it prints `Verified OK`). The second proves your downloads match it (`OK` for each file you have). On macOS use `shasum -a 256 --check --ignore-missing SHA256SUMS`. On Windows, compare `(Get-FileHash .\qca.exe -Algorithm SHA256).Hash` with the line for `qca.exe`.
+
+## Match a release to its source
+
+From 1.2.0, everything a release ships is built from the public source in this repository and names the commit it was built from: the release commit that the release tag points at on GitHub.
+
+- **Images:** the image index carries the annotation `org.opencontainers.image.revision`. Read it with `docker buildx imagetools inspect --raw qertum/qertum:<tag>` (under `annotations`) and compare it with `git rev-parse <tag>^{commit}` in a clone of the repository.
+- **`qca`:** `qca --version` prints `<tag>+<commit>`, with the same commit.
+- **The running server:** the About page and `GET /v1/server-version` show the same revision.
+
+That commit's tree holds everything the images are built from: the Dockerfiles in `deploy/`, the projects, `Directory.Packages.props` with every package version, and `nuget.config`, which names nuget.org as the only package source. You can build an image yourself from a checkout of the tag:
+
+```
+docker build -f deploy/single-container/Dockerfile --build-arg VERSION=<tag> --build-arg SOURCE_REVISION=<commit> -t my-qertum:<tag> .
+```
+
+Your build is not byte-for-byte identical to ours (file times and layer metadata differ), so compare what it does, not its digest. The SBOM lists every component of the published image and its version.
 
 ## When a check fails
 

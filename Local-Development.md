@@ -1,4 +1,4 @@
-> Development documentation, ahead of the releases. Newest release: **1.1.0**. See [Versions](Versions) for the documentation of a release.
+> Documentation for the newest release, Qertum **1.2.0**. Running an older release? See [Versions](Versions).
 
 # Local Development
 
@@ -60,13 +60,13 @@ Global options `--api-url`, `--identity-url`, `--token` and `--output table|json
 
 ## Reset to a clean state
 
-Runtime data (database, CA files, key ring, identity store) is written under the build output directories, so it persists between runs. To start again from onboarding:
+Runtime data (database, CA files, key ring, secret storage, audit logs, identity store) is written beside the AppHost's build output, so it persists between runs. To start again from onboarding, stop the AppHost first (deleting a database a running service holds open leaves it broken), then remove the build output from the repository root:
 
 ```bash
-scripts/reset-dev-environment.sh --dry-run   # show what would be deleted
-scripts/reset-dev-environment.sh             # delete runtime data
-scripts/reset-dev-environment.sh --deep      # also remove build output and the CLI session
+find . -type d \( -name bin -o -name obj \) -prune -exec rm -rf {} +
 ```
+
+The next `dotnet run --project Qertum.AppHost` rebuilds everything and starts uninitialized: CA onboarding runs again and the identity service seeds its administrator again. A service run on its own, outside the AppHost and without a connection string, keeps its data in `~/Library/Application Support/Qertum` (macOS), `~/.local/share/Qertum` (Linux) or `%LOCALAPPDATA%\Qertum` (Windows); that folder also holds the `qca` sign-in (`cli-session.json`). Remove it as well for a complete reset.
 
 ## Notes
 
