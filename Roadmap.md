@@ -1,4 +1,4 @@
-> Documentation for the newest release, Qertum **1.2.0**. Running an older release? See [Versions](Versions).
+> Documentation for the image tag **1.2.0**. See [Versions](Versions) for the documentation of a release.
 
 # Release roadmap
 
@@ -14,8 +14,8 @@ Status: 🟢 **Released** links to the release and its notes; 🟡 **In progress
 |---|---|---|---|---|
 | [1.0.0](https://github.com/Qertum/qertum/releases/tag/1.0.0) | 🟢 Released | 11 November 2026 | | First stable release. |
 | [1.1.0](https://github.com/Qertum/qertum/releases/tag/1.1.0) | 🟢 Released | 7 December 2026 | 23 December 2026 | Move to .NET 11; email notifications for every event that webhooks deliver; native `qca` command-line binaries; avoid redundant release CI runs. |
-| 1.2.0 | 🟡 In progress | | 3 February 2027 | Track observed certificate deployments and show their locations; Prometheus metrics; Slack notifications; compliance follow-ups including accessibility and personal-data handling. |
-| 1.3.0 | Planned | | 17 March 2027 | Import certificates and revocation state from an existing CA; ACME profiles; image software inventory and build provenance; a local certificate installation agent with deployment verification; Microsoft Teams notifications. |
+| [1.2.0](https://github.com/Qertum/qertum/releases/tag/1.2.0) | 🟢 Released | 11 December 2026 | 3 February 2027 | Track observed certificate deployments and show their locations; Prometheus metrics; Slack notifications; compliance follow-ups including accessibility and personal-data handling. |
+| 1.3.0 | 🟡 In progress | | 17 March 2027 | Import certificates and revocation state from an existing CA; ACME profiles; image software inventory and build provenance; a local certificate installation agent with deployment verification; Microsoft Teams notifications. |
 | 1.4.0 | Planned | | To be scheduled | Headless operation without the web UI; server database support alongside SQLite; export, review and apply configuration as code; a choice of BouncyCastle or OpenSSL as the engine for key generation and certificate signing, with an optional FIPS mode. |
 | 1.5.0 | Planned | | To be scheduled | Delegated OCSP responders and external CRL publication; certificate linting before issuance; early destruction of retired issuer keys and withdrawal of compromised roots from trust bundles. |
 | 1.6.0 | Planned | | To be scheduled | Audit streaming to security monitoring systems; cryptographic inventory and compliance reports. |

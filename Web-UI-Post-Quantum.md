@@ -1,4 +1,4 @@
-> Documentation for the newest release, Qertum **1.2.0**. Running an older release? See [Versions](Versions).
+> Documentation for the image tag **1.2.0**. See [Versions](Versions) for the documentation of a release.
 
 # Post-Quantum
 
