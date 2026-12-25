@@ -1,4 +1,4 @@
-> Documentation for the image tag **1.2.0**. See [Versions](Versions) for the documentation of a release.
+> Development documentation, ahead of the releases. Newest release: **1.2.0**. See [Versions](Versions) for the documentation of a release.
 
 # Settings
 
@@ -31,7 +31,10 @@ The CA's own identity.
 ## Renewal
 
 - **Automatically revoke the source certificate when a renewal request is approved**: off by default, which leaves the old certificate valid until it expires, so a rollout can overlap. Turn it on to queue revocation of the old certificate as *superseded* when the renewal is approved, including ACME and EST automatic approval. It never applies to the root CA certificate: renewing the root retires the old one instead, which keeps what it signed valid.
-- **Enable automatic renewal scheduling**: when on, a background job periodically looks for issued certificates nearing expiry and files renewal requests for them. Certificates managed by ACME are left alone (their clients renew themselves), and certificates that already have a renewal in flight are skipped.
+- **Enable automatic renewal scheduling**: when on, a background job periodically looks for issued certificates nearing expiry and files renewal requests for them.
+- **Days before expiry to trigger** sets the maximum lead time. Leaving it blank uses the dashboard’s **Expiring soon** threshold (30 days by default). Automatic renewal waits until at least halfway through the actual validity period. With the default settings, a six-day certificate first qualifies after three days and a 45-day certificate after 22 days and 12 hours. The next scheduled check files the request if the certificate is still valid.
+
+After an upgrade, the next check applies this limit to existing certificates. No settings or database migration is needed. Existing renewal requests, dashboard warnings and ACME renewal information are unchanged. Certificates managed by ACME are left alone (their clients renew themselves), and certificates that already have a renewal in flight are skipped.
 
 ## Revocation
 

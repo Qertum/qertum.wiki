@@ -1,4 +1,4 @@
-> Documentation for the image tag **1.2.0**. See [Versions](Versions) for the documentation of a release.
+> Development documentation, ahead of the releases. Newest release: **1.2.0**. See [Versions](Versions) for the documentation of a release.
 
 # Troubleshooting
 
@@ -121,7 +121,7 @@ The output names the differing path or the failed check (`manifest`, `archive`, 
 
 | Symptom | Fix |
 |---|---|
-| `dotnet run` for the AppHost fails asking for Aspire | Install the Aspire CLI 17.0.0 or newer: `dotnet tool install --global aspire.cli --version 17.0.0` |
+| `dotnet run` for the AppHost fails asking for Aspire | Install the Aspire CLI 17.0.0 or newer: `dotnet tool install --global aspire.cli --version 17.0.2` |
 | Integration tests (`IT-*`) fail | Start Docker; they need a daemon. These are not regressions when Docker was down |
 | Stale state after changes | Stop the AppHost and remove the build output, see [Local Development](Local-Development#reset-to-a-clean-state) |
 | Port already in use | Stop the other process; the Aspire dashboard lists the URL each service got |

@@ -1,4 +1,4 @@
-> Documentation for the image tag **1.2.0**. See [Versions](Versions) for the documentation of a release.
+> Development documentation, ahead of the releases. Newest release: **1.2.0**. See [Versions](Versions) for the documentation of a release.
 
 # Architecture
 
@@ -7,6 +7,13 @@
 This is the complete architecture for **1.2.0**. Each release has its own version-labelled diagram,
 preserved with its documentation. Key protection and integrations shown are available in that release.
 The tree illustrates manual CA ceremonies between independent installations, each with its own database and keys.
+
+## Cryptography
+
+Qertum designs no cryptographic algorithms of its own. It combines primitives from
+[BouncyCastle](https://www.bouncycastle.org/) and [.NET cryptography](https://learn.microsoft.com/en-us/dotnet/standard/security/cryptography-model)
+according to published standards and IETF drafts. On Linux, .NET uses [OpenSSL](https://openssl-library.org/).
+See [algorithms, standards and libraries](Cryptography) for details.
 
 ## Services
 

@@ -1,4 +1,4 @@
-> Documentation for the image tag **1.2.0**. See [Versions](Versions) for the documentation of a release.
+> Development documentation, ahead of the releases. Newest release: **1.2.0**. See [Versions](Versions) for the documentation of a release.
 
 # Qertum documentation
 
@@ -21,6 +21,8 @@ This wiki covers running Qertum on your own server or development machine.
 | Look up an environment variable or port | [Configuration Reference](Configuration-Reference) |
 | Send metrics to Prometheus | [Prometheus Metrics](Prometheus-Metrics) |
 | Put TLS in front of it | [TLS and Reverse Proxy](TLS-and-Reverse-Proxy) |
+| Check algorithms, standards and libraries | [Cryptography](Cryptography) |
+| Assess quantum exposure | [Post-quantum readiness](Post-Quantum-Readiness) |
 | Back up, restore, or move to new hardware | [Backup and Restore](Backup-and-Restore) |
 | Use an external identity provider, or require step-up authentication | [Identity Providers](Identity-Providers) |
 | Recover from a compromised CA key | [Issuer Compromise Recovery](Issuer-Compromise-Recovery) |

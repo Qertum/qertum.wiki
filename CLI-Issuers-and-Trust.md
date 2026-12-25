@@ -1,4 +1,4 @@
-> Documentation for the image tag **1.2.0**. See [Versions](Versions) for the documentation of a release.
+> Development documentation, ahead of the releases. Newest release: **1.2.0**. See [Versions](Versions) for the documentation of a release.
 
 # CLI: Issuers and Trust
 

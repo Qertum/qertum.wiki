@@ -1,4 +1,4 @@
-> Documentation for the image tag **1.2.0**. See [Versions](Versions) for the documentation of a release.
+> Development documentation, ahead of the releases. Newest release: **1.2.0**. See [Versions](Versions) for the documentation of a release.
 
 # Notifications and ACME Orders
 
@@ -12,7 +12,7 @@ Part of [Using the Web UI](Using-the-Web-UI). Both pages need `settings.edit`. N
 - **Email**: a plain-text message to a list of addresses, through the SMTP server your operator configured.
 - **Slack**: a formatted message in a Slack channel, through a Slack incoming webhook.
 
-Microsoft Teams follows in 1.3.0, as a further channel of the same subscriptions.
+Microsoft Teams is planned for 1.6.0, as a further channel of the same subscriptions.
 
 ![A new subscription with a webhook and an email target](https://raw.githubusercontent.com/wiki/Qertum/qertum/images/notification-form.png)
 

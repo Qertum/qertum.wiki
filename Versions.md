@@ -4,7 +4,7 @@ The pages in this wiki describe the newest documentation. Each release has its o
 
 | Release | Documentation |
 |---|---|
-| 1.2.0 | [Home](Home) |
+| development (unreleased) | [Home](Home) |
 | 1.2.0 | [Home](/Qertum/qertum/wiki/v1.2.0/Home) |
 | 1.1.0 | [Home](/Qertum/qertum/wiki/v1.1.0/Home) |
 | 1.0.0 | [Home](/Qertum/qertum/wiki/v1.0.0/Home) |

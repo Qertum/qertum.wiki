@@ -1,4 +1,4 @@
-> Documentation for the image tag **1.2.0**. See [Versions](Versions) for the documentation of a release.
+> Development documentation, ahead of the releases. Newest release: **1.2.0**. See [Versions](Versions) for the documentation of a release.
 
 # Upgrading
 
@@ -31,6 +31,15 @@ docker compose -f deploy/multi-container/docker-compose.yml \
 ```
 
 Also refresh your copy of the `deploy/multi-container/` folder from the same release, so the compose file matches the image.
+
+## Changes in 1.3.0 (from 1.2.0)
+
+- No database migration and no setting changes.
+- **Automatic renewal waits until at least halfway through a certificate's validity period**, also for certificates
+  issued before the upgrade. Only certificates whose configured lead time is longer than half their validity are
+  affected; they renew later than before. See [Settings](Web-UI-Settings).
+- **Scripts that verify Qertum releases need new cosign options** and the file `signing/trusted_root.json`, because
+  signatures are no longer recorded in the public transparency log. See [Verify a Release](Verify-a-Release).
 
 ## Changes in 1.1.0 (from 1.0.0)
 
