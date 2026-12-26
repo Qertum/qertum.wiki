@@ -1,4 +1,4 @@
-> Documentation for the newest release, Qertum **1.3.0**. Running an older release? See [Versions](Versions).
+> Documentation for the image tag **1.3.0**. See [Versions](Versions) for the documentation of a release.
 
 # Troubleshooting
 
