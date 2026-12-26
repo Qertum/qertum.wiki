@@ -1,4 +1,4 @@
-> Development documentation, ahead of the releases. Newest release: **1.2.0**. See [Versions](Versions) for the documentation of a release.
+> Documentation for the newest release, Qertum **1.3.0**. Running an older release? See [Versions](Versions).
 
 # Requesting Certificates
 

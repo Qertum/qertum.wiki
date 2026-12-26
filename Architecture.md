@@ -1,10 +1,10 @@
-> Development documentation, ahead of the releases. Newest release: **1.2.0**. See [Versions](Versions) for the documentation of a release.
+> Documentation for the newest release, Qertum **1.3.0**. Running an older release? See [Versions](Versions).
 
 # Architecture
 
-![Qertum 1.2.0 architecture: services, integrations and manual CA trust hierarchy](https://raw.githubusercontent.com/wiki/Qertum/qertum/images/architecture.svg)
+![Qertum 1.3.0 architecture: services, integrations and manual CA trust hierarchy](https://raw.githubusercontent.com/wiki/Qertum/qertum/images/architecture.svg)
 
-This is the complete architecture for **1.2.0**. Each release has its own version-labelled diagram,
+This is the complete architecture for **1.3.0**. Each release has its own version-labelled diagram,
 preserved with its documentation. Key protection and integrations shown are available in that release.
 The tree illustrates manual CA ceremonies between independent installations, each with its own database and keys.
 
